@@ -6,6 +6,7 @@
 <title>AGM Stone | Myrtle Beach Countertops</title>
 <meta name="description" content="AGM Stone fabricates and installs custom marble, quartzite, granite and quartz countertops for kitchens and baths across Myrtle Beach and the Grand Strand.">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="img/favicon-agm.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"AGM Stone","description":"Countertop contractor in Myrtle Beach, SC – granite, marble, quartzite and quartz countertops.",
 "telephone":"+1-843-650-2467","address":{"@type":"PostalAddress","streetAddress":"8050 Moss Creek Rd","addressLocality":"Myrtle Beach","addressRegion":"SC","postalCode":"29588","addressCountry":"US"},
@@ -76,10 +77,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .navbar{position:absolute;inset:0 0 auto;z-index:50;padding:2rem 2.18rem;color:#fff}
 .navbar_container{display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit;transition:color .5s}
-.logo svg.mark{width:2.25rem;height:2rem;flex:none}
-.logo .word{display:flex;flex-direction:column;line-height:1}
-.logo .word b{font-weight:400;font-size:1.3rem;letter-spacing:.08em}
-.logo .word small{font-size:.5rem;letter-spacing:.62em;margin-top:.3rem;opacity:.9}
+.logo img{display:block;height:2.6rem;width:auto;max-width:none}
+.navbar .logo{position:relative;z-index:2}
+.logo--footer img{height:3.4rem}
+@media (max-width:767px){.logo img{height:2.1rem}}
 .navbar_right{display:flex;align-items:center;gap:1.75rem}
 .navbar_phone{text-decoration:none;font-weight:500;font-size:.95rem;transition:color .5s}
 .menu-btn{width:2rem;height:2rem;position:relative;z-index:2}
@@ -452,8 +453,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="navbar" id="navbar">
   <div class="navbar_container">
     <a href="#top" class="logo" aria-label="AGM Stone home">
-      <svg class="mark"><use href="#i-mark"/></svg>
-      <span class="word"><b>AGM STONE</b><small>COUNTERTOPS</small></span>
+      <img src="img/logo-agm-white.png" alt="AG&amp;M" width="640" height="248">
     </a>
     <div class="navbar_right">
       <a href="#" class="button is-alternate is-small hide-mobile" data-open="enquire">Free Estimate</a>
@@ -764,7 +764,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="padding-global"><div class="container-large">
     <div class="footer_top">
       <div>
-        <a href="#top" class="logo"><svg class="mark"><use href="#i-mark"/></svg><span class="word"><b>AGM STONE</b><small>COUNTERTOPS</small></span></a>
+        <a href="#top" class="logo logo--footer" aria-label="AGM Stone home"><img src="img/logo-agm-white.png" alt="AG&amp;M" width="640" height="248" loading="lazy"></a>
         <div class="footer_cta">
           <svg><use href="#i-cal"/></svg>
           <div><p>Find your perfect stone in person at our Myrtle Beach showroom.</p>
