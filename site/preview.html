@@ -119,6 +119,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero_tab-load-base{position:absolute;inset:auto 0 0;height:.25rem;background:#fff3}
 .hero_tab-load{height:.25rem;width:0;background:#fff}
 
+/* ---------- About ---------- */
+.about_grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about_eyebrow{display:block;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:1.25rem}
+.about_content .heading-style-h2{margin-bottom:2rem}
+.about_content p{font-size:1.125rem;line-height:1.55;margin-bottom:1rem;max-width:34rem}
+.about_points{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2.5rem 0;padding-top:2rem;border-top:1px solid #333b3f26}
+.about_point h3{font-size:1.05rem;font-weight:500;margin-bottom:.4rem}
+.about_point p{font-size:.9rem;line-height:1.45;color:#5d6569;margin:0}
+.about_media{position:relative}
+.about_media .img-frame{aspect-ratio:4/4.6}
+.about_badge{position:absolute;left:-2rem;bottom:2.5rem;background:#fff;padding:1.1rem 1.4rem;box-shadow:0 18px 40px -18px #0000004d;display:flex;align-items:center;gap:.9rem}
+.about_badge strong{font-size:2rem;font-weight:400;line-height:1;letter-spacing:-.02em}
+.about_badge .stars{display:flex;gap:.15rem;color:#c9a227}
+.about_badge .stars svg{width:.85rem;height:.85rem}
+.about_badge small{display:block;font-size:.75rem;color:var(--text-secondary);margin-top:.25rem}
+
 /* ---------- Stone types slider (gallery22) ---------- */
 .section_types{overflow:hidden}
 .intro-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
@@ -366,7 +382,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .heading-style-h2{font-size:2.75rem}
   .heading-style-h3{font-size:2.25rem}
   .padding-section-large{padding-top:6rem;padding-bottom:6rem}
-  .interior_grid,.feature_grid,.faq_grid{grid-template-columns:1fr;gap:3rem}
+  .interior_grid,.feature_grid,.faq_grid,.about_grid{grid-template-columns:1fr;gap:3rem}
+  .about_badge{left:1rem}
   .faq_intro{position:static}
   .interior_left .heading-style-h2{width:100%;margin-bottom:3rem}
   .interior_text{margin-top:3rem}
@@ -413,6 +430,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .form-grid{grid-template-columns:1fr}
   .faq_q{font-size:1.075rem;padding:1.25rem 0}
   .faq_a p{padding-right:0}
+  .about_points{grid-template-columns:1fr;gap:1.1rem}
+  .about_badge{bottom:1rem;padding:.9rem 1.1rem}
   .modal_box{padding:2rem 1.5rem}
   .slab-scene{height:auto;display:flex;flex-direction:column}
   .slab-scene canvas{height:17rem}
@@ -460,7 +479,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
         <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
       <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
-        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact</a></div>
+        <a href="#about">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact</a></div>
       <div class="nav-menu_cta">
         <span class="text-size-large">Visit our Myrtle Beach showroom</span>
         <a href="#" class="button is-alternate" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
@@ -541,6 +560,36 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="hero_tab-link" role="tab" aria-label="Slide 4"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
   </div>
 </header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <div class="about_grid sx-offset" data-smooth="80">
+      <div class="about_content">
+        <span class="about_eyebrow">About AGM Stone</span>
+        <h2 class="heading-style-h2"><span class="text-secondary">Myrtle Beach's</span> stone countertop <span class="text-secondary">team, from</span> first slab <span class="text-secondary">to</span> final install.</h2>
+        <p>AGM Stone helps homeowners, builders and property owners across the Grand Strand turn natural stone into kitchens, islands and vanities they'll love for years.</p>
+        <p>Visit our showroom on Moss Creek Road and you'll work with the same people from start to finish – from choosing the right stone and grade for your budget, to templating, fabrication and a clean, careful installation.</p>
+        <div class="about_points">
+          <div class="about_point"><h3>Honest advice</h3><p>We'll tell you which stone and grade truly suits your home, rental or budget.</p></div>
+          <div class="about_point"><h3>Fast turnaround</h3><p>Many projects go from template to install within the same week.</p></div>
+          <div class="about_point"><h3>One team</h3><p>Office, fabricators and installers working together on your job.</p></div>
+        </div>
+        <div class="button-group" style="gap:1.5rem">
+          <a href="#" class="button" data-open="appt">Visit the Showroom <svg><use href="#i-cal"/></svg></a>
+          <a href="#quotes" class="button is-link">Read Reviews <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="about_media">
+        <div class="img-frame"><img class="sx-par" data-smooth="90" src="img/about.webp" alt="White stone countertop in a bright kitchen" loading="lazy"></div>
+        <div class="about_badge">
+          <strong>4.5</strong>
+          <div><div class="stars" aria-label="4.5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg style="opacity:.3"><use href="#i-star"/></svg></div><small>Google rating</small></div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
 
 <!-- ================= STONE TYPES (gallery22) ================= -->
 <section class="section_types" id="types">
@@ -763,7 +812,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
-      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
+      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#about">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
       <div class="footer_col"><h5>Connect</h5><a href="tel:+18436502467">(843) 650-2467</a><a href="https://www.facebook.com/profile.php?id=61585448073141" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=AGM+Stone+8050+Moss+Creek+Rd+Myrtle+Beach+SC" target="_blank" rel="noopener">Google Reviews</a>
         <a href="#stock" class="button is-alternate">REMNANT DEALS</a>
         <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
