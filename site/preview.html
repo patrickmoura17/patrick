@@ -113,12 +113,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero_overlay.is-fade{opacity:0;transition:opacity 1s var(--out-quart) 1.5s}
 .hero_overlay.is-fade.is-in{opacity:1}
 .hero_image{position:absolute;left:0;top:-6%;width:100%;height:118%;object-fit:cover;will-change:transform}
-.hero_pane.is-video .hero_image{animation:kenburns 26s ease-in-out infinite alternate}
 @keyframes kenburns{from{scale:1}to{scale:1.12}}
-.hero_tabs-menu{position:absolute;z-index:2;left:0;right:0;bottom:5rem;max-width:30rem;margin:0 auto;padding:0 5vw;display:flex;gap:1rem;justify-content:center}
-.hero_tab-link{flex:1;padding:1rem 2rem;position:relative;cursor:pointer}
-.hero_tab-load-base{position:absolute;inset:auto 0 0;height:.25rem;background:#fff3}
-.hero_tab-load{height:.25rem;width:0;background:#fff}
 
 /* ---------- Stone types slider (gallery22) ---------- */
 .section_types{overflow:hidden}
@@ -422,7 +417,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .slab-scene.no-webgl .edge-fallback{position:static;width:100%;height:13rem}
   .edge-options{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;margin-right:-5vw;padding-right:5vw}
   .edge-opt{flex:0 0 6.25rem;scroll-snap-align:start}
-  .hero_tabs-menu{bottom:3rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -473,7 +467,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- ================= HERO (header103) ================= -->
 <header class="hero" id="hero">
   <div class="hero_tabs-content">
-    <div class="hero_pane is-video is-current" data-delay="12000">
+    <div class="hero_pane is-current">
       <div class="hero_pane-content">
         <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
           <div class="hero_content">
@@ -488,57 +482,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       </div>
       <div class="hero_image-wrapper"><div class="hero_overlay is-fade"></div><div class="hero_overlay"></div><img class="hero_image" src="img/hero-1.webp" alt="Kitchen with a white marble waterfall island" fetchpriority="high"></div>
     </div>
-    <div class="hero_pane" data-delay="6000">
-      <div class="hero_pane-content">
-        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
-          <div class="hero_content">
-            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
-            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
-            <div class="button-group is-center is-vertical">
-              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-      <div class="hero_image-wrapper"><div class="hero_overlay" style="background:#00000061"></div><img class="hero_image" src="img/hero-2.webp" alt="White kitchen with a marble-topped island"></div>
-    </div>
-    <div class="hero_pane" data-delay="6000">
-      <div class="hero_pane-content">
-        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
-          <div class="hero_content">
-            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
-            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
-            <div class="button-group is-center is-vertical">
-              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-      <div class="hero_image-wrapper"><div class="hero_overlay is-darker"></div><img class="hero_image" src="img/hero-3.webp" alt="Dark granite kitchen countertop"></div>
-    </div>
-    <div class="hero_pane" data-delay="6000">
-      <div class="hero_pane-content">
-        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
-          <div class="hero_content">
-            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
-            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
-            <div class="button-group is-center is-vertical">
-              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-      <div class="hero_image-wrapper"><div class="hero_overlay"></div><img class="hero_image" src="img/hero-4.webp" alt="Modern kitchen with a stone island"></div>
-    </div>
-  </div>
-  <div class="hero_tabs-menu" role="tablist">
-    <button class="hero_tab-link" role="tab" aria-label="Slide 1"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
-    <button class="hero_tab-link" role="tab" aria-label="Slide 2"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
-    <button class="hero_tab-link" role="tab" aria-label="Slide 3"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
-    <button class="hero_tab-link" role="tab" aria-label="Slide 4"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
   </div>
 </header>
 
@@ -913,28 +856,6 @@ function runFx(force){
   }
 }
 
-/* ============ Hero tabs (header103) – auto-change loop + load bars (a-58/a-59/a-142) ============ */
-const panes=$$('.hero_pane'),tabs=$$('.hero_tab-link'),loads=tabs.map(t=>$('.hero_tab-load',t));
-let cur=0,tabTimer=null,lastClick=0;
-function setLoad(i,grow){
-  const l=loads[i],d=+panes[i].dataset.delay;
-  l.style.transition='width .3s'; l.style.width='0%';
-  if(grow){void l.offsetWidth;requestAnimationFrame(()=>{l.style.transition=`width ${d}ms ease`;l.style.width='100%'})}
-}
-function activate(i){
-  panes.forEach((p,k)=>p.classList.toggle('is-current',k===i));
-  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);if(k!==i)setLoad(k,false)});
-  setLoad(i,true); cur=i;
-}
-function loop(){
-  clearTimeout(tabTimer);
-  tabTimer=setTimeout(()=>{
-    if(!navbar.classList.contains('is-open')&&Date.now()-lastClick>=6000) activate((cur+1)%panes.length);
-    loop();
-  },+panes[cur].dataset.delay);
-}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{lastClick=Date.now();activate(i);clearTimeout(tabTimer);tabTimer=setTimeout(loop,+panes[i].dataset.delay)}));
-
 /* ============ Navbar menu (a-46 / a-47) ============ */
 const navbar=$('#navbar'),menu=$('#navMenu'),menuBtn=$('#menuBtn');
 function openMenu(){menu.classList.add('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('is-open')));navbar.classList.add('is-open');menuBtn.setAttribute('aria-expanded','true');smooth.stopped=true;document.documentElement.style.overflow='hidden'}
@@ -1179,7 +1100,5 @@ addEventListener('resize',()=>runFx(true));
 
 /* start: hero fade-in overlay (e-1879: 1000ms outQuart after 1500ms) + tab loop */
 requestAnimationFrame(()=>$('.hero_overlay.is-fade').classList.add('is-in'));
-activate(0);
-if(document.readyState==='complete')loop();else addEventListener('load',loop);
 })();
 </script>
