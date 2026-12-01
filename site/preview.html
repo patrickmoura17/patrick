@@ -294,6 +294,28 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cta_slab.s1{z-index:4}.cta_slab.s2{z-index:4}.cta_slab.s3{z-index:6}.cta_slab.s4{z-index:4}
 .cta_wrap{width:100%;display:flex;justify-content:center;filter:drop-shadow(5px 26px 15px #00000030)}
 
+/* ---------- FAQ ---------- */
+.faq_grid{display:grid;grid-template-columns:.75fr 1fr;gap:5rem;align-items:start}
+.faq_intro{position:sticky;top:3rem}
+.faq_intro p{margin-top:1rem;max-width:26rem}
+.faq_intro .button-group{margin-top:2rem;gap:1.5rem}
+.faq_list{border-top:1px solid #333b3f26;min-width:0}
+.faq_item{border-bottom:1px solid #333b3f26}
+.faq_q{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem 0;text-align:left;font-size:1.25rem;line-height:1.35;color:var(--text-primary)}
+.faq_q:focus-visible{outline:2px solid var(--text-primary);outline-offset:4px}
+.faq_icon{position:relative;flex:none;width:1.5rem;height:1.5rem;border:1px solid #333b3f4d;border-radius:50%;transition:border-color .3s,transform .5s var(--out-quart)}
+.faq_icon::before,.faq_icon::after{content:"";position:absolute;left:50%;top:50%;width:.6rem;height:1px;margin:-.5px 0 0 -.3rem;background:currentColor;transition:transform .5s var(--out-quart)}
+.faq_icon::after{transform:rotate(90deg)}
+.faq_q:hover .faq_icon{border-color:var(--text-primary)}
+.faq_item.is-open .faq_icon{transform:rotate(180deg)}
+.faq_item.is-open .faq_icon::after{transform:rotate(0deg)}
+.faq_a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--out-quart)}
+.faq_item.is-open .faq_a{grid-template-rows:1fr}
+.faq_a>div{overflow:hidden}
+.faq_a p{padding:0 3rem 1.75rem 0;font-size:1rem;line-height:1.6;color:#4d5559;opacity:0;transform:translateY(-.5rem);transition:opacity .4s var(--ease),transform .5s var(--out-quart)}
+.faq_item.is-open .faq_a p{opacity:1;transform:none;transition-delay:.08s}
+.faq_a a{color:inherit}
+
 /* ---------- Footer ---------- */
 .footer{position:relative;z-index:10;background:#000;color:#fff}
 .footer_top{display:grid;grid-template-columns:1fr auto auto;gap:5vw;padding:3rem 0 4rem}
@@ -344,7 +366,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .heading-style-h2{font-size:2.75rem}
   .heading-style-h3{font-size:2.25rem}
   .padding-section-large{padding-top:6rem;padding-bottom:6rem}
-  .interior_grid,.feature_grid{grid-template-columns:1fr;gap:3rem}
+  .interior_grid,.feature_grid,.faq_grid{grid-template-columns:1fr;gap:3rem}
+  .faq_intro{position:static}
   .interior_left .heading-style-h2{width:100%;margin-bottom:3rem}
   .interior_text{margin-top:3rem}
   .type-card{flex-basis:80%}
@@ -388,6 +411,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .nav-menu_inner{grid-template-columns:1fr;padding-top:7rem}
   .nav-menu_col a{font-size:1.35rem}
   .form-grid{grid-template-columns:1fr}
+  .faq_q{font-size:1.075rem;padding:1.25rem 0}
+  .faq_a p{padding-right:0}
   .modal_box{padding:2rem 1.5rem}
   .slab-scene{height:auto;display:flex;flex-direction:column}
   .slab-scene canvas{height:17rem}
@@ -435,7 +460,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
         <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
       <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
-        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#" data-open="enquire">Contact</a></div>
+        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact</a></div>
       <div class="nav-menu_cta">
         <span class="text-size-large">Visit our Myrtle Beach showroom</span>
         <a href="#" class="button is-alternate" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
@@ -674,6 +699,56 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div></div></div>
 </section>
 
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <div class="faq_grid">
+      <div class="faq_intro">
+        <h2 class="heading-style-h2">Frequently <span class="text-secondary">Asked</span> Questions</h2>
+        <p class="text-size-large">Everything you need to know before your new countertops go in. Can't find your answer? Call us at (843) 650-2467.</p>
+        <div class="button-group">
+          <a href="#" class="button" data-open="enquire">Ask a Question <svg><use href="#i-arrow"/></svg></a>
+          <a href="#" class="button is-link" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="faq_list" id="faqList">
+        <div class="faq_item is-open">
+          <button class="faq_q" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">What countertop materials do you offer?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>We work with natural and engineered stone, including marble, quartzite, granite, quartz, dolomite, soapstone and onyx. Visit our Myrtle Beach showroom to see full slabs in person and compare colors, patterns and finishes side by side.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How long does a countertop project take?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Many of our projects are templated and installed within the same week. Timing depends on the material you choose, slab availability and the size of the job, so we'll give you a clear schedule with your quote.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Can I choose my exact slab?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Yes. Natural stone varies from slab to slab, so we encourage you to visit the showroom and pick the slab that will become your countertop. Our team will help you see how the veining and seams will lay out on your kitchen or vanity.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">What's the difference between granite, quartzite and quartz?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Granite and quartzite are natural stones quarried from the earth – both are very hard and heat resistant, with quartzite often offering a marble-like look. Quartz is engineered from crushed quartz and resin, giving a consistent pattern and a non-porous surface that never needs sealing.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Which edge profile should I choose?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Simple edges like Eased, Pencil and Bevel suit modern kitchens and are easy to keep clean. Rounded edges like Bullnose are kinder to hips and little ones, while Ogee and Dupont add a classic, detailed look. You can preview all 18 profiles in our <a href="#feature">3D edge viewer</a>.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Do my cabinets need to be installed before you measure?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Yes. Base cabinets should be installed, level and secured before we template, so the countertops fit precisely. It also helps to have your sink, faucet and cooktop selected, since we cut the openings to their exact specifications.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">How do I care for my stone countertops?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Wipe up spills promptly – especially acidic ones like wine, citrus and vinegar – and clean with warm water or a pH-neutral stone cleaner. Natural stones such as marble and granite benefit from periodic sealing; quartz never needs to be sealed.</p></div></div>
+        </div>
+        <div class="faq_item">
+          <button class="faq_q" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">Where are you located, and when are you open?<span class="faq_icon" aria-hidden="true"></span></button>
+          <div class="faq_a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>Our showroom is at 8050 Moss Creek Rd, Myrtle Beach, SC 29588. We're open Monday to Friday 9am – 5pm and Saturday 10am – 5pm, and closed on Sunday. Book an appointment for one-on-one time with a stone specialist.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -688,7 +763,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
-      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
+      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
       <div class="footer_col"><h5>Connect</h5><a href="tel:+18436502467">(843) 650-2467</a><a href="https://www.facebook.com/profile.php?id=61585448073141" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=AGM+Stone+8050+Moss+Creek+Rd+Myrtle+Beach+SC" target="_blank" rel="noopener">Google Reviews</a>
         <a href="#stock" class="button is-alternate">REMNANT DEALS</a>
         <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
@@ -1078,6 +1153,16 @@ const slab3d=(()=>{
 })();
 selectEdge(0);
 function slabTick(t){slab3d&&slab3d.tick(t)}
+
+/* ============ FAQ accordion + FAQPage structured data ============ */
+const faqItems=$$('#faqList .faq_item');
+faqItems.forEach(item=>{
+  const q=$('.faq_q',item);
+  q.addEventListener('click',()=>{const open=!item.classList.contains('is-open');item.classList.toggle('is-open',open);q.setAttribute('aria-expanded',open)});
+});
+(()=>{const ld=document.createElement('script');ld.type='application/ld+json';
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqItems.map(it=>({'@type':'Question',name:$('.faq_q',it).textContent.trim(),acceptedAnswer:{'@type':'Answer',text:$('.faq_a p',it).textContent.trim()}}))});
+  document.head.appendChild(ld)})();
 
 /* ============ Modals (a-115 / a-129 fade 200ms) ============ */
 function openModal(id){closeMenu();const m=$('#modal-'+id);m.classList.remove('is-done');m.classList.add('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('is-open')));smooth.stopped=true;document.documentElement.style.overflow='hidden';setTimeout(()=>{const f=$('input',m);f&&f.focus()},220)}
