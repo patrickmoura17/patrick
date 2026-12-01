@@ -443,7 +443,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
         <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
       <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
-        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#cta">Contact</a></div>
+        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#" data-open="enquire">Contact</a></div>
       <div class="nav-menu_cta">
         <span class="text-size-large">Visit our Myrtle Beach showroom</span>
         <a href="#" class="button is-alternate" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
@@ -682,18 +682,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div></div></div>
 </section>
 
-<!-- ================= FOOTER CTA ================= -->
-<section class="section_cta" id="cta">
-  <div class="padding-global"><div class="cta_component"><div class="padding-section-large">
-    <div class="text-center">
-      <div class="cta_heading">
-        <h3 class="heading-style-h4">Get in Touch</h3>
-        <h2 class="heading-style-h1">Your dream countertop awaits. See it, touch it, fall for it – today.</h2>
-      </div>
-      <div class="button-group is-center" style="margin-top:2rem"><a href="#" class="button" data-open="enquire">Enquire Now <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div></div></div>
-</section>
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -708,7 +696,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
-      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#cta">Contact Us</a><a href="#stock">Showroom Stock</a></div>
+      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
       <div class="footer_col"><h5>Connect</h5><a href="tel:+18436502467">(843) 650-2467</a><a href="https://www.facebook.com/profile.php?id=61585448073141" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=AGM+Stone+8050+Moss+Creek+Rd+Myrtle+Beach+SC" target="_blank" rel="noopener">Google Reviews</a>
         <a href="#stock" class="button is-alternate">REMNANT DEALS</a>
         <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
@@ -847,11 +835,6 @@ $$('.sx-card').forEach(el=>addFx(el,{trigger:el.closest('.type-card'),smooth:90,
 // a-65 Scroll Gallery: translateX 33% → -20% with custom bezier (smoothing 90)
 addFx($('#scrollGalleryTrack'),{trigger:$('#scrollGallery'),smooth:90,
   frames:()=>[[0,33],[1,-20,bezier(.456,-.017,0,1.012)]],apply:(el,v)=>el.style.transform=`translate3d(${v}%,0,0)`});
-// footer slabs: gentle rise as the CTA scrolls into view (substitute for the source's slab float)
-// a-67 Footer CTA Scroll (trigger: section, smoothing 90, all breakpoints) – exact keyframes from the source.
-//   component: y 10% @0 → 0 @50 ; slabs @0 → @100: [x%, y%, rotZ]
-const ctaSec=$('#cta');
-addFx($('.cta_component'),{trigger:ctaSec,smooth:90,frames:()=>[[0,10],[.5,0],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`});
 
 function runFx(force){
   for(const f of scrollFx){
