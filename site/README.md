@@ -8,5 +8,5 @@ Static homepage for AGM Stone (Myrtle Beach, SC). Open `index.html` directly or 
 - `preview.html` – the same page without the document shell, used for the claude.ai preview artifact
 - `img/` – interior photos (Unsplash) and procedurally rendered stone textures
 
-Placeholders to replace before launch: phone (843) 555-0123, info@agmstone.com, street address,
-the brand-promise slider (swap in real Google reviews), and the slab names/SKUs in the "Newest Showroom Stock" list.
+Business details come from the AGM Stone Google Business Profile (address, phone, hours, Facebook, 5-star reviews).
+Still placeholder: email (none listed), slab names/SKUs in "Newest Showroom Stock", and the logo mark.
