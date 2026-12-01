@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGM Stone | Myrtle Beach Countertops</title>
+<meta name="description" content="AGM Stone fabricates and installs custom marble, quartzite, granite and quartz countertops for kitchens and baths across Myrtle Beach and the Grand Strand.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --white:#fff;
+  --text-primary:#333b3f; --text-secondary:#aaa; --text-alternate:#fff;
+  --border-secondary:#aaa; --bg-alternate:#333b3f; --neutral-lightest:#eee;
+  --ease:cubic-bezier(.25,.1,.25,1);
+  --out-quart:cubic-bezier(.165,.84,.44,1);
+  --in-out-quart:cubic-bezier(.77,0,.175,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis{height:auto}
+body{margin:0;background:#fff;color:var(--text-primary);font-family:Gabarito,system-ui,sans-serif;font-size:1rem;line-height:1.333;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,h5,h6,p{margin:0;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- Utilities (mirroring the source system) ---------- */
+.padding-global{padding-left:5%;padding-right:5%}
+.container-large{width:100%;max-width:80rem;margin:0 auto}
+.container-small{width:100%;max-width:48rem;margin:0 auto}
+.padding-section-large{padding-top:7rem;padding-bottom:7rem}
+.padding-section-medium{padding-top:5rem;padding-bottom:5rem}
+.heading-style-h1{font-size:4.5rem;line-height:1;letter-spacing:-.03em}
+.heading-style-h1.is-hero{font-size:5rem}
+.heading-style-h2{font-size:3rem;line-height:1;letter-spacing:-.02em}
+.heading-style-h3{font-size:2.5rem;line-height:1.2;letter-spacing:-.02em}
+.heading-style-h4{font-size:2rem;line-height:1.3}
+.heading-style-h5{font-size:1.5rem;line-height:1.4}
+.text-size-large{font-size:1.25rem;line-height:1.5}
+.text-size-medium{font-size:1.125rem;line-height:1.25}
+.text-size-small{font-size:.875rem}
+.text-size-tiny{font-size:.75rem}
+.caps{text-transform:uppercase;letter-spacing:.4em}
+.text-secondary{color:var(--text-secondary)}
+.text-white{color:#fff}
+.text-center{text-align:center}
+
+/* ---------- Buttons ---------- */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;padding:.75rem 1.5rem;border:1px solid #333b3f80;background:transparent;color:#000;text-decoration:none;font-size:1rem;line-height:1;cursor:pointer;white-space:nowrap;
+  transition:border-color .2s var(--in-out-quart),background-color .3s,color .3s,opacity .3s}
+.button:hover{border-color:#000}
+.button.is-small{padding:.5rem 1.25rem;font-size:.9rem}
+.button.is-alternate{color:#fff;border-color:#ffffff4d}
+.button.is-alternate:hover{border-color:#fff}
+.button.is-link{border-width:0 0 1px;border-style:solid;border-color:#333b3f4d;padding:.25rem 0 .5rem;gap:.5rem}
+.button.is-link:hover{border-bottom-color:#000}
+.button.is-link.is-alternate{border-color:#ffffff80;color:#fff;padding-bottom:.3rem}
+.button.is-link.is-alternate:hover{border-color:#fff}
+.button svg{width:1rem;height:1rem;flex:none}
+.button.is-link svg{width:.85rem;height:.85rem}
+.button-group{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.button-group.is-center{justify-content:center}
+.button-group.is-vertical{flex-direction:column;gap:1.5rem}
+
+/* ---------- Navbar ---------- */
+.navbar{position:absolute;inset:0 0 auto;z-index:50;padding:2rem 2.18rem;color:#fff}
+.navbar_container{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit;transition:color .5s}
+.logo svg.mark{width:2.25rem;height:2rem;flex:none}
+.logo .word{display:flex;flex-direction:column;line-height:1}
+.logo .word b{font-weight:400;font-size:1.3rem;letter-spacing:.08em}
+.logo .word small{font-size:.5rem;letter-spacing:.62em;margin-top:.3rem;opacity:.9}
+.navbar_right{display:flex;align-items:center;gap:1.75rem}
+.navbar_phone{text-decoration:none;font-weight:500;font-size:.95rem;transition:color .5s}
+.menu-btn{width:2rem;height:2rem;position:relative;z-index:2}
+.menu-btn span{position:absolute;left:.25rem;right:.25rem;height:2px;background:currentColor;transition:transform .5s var(--out-quart),opacity .3s,background-color .5s}
+.menu-btn span:nth-child(1){top:.6rem}.menu-btn span:nth-child(2){top:1rem}.menu-btn span:nth-child(3){top:1.4rem}
+.navbar.is-open .menu-btn span:nth-child(1){transform:translateY(.4rem) rotate(45deg)}
+.navbar.is-open .menu-btn span:nth-child(2){opacity:0}
+.navbar.is-open .menu-btn span:nth-child(3){transform:translateY(-.4rem) rotate(-45deg)}
+.nav-menu{position:fixed;inset:0;z-index:1;background:#111416;color:#fff;display:none;opacity:0;transition:opacity .3s var(--ease);overflow:auto}
+.nav-menu.is-visible{display:block}
+.nav-menu.is-open{opacity:1}
+.nav-menu_inner{max-width:80rem;margin:0 auto;padding:9rem 5% 4rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+.nav-menu_col h4{font-size:.8rem;letter-spacing:.3em;color:#ffffff80;margin-bottom:1.5rem;display:flex;gap:1rem}
+.nav-menu_col a{display:block;text-decoration:none;font-size:1.6rem;line-height:1.6;opacity:.85;transition:opacity .3s,transform .5s var(--out-quart)}
+.nav-menu_col a:hover{opacity:1;transform:translateX(.4rem)}
+.nav-menu_cta{grid-column:1/-1;display:flex;gap:1rem;border-top:1px solid #ffffff26;padding-top:2rem;margin-top:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* ---------- Hero (header103) ---------- */
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--bg-alternate)}
+.hero_tabs-content{position:relative;min-height:100vh;max-height:60rem}
+.hero_pane{position:absolute;inset:0;transition:opacity .6s ease-out}
+.hero_pane-content{position:relative;height:100%;display:flex;align-items:center;justify-content:center;text-align:center}
+/* Crossfade logic copied from the source's custom CSS */
+.hero_pane:not(.is-current){z-index:0;opacity:0;transition-delay:.3s}
+.hero_pane:not(.is-current) .hero_content{transform:translate(0,20%);transition:transform .4s ease-out,opacity .4s ease-out;transition-delay:0s;opacity:0}
+.hero_pane.is-current{z-index:1;opacity:1;transition-delay:0s}
+.hero_pane.is-current .hero_content{transform:none;transition:transform .4s ease-out,opacity .4s ease-out;transition-delay:.4s;opacity:1}
+.hero_content-outer{will-change:transform}
+.hero_content .caps{letter-spacing:7.2px;margin-bottom:1rem}
+.hero_content h1{margin-bottom:1rem}
+.hero_content .button-group{margin-top:2rem}
+.hero_image-wrapper{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bg-alternate)}
+.hero_overlay{position:absolute;inset:0;z-index:1;background:#0003}
+.hero_overlay.is-darker{background:#00000080}
+.hero_overlay.is-fade{opacity:0;transition:opacity 1s var(--out-quart) 1.5s}
+.hero_overlay.is-fade.is-in{opacity:1}
+.hero_image{position:absolute;left:0;top:-6%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.hero_pane.is-video .hero_image{animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{scale:1}to{scale:1.12}}
+.hero_tabs-menu{position:absolute;z-index:2;left:0;right:0;bottom:5rem;max-width:30rem;margin:0 auto;padding:0 5vw;display:flex;gap:1rem;justify-content:center}
+.hero_tab-link{flex:1;padding:1rem 2rem;position:relative;cursor:pointer}
+.hero_tab-load-base{position:absolute;inset:auto 0 0;height:.25rem;background:#fff3}
+.hero_tab-load{height:.25rem;width:0;background:#fff}
+
+/* ---------- Stone types slider (gallery22) ---------- */
+.section_types{overflow:hidden}
+.intro-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.intro-row .heading-style-h3{max-width:48rem}
+.types_slider{position:relative;padding-bottom:5rem;margin-top:5rem}
+.types_mask{overflow:visible}
+.types_track{display:flex;gap:2rem;transition:transform .5s var(--ease)}
+.type-card{position:relative;flex:0 0 calc(50% - 1rem);min-height:max(50vh,28rem);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;text-decoration:none;color:#fff;overflow:hidden}
+.type-card_image-wrapper{position:absolute;inset:0;overflow:hidden}
+.type-card_image{width:100%;height:120%;object-fit:cover;will-change:transform}
+.type-card_overlay{position:absolute;inset:0;background-image:linear-gradient(#0000 28%,#000);opacity:.5;transition:opacity .5s var(--ease)}
+.type-card h3{position:relative;font-size:2.5rem;line-height:1.2;letter-spacing:-1.2px;text-transform:uppercase}
+.type-card_bottom{position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
+  transition:transform .5s var(--out-quart),opacity .5s var(--out-quart),max-height .5s var(--out-quart);max-height:4rem}
+.type-card_link{position:relative;margin-top:1rem;padding-bottom:.35rem;font-size:1rem}
+.type-card_line{position:absolute;left:0;bottom:0;height:1px;background:#fff;width:100%;transform-origin:left;transition:transform .5s var(--out-quart)}
+@media (hover:hover) and (min-width:992px){
+  .type-card_bottom{opacity:0;transform:translateY(100%);max-height:0}
+  .type-card:hover .type-card_bottom{opacity:1;transform:none;max-height:4rem}
+  .type-card:hover .type-card_overlay{opacity:.8}
+  .type-card_line{transform:scaleX(.66)}
+  .type-card:hover .type-card_line{transform:scaleX(1)}
+}
+.slider-arrow{position:absolute;bottom:0;width:3rem;height:3rem;border:1px solid #333b3f4d;border-radius:100%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,opacity .3s}
+.slider-arrow:hover{border-color:#000}
+.slider-arrow[disabled]{opacity:.35;cursor:default}
+.slider-arrow svg{width:1rem;height:1rem}
+.slider-arrow.is-right{right:0}
+.slider-arrow.is-left{right:3.6rem}
+
+/* ---------- Interior (home_header-2) ---------- */
+.interior_grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.interior_left{display:flex;flex-direction:column}
+.interior_left .heading-style-h2{width:128%;margin-bottom:5rem;position:relative;z-index:1}
+.interior_right{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.interior_group{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.img-frame{overflow:hidden;width:100%}
+.img-frame img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.interior_img1{aspect-ratio:2.5/3}
+.interior_img2{aspect-ratio:2/3;margin-top:25%}
+.interior_img3{aspect-ratio:2/3}
+.interior_text{border-left:1px solid var(--border-secondary);margin:5rem 10% 0 0;padding-left:5%}
+.interior_text p{font-size:1.125rem;line-height:1.333;margin-bottom:2rem}
+
+/* ---------- Trust (home_header-3) ---------- */
+.trust_row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem 3.5rem;padding:.5rem 0;margin-top:2rem}
+.wordmark{color:#111;line-height:1;white-space:nowrap}
+.wm1{font:700 italic 2.6rem/1 Georgia,serif;letter-spacing:-.04em}
+.wm2{font:400 1.8rem/1 Gabarito;letter-spacing:.5em}
+.wm3{font:700 2.4rem/1 Gabarito;letter-spacing:.06em}
+.wm4{font:300 2.5rem/1 Gabarito;letter-spacing:.02em;text-transform:lowercase}
+.wm5{font:400 1.9rem/1 Gabarito;letter-spacing:.15em;display:flex;gap:.6rem;align-items:center}
+.wm6{font:400 2.4rem/1 "Brush Script MT","Segoe Script",cursive}
+.wm7{font:600 2.2rem/1 Georgia,serif;letter-spacing:-.02em}
+.wm8{font:400 2rem/1 Georgia,serif;letter-spacing:.25em}
+.wm9{font:700 1.4rem/1 Gabarito;letter-spacing:.12em;border:2px solid #111;padding:.55rem .8rem}
+.wm10{font:500 2rem/1 Gabarito;letter-spacing:.35em;font-variant:small-caps}
+
+/* ---------- Colour accordion (shop-colour) ---------- */
+.colour_component{display:flex;width:100%;height:30rem;overflow:hidden;margin-top:2rem}
+.colour_item{position:relative;display:flex;width:5rem;min-width:5rem;height:30rem;overflow:hidden;border-left:2px solid #fff;border-right:2px solid #fff;transition:width .5s var(--ease);cursor:pointer}
+.colour_item.is-active{width:100%}
+.colour_bg{position:absolute;inset:0;overflow:hidden}
+.colour_bg img{position:absolute;inset:0;width:100%;height:110%;object-fit:cover;transform:scale(1.1);transition:transform .5s var(--out-quart);will-change:transform}
+.colour_overlay{position:absolute;inset:0;mix-blend-mode:multiply;background-image:linear-gradient(45deg,#000,#0000 47%);opacity:.75;transition:opacity .5s var(--out-quart)}
+.colour_overlay.is-hover{background-image:linear-gradient(218deg,#000 1%,#0000 36%);opacity:0}
+.colour_col{position:relative;z-index:2;width:5rem;min-width:5rem;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:2rem 0;color:#fff}
+.colour_vtext{font-size:2.5rem;font-weight:600;letter-spacing:-1.2px;line-height:1.5;writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;transition:translate .5s var(--out-quart)}
+.colour_htext{display:none}
+.colour_arrow{position:absolute;z-index:3;top:.75rem;right:.75rem;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;transition:opacity .5s var(--out-quart)}
+.colour_arrow svg{width:1.25rem;height:1.25rem}
+.colour_explore{position:absolute;z-index:3;top:1.6rem;right:3.6rem;color:#fff;font-size:.85rem;letter-spacing:.2em;opacity:0;text-shadow:0 1px 8px #0009;white-space:nowrap;transition:opacity .5s var(--out-quart)}
+@media (hover:hover){.colour_item.is-active:hover .colour_explore{opacity:1}}
+.colour_item.is-active .colour_overlay.is-hover{opacity:.55}
+@media (hover:hover){
+  .colour_item:hover .colour_overlay{opacity:1;transition-timing-function:var(--ease)}
+  .colour_item:hover .colour_overlay.is-hover{opacity:1}
+  .colour_item:hover .colour_vtext{translate:0 -10%}
+  .colour_item:hover .colour_bg img{transform:scale(1.15);transition-duration:1s}
+  .colour_item:hover .colour_arrow{opacity:1}
+}
+
+/* ---------- Features w/ 3D slab (home_header-4) ---------- */
+.feature_grid{display:grid;grid-template-columns:.75fr 1fr;gap:5rem;align-items:center}
+.feature_content p{margin-top:1rem}
+.feature_content .button-group{margin-top:2rem;gap:1.5rem}
+.slab-scene{position:relative;height:34rem;perspective:1600px;display:flex;align-items:center;justify-content:center}
+.slab3d{position:relative;width:24rem;height:15rem;transform-style:preserve-3d;will-change:transform}
+.slab3d .face{position:absolute;background-size:cover;background-position:center;backface-visibility:hidden}
+.slab3d .f-top,.slab3d .f-bot{width:24rem;height:15rem}
+.slab3d .f-top{transform:translateZ(1rem)}
+.slab3d .f-bot{transform:rotateY(180deg) translateZ(1rem);filter:brightness(.55)}
+.slab3d .f-l,.slab3d .f-r{width:2rem;height:15rem;left:11rem;filter:brightness(.72)}
+.slab3d .f-l{transform:rotateY(-90deg) translateZ(12rem)}
+.slab3d .f-r{transform:rotateY(90deg) translateZ(12rem)}
+.slab3d .f-t,.slab3d .f-b{width:24rem;height:2rem;top:6.5rem;filter:brightness(.85)}
+.slab3d .f-t{transform:rotateX(90deg) translateZ(7.5rem)}
+.slab3d .f-b{transform:rotateX(-90deg) translateZ(7.5rem);filter:brightness(.6)}
+.slab-shadow{position:absolute;bottom:2.5rem;left:50%;width:22rem;height:3rem;margin-left:-11rem;border-radius:50%;background:radial-gradient(#0000004d,#0000 70%);filter:blur(6px);will-change:transform,opacity}
+.slab-swatches{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:.5rem}
+.slab-swatches button{width:1.6rem;height:1.6rem;border-radius:50%;background-size:cover;border:2px solid #fff;box-shadow:0 0 0 1px #333b3f40;transition:box-shadow .3s,transform .3s var(--out-quart)}
+.slab-swatches button.is-active,.slab-swatches button:hover{box-shadow:0 0 0 1px #333b3f;transform:scale(1.12)}
+
+/* ---------- Newest stock slider (home_header-5) ---------- */
+.section_stock{background-image:linear-gradient(168deg,var(--neutral-lightest),#fff 62%)}
+.stock_slider{position:relative;overflow:hidden}
+.stock_track{display:flex;transition:transform .5s var(--ease)}
+.stock_item{flex:0 0 100%;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.stock_specs{display:flex;justify-content:space-between;margin-bottom:.5rem}
+.stock_scene{position:relative;aspect-ratio:1280/760;overflow:hidden;background:#2a2b2d}
+.stock_scene-inner{position:absolute;inset:0;transition:transform .8s var(--ease),filter .5s var(--ease)}
+.stock_wall{position:absolute;inset:0 0 22%;background:radial-gradient(120% 80% at 50% 10%,#3b3c3f,#1d1e20);}
+.stock_wall::after{content:"";position:absolute;inset:0;opacity:.35;background-image:repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 7px),repeating-linear-gradient(0deg,#00000014 0 2px,#0000 2px 9px)}
+.stock_floor{position:absolute;inset:78% 0 0;background:linear-gradient(#5d6063,#3f4245);}
+.stock_floor::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 0,#ffffff1f,#0000 60%)}
+.stock_slab{position:absolute;left:0;right:0;top:20%;height:58%;background-size:cover;background-position:center;box-shadow:0 30px 40px -20px #0009}
+.stock_item.is-lifting .stock_slab{animation:lift 3.6s var(--out-quart) both}
+.stock_item.is-lifting .stock_clamp{animation:clamp 3.6s var(--out-quart) both}
+@keyframes lift{0%{transform:translateY(40%)}55%{transform:translateY(-2%)}75%{transform:translateY(1%)}100%{transform:translateY(0)}}
+@keyframes clamp{0%{transform:translate(-50%,40%)}55%{transform:translate(-50%,-2%)}75%{transform:translate(-50%,1%)}100%{transform:translate(-50%,0)}}
+.stock_clamp{position:absolute;left:50%;top:0;width:7%;height:33%;transform:translate(-50%,0)}
+.stock_clamp .cable{position:absolute;left:50%;top:-10%;width:4%;height:42%;margin-left:-2%;background:linear-gradient(90deg,#111,#555,#111)}
+.stock_clamp .shackle{position:absolute;left:50%;top:22%;width:42%;aspect-ratio:1;margin-left:-21%;border:.35vw solid #b9bcbf;border-radius:50% 50% 30% 30%;border-bottom-color:transparent}
+.stock_clamp .bolt{position:absolute;left:28%;right:28%;top:37%;height:5%;background:#d9a11c;border-radius:4px}
+.stock_clamp .body{position:absolute;left:0;right:0;top:41%;height:37%;background:linear-gradient(90deg,#c8510f,#f07a1e 40%,#c8510f);border-radius:12% 12% 4% 4%}
+.stock_clamp .jaw{position:absolute;left:4%;right:4%;top:70%;height:36%;background:linear-gradient(90deg,#b8b8b4,#e6e6e2 50%,#b8b8b4);border-radius:6% 6% 14% 14%;display:flex;align-items:center;justify-content:center;font:700 clamp(.6rem,1.2vw,1.2rem)/1 Gabarito;color:#0000002e;letter-spacing:.05em}
+.stock_name{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.75rem}
+.stock_sku{font-size:.75rem;color:var(--text-secondary);margin-top:.2rem}
+@media (hover:hover) and (min-width:992px){
+  .stock_item:hover .stock_scene-inner{transform:scale(1.1);filter:brightness(.6)}
+}
+.stock_arrows{display:flex;gap:.5rem;justify-content:flex-end;margin-bottom:1rem}
+.stock_arrows button{width:2rem;height:2rem;border-radius:100%;display:flex;align-items:center;justify-content:center;color:var(--text-primary);background:#fff;transition:background .3s}
+.stock_arrows button:hover{background:#e6e6e6}
+.stock_arrows svg{width:1rem;height:1rem}
+.stock_dots{display:flex;justify-content:center;gap:.6rem;margin-top:2rem}
+.stock_dots button{width:.5rem;height:.5rem;border-radius:50%;background:#333b3f33;transition:background .3s}
+.stock_dots button.is-active{background:var(--text-primary)}
+
+/* ---------- Testimonial slider (home_header-6) ---------- */
+.quotes{position:relative;padding-bottom:4rem}
+.quotes_mask{overflow:hidden}
+.quotes_track{display:flex;transition:transform .5s var(--ease)}
+.quotes_slide{flex:0 0 100%;padding:0 4rem}
+.quotes_content{max-width:50.8rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.quotes_icons{display:flex;gap:.25rem;margin-bottom:2rem;color:var(--text-secondary)}
+.quotes_icons svg{width:1.25rem;height:1.25rem}
+.quotes_content .heading-style-h4{margin:0}
+.quotes_client{padding-top:2rem;font-size:1.25rem}
+.quotes_arrow{position:absolute;top:50%;margin-top:-3rem;width:2rem;height:2rem;border-radius:100%;display:flex;align-items:center;justify-content:center;transition:background .3s}
+.quotes_arrow:hover{background:#eee}
+.quotes_arrow svg{width:1rem;height:1rem}
+.quotes_arrow.is-left{left:0}.quotes_arrow.is-right{right:0}
+.quotes_nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:.6rem;height:1.75rem;align-items:center}
+.quotes_nav button{width:.5rem;height:.5rem;border-radius:50%;background:#333b3f33}
+.quotes_nav button.is-active{background:var(--text-primary)}
+
+/* ---------- Scroll gallery ---------- */
+.section_scroll-gallery{overflow:hidden}
+.scroll-gallery{display:grid;grid-template-columns:1fr 1.25fr .9fr 1.5fr 1fr;gap:4rem;width:100vw;align-items:start;will-change:transform}
+.scroll-gallery img{width:100%}
+.sg-1{margin-top:1rem}.sg-2{margin-top:3rem}.sg-4{margin-top:5rem}.sg-5{margin-top:2rem}
+
+/* ---------- Visit banner (home_benefits-2) ---------- */
+.visit_card{position:relative;z-index:5;min-height:40rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem;overflow:hidden;color:#fff;text-align:center}
+.visit_bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#333}
+.visit_bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 24s ease-in-out infinite alternate}
+.visit_bg::after{content:"";position:absolute;inset:0;background:#00000080}
+.visit_card .icon{width:3rem;height:3rem;margin:0 auto 1rem}
+.visit_card .caps{letter-spacing:7.2px;margin-top:1rem}
+.visit_card .button-group{margin-top:2rem}
+
+/* ---------- Footer CTA ---------- */
+.section_cta{position:relative;height:55rem;overflow:hidden}
+.cta_component{position:relative;z-index:5;max-width:64rem;margin:0 auto}
+.cta_heading{max-width:45.5rem;margin:0 auto}
+.cta_heading .heading-style-h4{margin-bottom:.5rem}
+.cta_heading .heading-style-h1{font-size:4rem}
+.cta_slabs{position:absolute;left:0;right:0;bottom:0;height:24rem;max-width:80rem;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+.cta_slab{position:relative;display:flex;justify-content:center;will-change:transform}
+.cta_slab .piece{width:78%;aspect-ratio:3/3.4;background-size:220%;background-position:center;filter:drop-shadow(5px 26px 15px #00000030);transform:translateY(25%) rotate(var(--r,0deg))}
+.cta_slab.s1 .piece{clip-path:polygon(2% 4%,30% 0,62% 3%,99% 1%,97% 40%,100% 99%,55% 97%,3% 100%,0 55%)}
+.cta_slab.s2 .piece{clip-path:polygon(0 2%,45% 0,100% 3%,98% 50%,100% 100%,40% 98%,1% 100%,2% 45%)}
+.cta_slab.s3 .piece{clip-path:polygon(3% 0,100% 2%,97% 35%,99% 100%,60% 97%,0 100%,2% 60%)}
+.cta_slab.s4 .piece{clip-path:polygon(0 4%,20% 0,55% 3%,97% 0,100% 60%,96% 100%,2% 98%,4% 40%)}
+.cta_slab.s1{z-index:4}.cta_slab.s2{z-index:4}.cta_slab.s3{z-index:6}.cta_slab.s4{z-index:4}
+.cta_wrap{width:100%;display:flex;justify-content:center;filter:drop-shadow(5px 26px 15px #00000030)}
+
+/* ---------- Footer ---------- */
+.footer{background:#000;color:#fff}
+.footer_top{display:grid;grid-template-columns:1fr auto auto;gap:5vw;padding:3rem 0 4rem}
+.footer_cta{display:flex;gap:1rem;border:1px solid #ffffff80;padding:1.5rem;margin-top:2rem;max-width:30rem}
+.footer_cta svg{width:1.5rem;height:1.5rem;flex:none}
+.footer_cta p{font-size:1.125rem;margin-bottom:1rem}
+.footer_col h5{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;font-weight:500}
+.footer_col a{display:block;font-size:.85rem;padding:.35rem 0;text-decoration:none;opacity:.95;transition:opacity .3s}
+.footer_col a:hover{opacity:.6}
+.footer_col .button{display:inline-flex;margin-top:1rem;font-size:.75rem;padding:.4rem .8rem}
+.news{margin-top:2rem}
+.news label{display:block;font-size:.75rem;text-transform:uppercase;margin-bottom:.5rem}
+.news form{display:flex;border-bottom:1px solid #fff;width:14rem}
+.news input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:.85rem;padding:.6rem .4rem;outline:none}
+.news input::placeholder{color:#ffffffb3}
+.news button svg{width:1rem;height:1rem}
+.footer_bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:1.5rem 0 2rem;font-size:.85rem}
+.footer_bottom .line{display:flex;gap:.5rem;align-items:center;margin-top:.35rem}
+.footer_bottom svg{width:1rem;height:1rem}
+.footer_bottom small{font-size:.7rem;opacity:.9}
+
+/* ---------- Modal (a-115 / a-129: fade 200ms) ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .2s var(--ease);padding:1rem}
+.modal.is-visible{display:flex}
+.modal.is-open{opacity:1}
+.modal_bg{position:absolute;inset:0;background:#000000b3}
+.modal_box{position:relative;background:#fff;width:100%;max-width:40rem;max-height:calc(100vh - 2rem);overflow:auto;padding:3rem}
+.modal_close{position:absolute;top:1.25rem;right:1.25rem;width:2rem;height:2rem}
+.modal_close svg{width:1.25rem;height:1.25rem}
+.modal h3{margin-bottom:.5rem}
+.modal p.sub{color:#666;margin-bottom:2rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:.8rem;margin-bottom:.35rem;color:#555}
+.field input,.field select,.field textarea{width:100%;border:1px solid #333b3f33;background:#fff;padding:.8rem;font:inherit;color:inherit;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#333b3f}
+.field textarea{min-height:7rem;resize:vertical}
+.form-done{display:none;text-align:center;padding:2rem 0}
+.modal.is-done form{display:none}.modal.is-done .form-done{display:block}
+.modal .button.is-solid{background:var(--bg-alternate);color:#fff;border-color:var(--bg-alternate)}
+.modal .button.is-solid:hover{background:#000}
+
+.sx{will-change:transform}
+
+/* ---------- Responsive ---------- */
+@media (max-width:991px){
+  .heading-style-h1.is-hero{font-size:3.75rem}
+  .heading-style-h2{font-size:2.75rem}
+  .heading-style-h3{font-size:2.25rem}
+  .padding-section-large{padding-top:6rem;padding-bottom:6rem}
+  .interior_grid,.feature_grid{grid-template-columns:1fr;gap:3rem}
+  .interior_left .heading-style-h2{width:100%;margin-bottom:3rem}
+  .interior_text{margin-top:3rem}
+  .type-card{flex-basis:80%}
+  .colour_component{flex-direction:column;height:auto}
+  .colour_item{width:100%!important;min-width:0;height:5rem;flex-direction:column;border-width:2px 0;transition:height .5s var(--ease)}
+  .colour_item.is-active{height:20rem}
+  .colour_col{width:100%;height:5rem;min-width:0;flex-direction:row;justify-content:flex-start;padding:0 1.5rem}
+  .colour_vtext{display:none}
+  .colour_htext{display:block;font-size:1.5rem;font-weight:700;text-transform:uppercase}
+  .colour_arrow{opacity:1;top:1.25rem}
+  .scroll-gallery{gap:2rem;width:180vw}
+  .footer_top{grid-template-columns:1fr 1fr}
+  .footer_top>div:first-child{grid-column:1/-1}
+  .nav-menu_inner{grid-template-columns:1fr 1fr}
+  .slab-scene{height:26rem}
+  .slab3d{transform:scale(.8)}
+}
+@media (max-width:767px){
+  .heading-style-h1.is-hero{font-size:2.75rem}
+  .heading-style-h1,.cta_heading .heading-style-h1{font-size:2.6rem}
+  .heading-style-h2{font-size:2.25rem}
+  .heading-style-h3{font-size:1.75rem}
+  .heading-style-h4{font-size:1.4rem}
+  .padding-section-large{padding-top:4rem;padding-bottom:4rem}
+  .padding-section-medium{padding-top:3rem;padding-bottom:3rem}
+  .navbar{padding:1.25rem 5%}
+  .navbar_phone,.navbar .hide-mobile{display:none}
+  .intro-row{flex-direction:column;align-items:flex-start}
+  .intro-row .hide-mobile{display:none}
+  .types_slider{margin-top:2.5rem}
+  .type-card{flex-basis:88%;min-height:24rem;padding:1.5rem}
+  .type-card h3{font-size:2rem}
+  .interior_group{gap:1rem}
+  .trust_row{gap:1.5rem 2rem}
+  .trust_row .wordmark{transform:scale(.7)}
+  .quotes_slide{padding:0 2.5rem}
+  .stock_scene{aspect-ratio:4/3.4}
+  .section_cta{height:44rem}
+  .cta_slabs{height:13rem;gap:8px}
+  .visit_card{min-height:30rem;padding:2rem}
+  .footer_top{grid-template-columns:1fr}
+  .footer_bottom{flex-direction:column;align-items:flex-start}
+  .nav-menu_inner{grid-template-columns:1fr;padding-top:7rem}
+  .nav-menu_col a{font-size:1.35rem}
+  .form-grid{grid-template-columns:1fr}
+  .modal_box{padding:2rem 1.5rem}
+  .slab-scene{height:20rem}
+  .slab3d{transform:scale(.62)}
+  .hero_tabs-menu{bottom:3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 16 16"><path d="M15 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-upright" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 20 20"><path d="M10 2 18 10 10 18 2 10z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 40 36"><path d="M2 34 14 4l6 14 6-14 12 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 34h24" stroke="currentColor" stroke-width="2.4"/></symbol>
+</svg>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar" id="navbar">
+  <div class="navbar_container">
+    <a href="#top" class="logo" aria-label="AGM Stone home">
+      <svg class="mark"><use href="#i-mark"/></svg>
+      <span class="word"><b>AGM STONE</b><small>COUNTERTOPS</small></span>
+    </a>
+    <div class="navbar_right">
+      <a href="#" class="button is-alternate is-small hide-mobile" data-open="enquire">Free Estimate</a>
+      <a href="tel:+18435550123" class="navbar_phone">(843) 555-0123</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="nav-menu" id="navMenu" data-lenis-prevent>
+    <div class="nav-menu_inner">
+      <div class="nav-menu_col"><h4><span>01</span>STONE RANGE</h4>
+        <a href="#types">Marble</a><a href="#types">Quartzite</a><a href="#types">Granite</a><a href="#types">Quartz</a><a href="#types">Dolomite</a><a href="#stock">Remnants &amp; Specials</a></div>
+      <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
+        <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
+      <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
+        <a href="#feature">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#cta">Contact</a></div>
+      <div class="nav-menu_cta">
+        <span class="text-size-large">Visit our Myrtle Beach showroom</span>
+        <a href="#" class="button is-alternate" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+<!-- ================= HERO (header103) ================= -->
+<header class="hero" id="hero">
+  <div class="hero_tabs-content">
+    <div class="hero_pane is-video is-current" data-delay="12000">
+      <div class="hero_pane-content">
+        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
+          <div class="hero_content">
+            <h2 class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</h2>
+            <h1 class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</h1>
+            <div class="button-group is-center is-vertical">
+              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="hero_image-wrapper"><div class="hero_overlay is-fade"></div><div class="hero_overlay"></div><img class="hero_image" src="img/hero-1.webp" alt="Kitchen with a white marble waterfall island" fetchpriority="high"></div>
+    </div>
+    <div class="hero_pane" data-delay="6000">
+      <div class="hero_pane-content">
+        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
+          <div class="hero_content">
+            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
+            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
+            <div class="button-group is-center is-vertical">
+              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="hero_image-wrapper"><div class="hero_overlay" style="background:#00000061"></div><img class="hero_image" src="img/hero-2.webp" alt="White kitchen with a marble-topped island"></div>
+    </div>
+    <div class="hero_pane" data-delay="6000">
+      <div class="hero_pane-content">
+        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
+          <div class="hero_content">
+            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
+            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
+            <div class="button-group is-center is-vertical">
+              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="hero_image-wrapper"><div class="hero_overlay is-darker"></div><img class="hero_image" src="img/hero-3.webp" alt="Dark granite kitchen countertop"></div>
+    </div>
+    <div class="hero_pane" data-delay="6000">
+      <div class="hero_pane-content">
+        <div class="padding-global"><div class="container-small"><div class="padding-section-large hero_content-outer sx-hero">
+          <div class="hero_content">
+            <div class="text-size-medium caps text-white">MYRTLE BEACH SHOWROOM</div>
+            <div class="heading-style-h1 is-hero text-white">Custom Stone Countertops, Crafted on the Grand Strand</div>
+            <div class="button-group is-center is-vertical">
+              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="hero_image-wrapper"><div class="hero_overlay"></div><img class="hero_image" src="img/hero-4.webp" alt="Modern kitchen with a stone island"></div>
+    </div>
+  </div>
+  <div class="hero_tabs-menu" role="tablist">
+    <button class="hero_tab-link" role="tab" aria-label="Slide 1"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
+    <button class="hero_tab-link" role="tab" aria-label="Slide 2"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
+    <button class="hero_tab-link" role="tab" aria-label="Slide 3"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
+    <button class="hero_tab-link" role="tab" aria-label="Slide 4"><div class="hero_tab-load-base"><div class="hero_tab-load"></div></div></button>
+  </div>
+</header>
+
+<!-- ================= STONE TYPES (gallery22) ================= -->
+<section class="section_types" id="types">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <div class="intro-row">
+      <h2 class="heading-style-h3">Browse our range of premium stone slabs, all in stock at our <span class="text-secondary">Myrtle Beach Showroom.</span></h2>
+      <a href="#stock" class="button hide-mobile">Browse All <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="types_slider" id="typesSlider">
+      <div class="types_mask">
+        <div class="types_track">
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/white.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Marble</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/taj.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartzite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/granite.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Granite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/dolomite.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartz</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/quartzite.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Dolomite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/nero-wave.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Soapstone</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/onyx.webp" alt="" loading="lazy"></div><div class="type-card_overlay"></div><h3>Onyx</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+        </div>
+      </div>
+      <button class="slider-arrow is-left" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button>
+      <button class="slider-arrow is-right" aria-label="Next"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ================= INTERIOR (home_header-2) ================= -->
+<section id="interior">
+  <div class="padding-global"><div class="container-large">
+    <div class="interior_grid sx-offset" data-smooth="80">
+      <div class="interior_left">
+        <h2 class="heading-style-h2"><span class="text-secondary">The kitchen of</span> your dreams, <span class="text-secondary">crafted in</span> Stone.</h2>
+        <div class="img-frame interior_img1"><img class="sx-par" data-smooth="90" src="img/interior-main.webp" alt="Marble countertop with pendant lights" loading="lazy"></div>
+      </div>
+      <div class="interior_right">
+        <div class="interior_group">
+          <div class="img-frame interior_img2"><img class="sx-par" data-smooth="90" src="img/interior-2.webp" alt="Stone bathroom vanity" loading="lazy"></div>
+          <div class="img-frame interior_img3"><img class="sx-par" data-smooth="90" src="img/interior-3.webp" alt="Stone breakfast bar" loading="lazy"></div>
+        </div>
+        <div class="interior_text">
+          <p>At AGM Stone, we're passionate about turning natural stone into the centerpiece of your home. Our team hand-selects every slab, templates with laser precision and fabricates in-house, so your countertops fit flawlessly. Visit our showroom and let our specialists guide you from first sample to final install.</p>
+          <a href="#types" class="button is-link">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= TRUST (home_header-3) ================= -->
+<section>
+  <div class="padding-global"><div class="container-large"><div class="padding-section-medium sx-offset" data-smooth="50">
+    <h3 class="heading-style-h3 text-center"><span class="text-secondary">Crafted for</span> every surface <span class="text-secondary">of the</span> Grand Strand.</h3>
+    <div class="trust_row">
+      <span class="wordmark wm1">Kitchens</span>
+      <span class="wordmark wm2">ISLANDS</span>
+      <span class="wordmark wm3">VANITIES</span>
+      <span class="wordmark wm4">bar tops</span>
+      <span class="wordmark wm5"><svg width="22" height="22"><use href="#i-gem"/></svg>FIREPLACES</span>
+      <span class="wordmark wm6">Outdoor Kitchens</span>
+      <span class="wordmark wm7">Showers.</span>
+      <span class="wordmark wm9">COMMERCIAL</span>
+      <span class="wordmark wm8">Backsplash</span>
+      <span class="wordmark wm10">Laundry</span>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ================= COLOUR (shop-colour) ================= -->
+<section id="colour">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <div class="intro-row">
+      <h2 class="heading-style-h2"><span class="text-secondary">Browse Range by</span> Colour.</h2>
+      <a href="#stock" class="button hide-mobile">Browse All <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="colour_component" id="colours"></div>
+  </div></div></div>
+</section>
+
+<!-- ================= FEATURE + 3D SLAB (home_header-4) ================= -->
+<section id="feature">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <div class="feature_grid sx-offset" data-smooth="80">
+      <div class="feature_content">
+        <h2 class="heading-style-h3"><span class="text-secondary">Hand Selected,</span> Custom Cut, <span class="text-secondary">Expertly</span> Installed <span class="text-secondary">in Myrtle Beach</span></h2>
+        <p class="text-size-large">From Calacatta marble to Taj Mahal quartzite, we source exceptional slabs and fabricate them in our own shop – then install them with care, often in as little as 7–10 days from template.</p>
+        <div class="button-group">
+          <a href="#" class="button" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
+          <a href="#types" class="button is-link">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="slab-scene" id="slabScene">
+        <div class="slab-shadow" id="slabShadow"></div>
+        <div class="slab3d" id="slab3d">
+          <div class="face f-top"></div><div class="face f-bot"></div>
+          <div class="face f-l"></div><div class="face f-r"></div>
+          <div class="face f-t"></div><div class="face f-b"></div>
+        </div>
+        <div class="slab-swatches" id="slabSwatches"></div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ================= NEWEST STOCK (home_header-5) ================= -->
+<section class="section_stock" id="stock">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-large sx-offset" data-smooth="80">
+    <div class="intro-row" style="margin-bottom:5rem">
+      <h2 class="heading-style-h2">Newest <span class="text-secondary">Showroom Stock</span></h2>
+      <a href="#" class="button hide-mobile" data-open="enquire">Browse All <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="stock_arrows"><button id="stockPrev" aria-label="Previous slab"><svg><use href="#i-arrow-l"/></svg></button><button id="stockNext" aria-label="Next slab"><svg><use href="#i-arrow"/></svg></button></div>
+    <div class="stock_slider" id="stockSlider"><div class="stock_track" id="stockTrack"></div></div>
+    <div class="stock_dots" id="stockDots"></div>
+  </div></div></div>
+</section>
+
+<!-- ================= QUOTES (home_header-6) ================= -->
+<section id="quotes">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-medium">
+    <div class="quotes" id="quotes-slider">
+      <div class="quotes_mask"><div class="quotes_track">
+        <div class="quotes_slide"><div class="quotes_content">
+          <div class="quotes_icons"><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg></div>
+          <div class="heading-style-h4">You choose the exact slab. We walk the showroom with you, help you see how the veining will run across your island, and lay out every seam before a single cut is made.</div>
+          <p class="quotes_client">Our Slab-Selection Promise</p>
+        </div></div>
+        <div class="quotes_slide"><div class="quotes_content">
+          <div class="quotes_icons"><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg></div>
+          <div class="heading-style-h4">Digital templating, in-house fabrication and our own install crews mean one team owns your project from the first measurement to the final polish.</div>
+          <p class="quotes_client">Our Craftsmanship Promise</p>
+        </div></div>
+        <div class="quotes_slide"><div class="quotes_content">
+          <div class="quotes_icons"><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg></div>
+          <div class="heading-style-h4">Clear, written quotes with no surprises, clean job sites, and a crew that treats your home like their own – from Little River to Pawleys Island.</div>
+          <p class="quotes_client">Our Service Promise</p>
+        </div></div>
+      </div></div>
+      <button class="quotes_arrow is-left" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button>
+      <button class="quotes_arrow is-right" aria-label="Next"><svg><use href="#i-arrow"/></svg></button>
+      <div class="quotes_nav"></div>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ================= SCROLL GALLERY ================= -->
+<div class="section_scroll-gallery" id="scrollGallery">
+  <div class="padding-section-large">
+    <div class="scroll-gallery" id="scrollGalleryTrack">
+      <div class="sg-1"><img src="img/gallery-1.webp" alt="" loading="lazy"></div>
+      <div class="sg-2"><img src="img/gallery-4.webp" alt="" loading="lazy"></div>
+      <div class="sg-3"><img src="img/gallery-3.webp" alt="" loading="lazy"></div>
+      <div class="sg-4"><img src="img/kitchen-white.webp" alt="" loading="lazy"></div>
+      <div class="sg-5"><img src="img/gallery-2.webp" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VISIT (home_benefits-2) ================= -->
+<section id="visit">
+  <div class="padding-global"><div class="container-large"><div class="padding-section-medium">
+    <div class="sx-offset" data-smooth="80">
+      <div class="visit_card">
+        <svg class="icon"><use href="#i-cal"/></svg>
+        <h2 class="heading-style-h2">Visit Our Myrtle Beach Showroom</h2>
+        <h3 class="text-size-medium caps">MYRTLE BEACH, SOUTH CAROLINA</h3>
+        <div class="button-group is-center"><a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
+        <div class="visit_bg"><img src="img/visit-bg.webp" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ================= FOOTER CTA ================= -->
+<section class="section_cta" id="cta">
+  <div class="padding-global"><div class="cta_component"><div class="padding-section-large">
+    <div class="text-center">
+      <div class="cta_heading">
+        <h3 class="heading-style-h4">Get in Touch</h3>
+        <h2 class="heading-style-h1">Your dream countertop awaits. See it, touch it, fall for it – today.</h2>
+      </div>
+      <div class="button-group is-center" style="margin-top:2rem"><a href="#" class="button" data-open="enquire">Enquire Now <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div></div></div>
+  <div class="cta_slabs">
+    <div class="cta_slab s1 sx-slab" data-k="-6"><div class="cta_wrap"><div class="piece" style="background-image:url(img/verde.webp);--r:-2deg"></div></div></div>
+    <div class="cta_slab s2 sx-slab" data-k="4"><div class="cta_wrap"><div class="piece" style="background-image:url(img/dolomite.webp);--r:1deg"></div></div></div>
+    <div class="cta_slab s3 sx-slab" data-k="-9"><div class="cta_wrap"><div class="piece" style="background-image:url(img/grey.webp);--r:-1deg"></div></div></div>
+    <div class="cta_slab s4 sx-slab" data-k="7"><div class="cta_wrap"><div class="piece" style="background-image:url(img/gold.webp);--r:2deg"></div></div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="padding-global"><div class="container-large">
+    <div class="footer_top">
+      <div>
+        <a href="#top" class="logo"><svg class="mark"><use href="#i-mark"/></svg><span class="word"><b>AGM STONE</b><small>COUNTERTOPS</small></span></a>
+        <div class="footer_cta">
+          <svg><use href="#i-cal"/></svg>
+          <div><p>Find your perfect stone in person at our Myrtle Beach showroom.</p>
+          <a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#feature">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#cta">Contact Us</a><a href="#stock">Showroom Stock</a></div>
+      <div class="footer_col"><h5>Connect</h5><a href="mailto:info@agmstone.com">info@agmstone.com</a><a href="tel:+18435550123">(843) 555-0123</a><a href="#">Instagram</a><a href="#">Facebook</a>
+        <a href="#stock" class="button is-alternate">REMNANT DEALS</a>
+        <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
+      </div>
+    </div>
+    <div class="footer_bottom">
+      <div>
+        <div class="line"><svg><use href="#i-pin"/></svg>Myrtle Beach, SC – serving the Grand Strand</div>
+        <div class="line"><svg><use href="#i-clock"/></svg>Mon–Fri: 8:30am – 5pm, Sat: 9am – 2pm</div>
+      </div>
+      <small>© <span id="yr">2026</span> AGM Stone. All rights reserved.</small>
+    </div>
+  </div></div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<div class="modal" id="modal-enquire" role="dialog" aria-modal="true" aria-labelledby="enq-t" data-lenis-prevent>
+  <div class="modal_bg" data-close></div>
+  <div class="modal_box">
+    <button class="modal_close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h3 class="heading-style-h4" id="enq-t">Get a Free Estimate</h3>
+    <p class="sub">Tell us about your project and we'll be in touch within one business day.</p>
+    <form class="form-grid">
+      <div class="field"><label>Name</label><input required></div>
+      <div class="field"><label>Phone</label><input type="tel" required></div>
+      <div class="field full"><label>Email</label><input type="email" required></div>
+      <div class="field"><label>Project</label><select><option>Kitchen countertops</option><option>Bathroom vanity</option><option>Island / waterfall</option><option>Outdoor kitchen</option><option>Other</option></select></div>
+      <div class="field"><label>Material</label><select><option>Not sure yet</option><option>Marble</option><option>Quartzite</option><option>Granite</option><option>Quartz</option></select></div>
+      <div class="field full"><label>Message</label><textarea></textarea></div>
+      <div class="full"><button class="button is-solid" type="submit">Send Enquiry <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+    <div class="form-done"><h4 class="heading-style-h5">Thank you!</h4><p>We've received your enquiry and will be in touch shortly.</p></div>
+  </div>
+</div>
+<div class="modal" id="modal-appt" role="dialog" aria-modal="true" aria-labelledby="appt-t" data-lenis-prevent>
+  <div class="modal_bg" data-close></div>
+  <div class="modal_box">
+    <button class="modal_close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h3 class="heading-style-h4" id="appt-t">Book a Showroom Appointment</h3>
+    <p class="sub">Walk the slabs with a stone specialist – one-on-one, no pressure.</p>
+    <form class="form-grid">
+      <div class="field"><label>Name</label><input required></div>
+      <div class="field"><label>Phone</label><input type="tel" required></div>
+      <div class="field"><label>Preferred date</label><input type="date" required></div>
+      <div class="field"><label>Preferred time</label><select><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Saturday</option></select></div>
+      <div class="field full"><label>Anything we should prepare?</label><textarea></textarea></div>
+      <div class="full"><button class="button is-solid" type="submit">Request Appointment <svg><use href="#i-cal"/></svg></button></div>
+    </form>
+    <div class="form-done"><h4 class="heading-style-h5">You're booked in!</h4><p>We'll confirm your appointment by phone.</p></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDesktop=()=>innerWidth>=992;
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ============ Smooth scroll (Lenis config from source: lerp .5, wheelMultiplier .95, no touch smoothing) ============ */
+const smooth={target:scrollY,current:scrollY,active:false,stopped:false};
+function maxScroll(){return document.documentElement.scrollHeight-innerHeight}
+if(!reduce){
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||smooth.stopped)return;
+    if(e.target.closest('[data-lenis-prevent]'))return;
+    e.preventDefault();
+    let d=e.deltaY; if(e.deltaMode===1)d*=40; else if(e.deltaMode===2)d*=innerHeight;
+    if(!smooth.active){smooth.current=scrollY;smooth.target=scrollY}
+    smooth.target=Math.max(0,Math.min(maxScroll(),smooth.target+d*.95));
+    smooth.active=true;
+  },{passive:false});
+  addEventListener('scroll',()=>{ if(!smooth.active){smooth.current=smooth.target=scrollY} },{passive:true});
+}
+function smoothTick(){
+  if(smooth.active){
+    smooth.current+= (smooth.target-smooth.current)*.5;
+    if(Math.abs(smooth.target-smooth.current)<.5){smooth.current=smooth.target;smooth.active=false}
+    scrollTo(0,smooth.current);
+  }
+}
+function scrollToEl(el){
+  const y=Math.max(0,Math.min(maxScroll(),el.getBoundingClientRect().top+scrollY));
+  if(reduce){scrollTo(0,y);return}
+  const from=scrollY,dist=y-from,dur=Math.min(1600,400+Math.abs(dist)*.35),t0=performance.now();
+  smooth.active=false;
+  const ease=t=>t===1?1:1-Math.pow(2,-10*t);
+  (function step(now){const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(t));smooth.current=smooth.target=scrollY;if(t<1)requestAnimationFrame(step)})(t0);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a||a.hasAttribute('data-open'))return;
+  const id=a.getAttribute('href'); if(id==='#'){e.preventDefault();return}
+  const el=document.querySelector(id); if(!el)return;
+  e.preventDefault(); closeMenu(); scrollToEl(el);
+});
+
+/* ============ Cubic-bezier easing (for IX keyframe segments) ============ */
+function bezier(x1,y1,x2,y2){
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t, sy=t=>((ay*t+by)*t+cy)*t, dx=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{let t=x;for(let i=0;i<8;i++){const e=sx(t)-x;if(Math.abs(e)<1e-5)break;const d=dx(t);if(Math.abs(d)<1e-6)break;t-=e/d}return sy(Math.max(0,Math.min(1,t)))};
+}
+const linear=t=>t;
+
+/* ============ Scroll-progress engine (replicates Webflow IX2 "While scrolling in view") ============
+   progress 0 = element top touches viewport bottom, 1 = element bottom leaves viewport top.
+   smoothing s → each frame value += (target-value)*(1-s/100)  */
+const scrollFx=[];
+function addFx(el,opts){scrollFx.push(Object.assign({el,trigger:opts.trigger||el,val:null},opts))}
+function progressOf(trigger){
+  const r=trigger.getBoundingClientRect();
+  return Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
+}
+function interp(frames,p){
+  if(p<=frames[0][0])return frames[0][1];
+  for(let i=1;i<frames.length;i++){
+    const [p1,v1,ease]=frames[i],[p0,v0]=frames[i-1];
+    if(p<=p1){const t=(p-p0)/(p1-p0);return v0+(v1-v0)*(ease||linear)(t)}
+  }
+  return frames[frames.length-1][1];
+}
+// a-119 Section Scroll Offset (desktop) / a-123 (mobile): translateY 10% → -20%  (mobile 10% → 5%)
+$$('.sx-offset').forEach(el=>addFx(el,{smooth:+el.dataset.smooth||80,
+  frames:()=>isDesktop()?[[0,10],[1,-20]]:[[0,10],[1,5]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
+// a-117 Background Scroll Parallax: image translateY -2% → 10% (smoothing 90)
+$$('.sx-par').forEach(el=>addFx(el,{trigger:el.parentElement,smooth:+el.dataset.smooth||90,
+  frames:()=>[[0,-2],[1,10]],apply:(el,v)=>el.style.transform=`translate3d(0,${v-6}%,0)`}));
+// hero: a-117 on tab images (smoothing 80) + a-120 content offset 0% → -44% from 50%→100% (smoothing 90, desktop)
+const hero=$('#hero');
+$$('.hero_image').forEach(el=>addFx(el,{trigger:hero,smooth:80,frames:()=>[[0,-2],[1,10]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
+$$('.sx-hero').forEach(el=>addFx(el,{trigger:hero,smooth:90,frames:()=>isDesktop()?[[.5,0],[1,-44]]:[[0,0],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
+// a-125 Stone Types BG parallax (tablet/mobile): -17% → 0 ; desktop keeps cards still
+$$('.sx-card').forEach(el=>addFx(el,{trigger:el.closest('.type-card'),smooth:90,frames:()=>isDesktop()?[[0,-8],[1,-8]]:[[0,-17],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
+// a-65 Scroll Gallery: translateX 33% → -20% with custom bezier (smoothing 90)
+addFx($('#scrollGalleryTrack'),{trigger:$('#scrollGallery'),smooth:90,
+  frames:()=>[[0,33],[1,-20,bezier(.456,-.017,0,1.012)]],apply:(el,v)=>el.style.transform=`translate3d(${v}%,0,0)`});
+// footer slabs: gentle rise as the CTA scrolls into view (substitute for the source's slab float)
+$$('.sx-slab').forEach(el=>{const k=+el.dataset.k;addFx(el,{trigger:$('#cta'),smooth:85,frames:()=>[[0,60+k],[.75,k*.4]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}px,0)`})});
+
+function runFx(force){
+  for(const f of scrollFx){
+    const frames=f.frames();
+    const target=interp(frames,progressOf(f.trigger));
+    if(f.val===null||force||reduce)f.val=target;
+    else f.val+=(target-f.val)*Math.max(.04,1-f.smooth/100);
+    if(f.last===undefined||Math.abs(f.last-f.val)>.001){f.apply(f.el,f.val);f.last=f.val}
+  }
+}
+
+/* ============ Hero tabs (header103) – auto-change loop + load bars (a-58/a-59/a-142) ============ */
+const panes=$$('.hero_pane'),tabs=$$('.hero_tab-link'),loads=tabs.map(t=>$('.hero_tab-load',t));
+let cur=0,tabTimer=null,lastClick=0;
+function setLoad(i,grow){
+  const l=loads[i],d=+panes[i].dataset.delay;
+  l.style.transition='width .3s'; l.style.width='0%';
+  if(grow){void l.offsetWidth;requestAnimationFrame(()=>{l.style.transition=`width ${d}ms ease`;l.style.width='100%'})}
+}
+function activate(i){
+  panes.forEach((p,k)=>p.classList.toggle('is-current',k===i));
+  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);if(k!==i)setLoad(k,false)});
+  setLoad(i,true); cur=i;
+}
+function loop(){
+  clearTimeout(tabTimer);
+  tabTimer=setTimeout(()=>{
+    if(!navbar.classList.contains('is-open')&&Date.now()-lastClick>=6000) activate((cur+1)%panes.length);
+    loop();
+  },+panes[cur].dataset.delay);
+}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{lastClick=Date.now();activate(i);clearTimeout(tabTimer);tabTimer=setTimeout(loop,+panes[i].dataset.delay)}));
+
+/* ============ Navbar menu (a-46 / a-47) ============ */
+const navbar=$('#navbar'),menu=$('#navMenu'),menuBtn=$('#menuBtn');
+function openMenu(){menu.classList.add('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('is-open')));navbar.classList.add('is-open');menuBtn.setAttribute('aria-expanded','true');smooth.stopped=true;document.documentElement.style.overflow='hidden'}
+function closeMenu(){if(!navbar.classList.contains('is-open'))return;menu.classList.remove('is-open');navbar.classList.remove('is-open');menuBtn.setAttribute('aria-expanded','false');smooth.stopped=false;document.documentElement.style.overflow='';setTimeout(()=>{if(!navbar.classList.contains('is-open'))menu.classList.remove('is-visible')},300)}
+menuBtn.addEventListener('click',()=>navbar.classList.contains('is-open')?closeMenu():openMenu());
+
+/* ============ Generic slider (Webflow w-slider: 500ms ease) ============ */
+function slider({track,items,prev,next,perView,infinite,autoplay,onChange,dots}){
+  let idx=0,timer=null;
+  const count=()=>items.length-Math.max(1,Math.floor(perView()))+1;
+  function go(i,user){
+    const n=count();
+    idx=infinite?(i+n)%n:Math.max(0,Math.min(n-1,i));
+    const it=items[idx],x=it.offsetLeft-items[0].offsetLeft;
+    track.style.transform=`translate3d(${-x}px,0,0)`;
+    if(prev&&!infinite)prev.disabled=idx===0;
+    if(next&&!infinite)next.disabled=idx===n-1;
+    if(dots)[...dots.children].forEach((d,k)=>d.classList.toggle('is-active',k===idx));
+    onChange&&onChange(idx);
+    if(autoplay&&user)restart();
+  }
+  function restart(){clearInterval(timer);if(autoplay)timer=setInterval(()=>go(idx+1>=count()?0:idx+1),autoplay)}
+  prev&&prev.addEventListener('click',()=>go(idx-1,true));
+  next&&next.addEventListener('click',()=>go(idx+1,true));
+  if(dots){dots.innerHTML='';for(let k=0;k<count();k++){const b=document.createElement('button');b.setAttribute('aria-label','Go to slide '+(k+1));b.onclick=()=>go(k,true);dots.appendChild(b)}}
+  // swipe
+  let sx=null,sy=null;
+  track.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  track.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(idx+(dx<0?1:-1),true);sx=null});
+  addEventListener('resize',()=>go(idx));
+  go(0);restart();
+  return {go,get idx(){return idx}};
+}
+// Stone types (gallery22)
+const ts=$('#typesSlider');
+slider({track:$('.types_track',ts),items:$$('.type-card',ts),prev:$('.is-left',ts),next:$('.is-right',ts),perView:()=>innerWidth>=992?2:1,infinite:false});
+// Testimonials (home_header-6): infinite, no autoplay
+const qs=$('#quotes-slider');
+slider({track:$('.quotes_track',qs),items:$$('.quotes_slide',qs),prev:$('.is-left',qs),next:$('.is-right',qs),perView:()=>1,infinite:true,dots:$('.quotes_nav',qs)});
+
+/* ============ Colour accordion (a-135 click / a-140 hover / a-139 parallax) ============ */
+const colours=[['White','white',14],['Black','black',6],['Blue','blue',3],['Brown','brown',5],['Cream','cream',9],['Gold','gold',4],['Green','green',5],['Grey','grey',11],['Multi','multi',7],['Pink','calacatta-viola',3],['Red','red',2],['Beige','beige',8]];
+const cc=$('#colours');
+cc.innerHTML=colours.map(([n,img,c],i)=>`
+  <div class="colour_item${i===0?' is-active':''}" tabindex="0" role="button" aria-label="${n} stone, ${c} slabs">
+    <div class="colour_bg"><img class="sx-col" src="img/${img}.webp" alt="" loading="lazy"><div class="colour_overlay"></div><div class="colour_overlay is-hover"></div></div>
+    <div class="colour_col"><h3 class="colour_vtext">${n}</h3><h3 class="colour_htext">${n}</h3></div>
+    <span class="colour_explore">EXPLORE ${c} SLABS</span>
+    <span class="colour_arrow"><svg><use href="#i-upright"/></svg></span>
+  </div>`).join('');
+$$('.colour_item',cc).forEach(item=>{
+  const act=()=>{ if(item.classList.contains('is-active')){scrollToEl($('#stock'));return}
+    $$('.colour_item',cc).forEach(o=>o.classList.toggle('is-active',o===item)) };
+  item.addEventListener('click',act);
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+});
+$$('.sx-col').forEach(el=>addFx(el,{trigger:el.closest('.colour_item'),smooth:90,frames:()=>[[0,-8],[1,0]],apply:(el,v)=>el.style.translate=`0 ${v}%`}));
+
+/* ============ Newest stock slider (home_header-5: autoplay 4000ms, 500ms ease, not infinite) ============ */
+const stock=[['Calacatta Viola Marble','calacatta-viola','B2611','Honed','3200 x 1900 x 20mm'],['Taj Mahal Quartzite','taj','B2608','Leathered','3240 x 1800 x 20mm'],['Verde Alpi Marble','verde','B2604','Polished','3010 x 1900 x 20mm'],['Rosso Levanto Marble','red','B2599','Honed','3000 x 1940 x 20mm'],['Nero Marquina Gold','gold','B2595','Polished','3100 x 1800 x 20mm'],['Fantasy Dolomite','dolomite','B2590','Honed','3280 x 1850 x 30mm'],['Azul Bahia Granite','blue','B2586','Polished','2950 x 1780 x 30mm']];
+$('#stockTrack').innerHTML=stock.map(([n,img,sku,fin,size])=>`
+  <a href="#" class="stock_item" data-open="enquire">
+    <div class="stock_specs"><span class="text-size-tiny text-secondary">${fin}</span><span class="text-size-tiny text-secondary">${size}</span></div>
+    <div class="stock_scene"><div class="stock_scene-inner">
+      <div class="stock_wall"></div><div class="stock_floor"></div>
+      <div class="stock_slab" style="background-image:url(img/${img}.webp)"></div>
+      <div class="stock_clamp"><div class="cable"></div><div class="shackle"></div><div class="bolt"></div><div class="body"></div><div class="jaw">AGM</div></div>
+    </div></div>
+    <div class="stock_name"><div><div class="heading-style-h5">${n}</div><div class="stock_sku">${sku}</div></div><span class="button is-link">Enquire <svg><use href="#i-arrow"/></svg></span></div>
+  </a>`).join('');
+const stockItems=$$('.stock_item');
+let stockSeen=false;
+function lift(i){const it=stockItems[i];if(!it)return;it.classList.remove('is-lifting');void it.offsetWidth;it.classList.add('is-lifting')}
+const stockSl=slider({track:$('#stockTrack'),items:stockItems,prev:$('#stockPrev'),next:$('#stockNext'),perView:()=>1,infinite:false,autoplay:4000,dots:$('#stockDots'),onChange:i=>{if(stockSeen)lift(i)}});
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){stockSeen=true;lift(stockSl.idx);o.disconnect()}},{threshold:.35}).observe($('#stockSlider'));
+
+/* ============ 3D slab (stands in for the source's Spline scene) ============ */
+const slab=$('#slab3d'),shadow=$('#slabShadow'),scene=$('#slabScene');
+const slabStones=['white','taj','gold','verde','calacatta-viola','granite'];
+function setSlab(img){$$('.face',slab).forEach(f=>f.style.backgroundImage=`url(img/${img}.webp)`)}
+$('#slabSwatches').innerHTML=slabStones.map((s,i)=>`<button aria-label="Show ${s.replace('-',' ')}" style="background-image:url(img/${s}.webp)" class="${i?'':'is-active'}" data-s="${s}"></button>`).join('');
+$$('#slabSwatches button').forEach(b=>b.onclick=()=>{setSlab(b.dataset.s);$$('#slabSwatches button').forEach(o=>o.classList.toggle('is-active',o===b))});
+setSlab(slabStones[0]);
+const tilt={x:0,y:0,tx:0,ty:0};
+scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();tilt.tx=((e.clientX-r.left)/r.width-.5)*30;tilt.ty=((e.clientY-r.top)/r.height-.5)*-20});
+scene.addEventListener('pointerleave',()=>{tilt.tx=0;tilt.ty=0});
+function slabTick(t){
+  const p=progressOf(scene);
+  tilt.x+=(tilt.tx-tilt.x)*.08;tilt.y+=(tilt.ty-tilt.y)*.08;
+  const bob=reduce?0:Math.sin(t/1400)*10;
+  const rx=58+tilt.y-(p-.5)*24, rz=-28+(p-.5)*40+tilt.x*.5, ry=tilt.x*.6;
+  const sc=innerWidth<768?.62:innerWidth<992?.8:1;
+  slab.style.transform=`translateY(${bob-20}px) scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  shadow.style.transform=`scale(${1-bob/120})`;shadow.style.opacity=.8-bob/60;
+}
+
+/* ============ Modals (a-115 / a-129 fade 200ms) ============ */
+function openModal(id){closeMenu();const m=$('#modal-'+id);m.classList.remove('is-done');m.classList.add('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('is-open')));smooth.stopped=true;document.documentElement.style.overflow='hidden';setTimeout(()=>{const f=$('input',m);f&&f.focus()},220)}
+function closeModal(m){m.classList.remove('is-open');setTimeout(()=>m.classList.remove('is-visible'),200);smooth.stopped=false;document.documentElement.style.overflow=''}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openModal(o.dataset.open)}const c=e.target.closest('[data-close]');if(c)closeModal(c.closest('.modal'))});
+$$('.modal form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.closest('.modal').classList.add('is-done')}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.modal.is-open').forEach(closeModal);closeMenu()}});
+
+/* ============ Main RAF ============ */
+function frame(t){smoothTick();runFx(false);slabTick(t);requestAnimationFrame(frame)}
+runFx(true);
+requestAnimationFrame(frame);
+addEventListener('resize',()=>runFx(true));
+
+/* start: hero fade-in overlay (e-1879: 1000ms outQuart after 1500ms) + tab loop */
+requestAnimationFrame(()=>$('.hero_overlay.is-fade').classList.add('is-in'));
+activate(0);
+if(document.readyState==='complete')loop();else addEventListener('load',loop);
+})();
+</script>
+</body>
+</html>
