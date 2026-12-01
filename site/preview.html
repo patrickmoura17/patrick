@@ -1084,7 +1084,7 @@ const slab3d=(()=>{
   renderer.outputEncoding=T3.sRGBEncoding; renderer.toneMapping=T3.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
   const sc=new T3.Scene();
   const cam=new T3.PerspectiveCamera(26,1,1,3000);
-  const D=40,L=70; // showroom edge sample: 70 cm long, 40 cm deep
+  const D=25,L=40; // showroom edge sample: 40 cm long, 25 cm deep
   sc.add(new T3.HemisphereLight(0xffffff,0xa9a49b,.55));
   const key=new T3.DirectionalLight(0xfffaf2,.62); key.position.set(-70,170,110); sc.add(key);
   const fill=new T3.DirectionalLight(0xffffff,.26); fill.position.set(-30,50,160); sc.add(fill);
@@ -1093,7 +1093,7 @@ const slab3d=(()=>{
   const sh=document.createElement('canvas');sh.width=sh.height=256;const sx=sh.getContext('2d');
   const gr=sx.createRadialGradient(128,128,8,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.30)');gr.addColorStop(.55,'rgba(0,0,0,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,256,256);
   const shadowMesh=new T3.Mesh(new T3.PlaneGeometry(1,1),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sh),transparent:true,depthWrite:false,toneMapped:false}));
-  shadowMesh.rotation.x=-Math.PI/2; shadowMesh.position.y=-15; sc.add(shadowMesh);
+  shadowMesh.rotation.x=-Math.PI/2; shadowMesh.position.y=-9; sc.add(shadowMesh);
   const tex=new T3.TextureLoader().load('img/white.webp',()=>{dirty=true});
   tex.wrapS=tex.wrapT=T3.RepeatWrapping; tex.encoding=T3.sRGBEncoding; tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const mat=new T3.MeshPhysicalMaterial({map:tex,roughness:.3,metalness:0,clearcoat:.55,clearcoatRoughness:.18});
@@ -1147,7 +1147,7 @@ const slab3d=(()=>{
     // frame the slab: pull back on narrow/tall viewports
     // view from the slab's end corner, so the edge profile reads as the end silhouette
     const k=(r.width/r.height<1.15?1.12:1)*.62; /* camera distance along the view line (lower = closer) */
-    cam.position.set(30+70*k,3+19*k,8+37*k);cam.lookAt(30,3,8);cam.updateProjectionMatrix();dirty=true}
+    const tx=L*.2,tz=D*.1,kk=k*1.7;cam.position.set(tx+70*kk,19*kk,tz+37*kk);cam.lookAt(tx,0,tz);cam.updateProjectionMatrix();dirty=true}
   new ResizeObserver(resize).observe(scene); resize();
   // pointer: hover tilt + drag to turn (with inertia)
   const st={tx:0,ty:0,x:0,y:0,spin:0,vel:0,drag:false,lx:0};
