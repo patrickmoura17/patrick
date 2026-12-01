@@ -1154,7 +1154,7 @@ const slab3d=(()=>{
   function resize(){const r=scene.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
     // frame the slab: pull back on narrow/tall viewports
     // view from the slab's end corner, so the edge profile reads as the end silhouette
-    const k=r.width/r.height<1.15?1.12:1;cam.position.set(100*k,16*k,45*k);cam.lookAt(30,-3,8);cam.updateProjectionMatrix();dirty=true}
+    const k=(r.width/r.height<1.15?1.12:1)*.62; // camera distance along the view line (lower = closer)cam.position.set(30+70*k,3+19*k,8+37*k);cam.lookAt(30,3,8);cam.updateProjectionMatrix();dirty=true}
   new ResizeObserver(resize).observe(scene); resize();
   // pointer: hover tilt + drag to turn (with inertia)
   const st={tx:0,ty:0,x:0,y:0,spin:0,vel:0,drag:false,lx:0};
