@@ -290,14 +290,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .visit_card .button-group{margin-top:2rem}
 
 /* ---------- Footer CTA ---------- */
-.section_cta{position:relative;height:55rem;overflow:hidden}
-.cta_component{position:relative;z-index:5;max-width:64rem;margin:0 auto}
+/* Geometry mirrors .section_footer-cta: the slab row hangs from a line ~7rem above the footer,
+   the footer (painted on top) hides whatever sinks below it. Motion = IX a-67 "Footer CTA Scroll". */
+.section_cta{position:relative;height:70rem}
+.cta_component{position:relative;z-index:5;max-width:64rem;margin:0 auto;overflow:hidden;will-change:transform}
 .cta_heading{max-width:45.5rem;margin:0 auto}
 .cta_heading .heading-style-h4{margin-bottom:.5rem}
 .cta_heading .heading-style-h1{font-size:4rem}
-.cta_slabs{position:absolute;left:0;right:0;bottom:0;height:24rem;max-width:80rem;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
-.cta_slab{position:relative;display:flex;justify-content:center;will-change:transform}
-.cta_slab .piece{width:78%;aspect-ratio:3/3.4;background-size:220%;background-position:center;filter:drop-shadow(5px 26px 15px #00000030);transform:translateY(25%) rotate(var(--r,0deg))}
+.cta_slabs-container{position:absolute;left:0;right:0;top:calc(100% - 7rem);height:0;padding:0 5%}
+.cta_slabs{position:relative;max-width:80rem;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+.cta_slab{position:relative;will-change:transform}
+.cta_slab .piece{width:100%;aspect-ratio:var(--ar);background-size:cover;background-position:center}
+.cta_slab.s1 .piece{--ar:308/487}.cta_slab.s2 .piece{--ar:308/459}.cta_slab.s3 .piece{--ar:308/483}.cta_slab.s4 .piece{--ar:308/434}
 .cta_slab.s1 .piece{clip-path:polygon(2% 4%,30% 0,62% 3%,99% 1%,97% 40%,100% 99%,55% 97%,3% 100%,0 55%)}
 .cta_slab.s2 .piece{clip-path:polygon(0 2%,45% 0,100% 3%,98% 50%,100% 100%,40% 98%,1% 100%,2% 45%)}
 .cta_slab.s3 .piece{clip-path:polygon(3% 0,100% 2%,97% 35%,99% 100%,60% 97%,0 100%,2% 60%)}
@@ -306,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cta_wrap{width:100%;display:flex;justify-content:center;filter:drop-shadow(5px 26px 15px #00000030)}
 
 /* ---------- Footer ---------- */
-.footer{background:#000;color:#fff}
+.footer{position:relative;z-index:10;background:#000;color:#fff}
 .footer_top{display:grid;grid-template-columns:1fr auto auto;gap:5vw;padding:3rem 0 4rem}
 .footer_cta{display:flex;gap:1rem;border:1px solid #ffffff80;padding:1.5rem;margin-top:2rem;max-width:30rem}
 .footer_cta svg{width:1.5rem;height:1.5rem;flex:none}
@@ -393,8 +397,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .trust_row .wordmark{transform:scale(.7)}
   .quotes_slide{padding:0 2.5rem}
   .stock_scene{aspect-ratio:4/3.4}
-  .section_cta{height:44rem}
-  .cta_slabs{height:13rem;gap:8px}
+  .section_cta{height:46rem}
+  .cta_slabs-container{top:calc(100% - 4rem)}
+  .cta_slabs{gap:8px}
   .visit_card{min-height:30rem;padding:2rem}
   .footer_top{grid-template-columns:1fr}
   .footer_bottom{flex-direction:column;align-items:flex-start}
@@ -645,7 +650,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- ================= QUOTES (home_header-6) ================= -->
 <section id="quotes">
   <div class="padding-global"><div class="container-large"><div class="padding-section-medium">
-    <div class="quotes" id="quotes-slider">
+    <div class="quotes sx-offset" id="quotes-slider" data-smooth="80" data-all="1">
       <div class="quotes_mask"><div class="quotes_track">
         <div class="quotes_slide"><div class="quotes_content">
           <div class="quotes_icons"><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg><svg><use href="#i-gem"/></svg></div>
@@ -709,12 +714,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="button-group is-center" style="margin-top:2rem"><a href="#" class="button" data-open="enquire">Enquire Now <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div></div></div>
-  <div class="cta_slabs">
-    <div class="cta_slab s1 sx-slab" data-k="-6"><div class="cta_wrap"><div class="piece" style="background-image:url(img/verde.webp);--r:-2deg"></div></div></div>
-    <div class="cta_slab s2 sx-slab" data-k="4"><div class="cta_wrap"><div class="piece" style="background-image:url(img/dolomite.webp);--r:1deg"></div></div></div>
-    <div class="cta_slab s3 sx-slab" data-k="-9"><div class="cta_wrap"><div class="piece" style="background-image:url(img/grey.webp);--r:-1deg"></div></div></div>
-    <div class="cta_slab s4 sx-slab" data-k="7"><div class="cta_wrap"><div class="piece" style="background-image:url(img/gold.webp);--r:2deg"></div></div></div>
-  </div>
+  <div class="cta_slabs-container"><div class="cta_slabs">
+    <div class="cta_slab s1"><div class="cta_wrap"><div class="piece" style="background-image:url(img/verde.webp)"></div></div></div>
+    <div class="cta_slab s2"><div class="cta_wrap"><div class="piece" style="background-image:url(img/dolomite.webp)"></div></div></div>
+    <div class="cta_slab s3"><div class="cta_wrap"><div class="piece" style="background-image:url(img/grey.webp)"></div></div></div>
+    <div class="cta_slab s4"><div class="cta_wrap"><div class="piece" style="background-image:url(img/gold.webp)"></div></div></div>
+  </div></div>
 </section>
 </main>
 
@@ -855,7 +860,7 @@ function interp(frames,p){
 }
 // a-119 Section Scroll Offset (desktop) / a-123 (mobile): translateY 10% → -20%  (mobile 10% → 5%)
 $$('.sx-offset').forEach(el=>addFx(el,{smooth:+el.dataset.smooth||80,
-  frames:()=>isDesktop()?[[0,10],[1,-20]]:[[0,10],[1,5]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
+  frames:()=>(isDesktop()||el.dataset.all)?[[0,10],[1,-20]]:[[0,10],[1,5]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
 // a-117 Background Scroll Parallax: image translateY -2% → 10% (smoothing 90)
 $$('.sx-par').forEach(el=>addFx(el,{trigger:el.parentElement,smooth:+el.dataset.smooth||90,
   frames:()=>[[0,-2],[1,10]],apply:(el,v)=>el.style.transform=`translate3d(0,${v-6}%,0)`}));
@@ -869,7 +874,13 @@ $$('.sx-card').forEach(el=>addFx(el,{trigger:el.closest('.type-card'),smooth:90,
 addFx($('#scrollGalleryTrack'),{trigger:$('#scrollGallery'),smooth:90,
   frames:()=>[[0,33],[1,-20,bezier(.456,-.017,0,1.012)]],apply:(el,v)=>el.style.transform=`translate3d(${v}%,0,0)`});
 // footer slabs: gentle rise as the CTA scrolls into view (substitute for the source's slab float)
-$$('.sx-slab').forEach(el=>{const k=+el.dataset.k;addFx(el,{trigger:$('#cta'),smooth:85,frames:()=>[[0,60+k],[.75,k*.4]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}px,0)`})});
+// a-67 Footer CTA Scroll (trigger: section, smoothing 90, all breakpoints) – exact keyframes from the source.
+//   component: y 10% @0 → 0 @50 ; slabs @0 → @100: [x%, y%, rotZ]
+const ctaSec=$('#cta');
+addFx($('.cta_component'),{trigger:ctaSec,smooth:90,frames:()=>[[0,10],[.5,0],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`});
+const slabKF=[[[-19,-83,-5],[0,-20,0]],[[-10,-100,-4],[0,53,0]],[[10,-100,4],[0,63,0]],[[19,-83,5],[0,-40,0]]];
+$$('.cta_slab').forEach((el,i)=>{const [a,b]=slabKF[i];addFx(el,{trigger:ctaSec,smooth:90,frames:()=>[[0,0],[1,1]],
+  apply:(el,t)=>el.style.transform=`translate3d(${a[0]+(b[0]-a[0])*t}%,${a[1]+(b[1]-a[1])*t}%,0) rotate(${a[2]+(b[2]-a[2])*t}deg)`})});
 
 function runFx(force){
   for(const f of scrollFx){
