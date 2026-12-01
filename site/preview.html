@@ -177,30 +177,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wm9{font:700 1.4rem/1 Gabarito;letter-spacing:.12em;border:2px solid #111;padding:.55rem .8rem}
 .wm10{font:500 2rem/1 Gabarito;letter-spacing:.35em;font-variant:small-caps}
 
-/* ---------- Colour accordion (shop-colour) ---------- */
-.colour_component{display:flex;width:100%;height:30rem;overflow:hidden;margin-top:2rem}
-.colour_item{position:relative;display:flex;width:5rem;min-width:5rem;height:30rem;overflow:hidden;border-left:2px solid #fff;border-right:2px solid #fff;transition:width .5s var(--ease);cursor:pointer}
-.colour_item.is-active{width:100%}
-.colour_bg{position:absolute;inset:0;overflow:hidden}
-.colour_bg img{position:absolute;inset:0;width:100%;height:110%;object-fit:cover;transform:scale(1.1);transition:transform .5s var(--out-quart);will-change:transform}
-.colour_overlay{position:absolute;inset:0;mix-blend-mode:multiply;background-image:linear-gradient(45deg,#000,#0000 47%);opacity:.75;transition:opacity .5s var(--out-quart)}
-.colour_overlay.is-hover{background-image:linear-gradient(218deg,#000 1%,#0000 36%);opacity:0}
-.colour_col{position:relative;z-index:2;width:5rem;min-width:5rem;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:2rem 0;color:#fff}
-.colour_vtext{font-size:2.5rem;font-weight:600;letter-spacing:-1.2px;line-height:1.5;writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;transition:translate .5s var(--out-quart)}
-.colour_htext{display:none}
-.colour_arrow{position:absolute;z-index:3;top:.75rem;right:.75rem;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;transition:opacity .5s var(--out-quart)}
-.colour_arrow svg{width:1.25rem;height:1.25rem}
-.colour_explore{position:absolute;z-index:3;top:1.6rem;right:3.6rem;color:#fff;font-size:.85rem;letter-spacing:.2em;opacity:0;text-shadow:0 1px 8px #0009;white-space:nowrap;transition:opacity .5s var(--out-quart)}
-@media (hover:hover){.colour_item.is-active:hover .colour_explore{opacity:1}}
-.colour_item.is-active .colour_overlay.is-hover{opacity:.55}
-@media (hover:hover){
-  .colour_item:hover .colour_overlay{opacity:1;transition-timing-function:var(--ease)}
-  .colour_item:hover .colour_overlay.is-hover{opacity:1}
-  .colour_item:hover .colour_vtext{translate:0 -10%}
-  .colour_item:hover .colour_bg img{transform:scale(1.15);transition-duration:1s}
-  .colour_item:hover .colour_arrow{opacity:1}
-}
-
 /* ---------- Features w/ 3D slab (home_header-4) ---------- */
 .feature_grid{display:grid;grid-template-columns:.75fr 1fr;gap:5rem;align-items:center}
 .feature_content p{margin-top:1rem}
@@ -590,36 +566,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div></div>
 </section>
 
-<!-- ================= TRUST (home_header-3) ================= -->
-<section>
-  <div class="padding-global"><div class="container-large"><div class="padding-section-medium sx-offset" data-smooth="50">
-    <h3 class="heading-style-h3 text-center"><span class="text-secondary">Crafted for</span> every surface <span class="text-secondary">of the</span> Grand Strand.</h3>
-    <div class="trust_row">
-      <span class="wordmark wm1">Kitchens</span>
-      <span class="wordmark wm2">ISLANDS</span>
-      <span class="wordmark wm3">VANITIES</span>
-      <span class="wordmark wm4">bar tops</span>
-      <span class="wordmark wm5"><svg width="22" height="22"><use href="#i-gem"/></svg>FIREPLACES</span>
-      <span class="wordmark wm6">Outdoor Kitchens</span>
-      <span class="wordmark wm7">Showers.</span>
-      <span class="wordmark wm9">COMMERCIAL</span>
-      <span class="wordmark wm8">Backsplash</span>
-      <span class="wordmark wm10">Laundry</span>
-    </div>
-  </div></div></div>
-</section>
-
-<!-- ================= COLOUR (shop-colour) ================= -->
-<section id="colour">
-  <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-    <div class="intro-row">
-      <h2 class="heading-style-h2"><span class="text-secondary">Browse Range by</span> Colour.</h2>
-      <a href="#stock" class="button hide-mobile">Browse All <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="colour_component" id="colours"></div>
-  </div></div></div>
-</section>
-
 <!-- ================= FEATURE + 3D SLAB (home_header-4) ================= -->
 <section id="feature">
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
@@ -981,24 +927,6 @@ slider({track:$('.types_track',ts),items:$$('.type-card',ts),prev:$('.is-left',t
 // Testimonials (home_header-6): infinite, no autoplay
 const qs=$('#quotes-slider');
 slider({track:$('.quotes_track',qs),items:$$('.quotes_slide',qs),prev:$('.is-left',qs),next:$('.is-right',qs),perView:()=>1,infinite:true,dots:$('.quotes_nav',qs)});
-
-/* ============ Colour accordion (a-135 click / a-140 hover / a-139 parallax) ============ */
-const colours=[['White','white',14],['Black','black',6],['Blue','blue',3],['Brown','brown',5],['Cream','cream',9],['Gold','gold',4],['Green','green',5],['Grey','grey',11],['Multi','multi',7],['Pink','calacatta-viola',3],['Red','red',2],['Beige','beige',8]];
-const cc=$('#colours');
-cc.innerHTML=colours.map(([n,img,c],i)=>`
-  <div class="colour_item${i===0?' is-active':''}" tabindex="0" role="button" aria-label="${n} stone, ${c} slabs">
-    <div class="colour_bg"><img class="sx-col" src="img/${img}.webp" alt="" loading="lazy"><div class="colour_overlay"></div><div class="colour_overlay is-hover"></div></div>
-    <div class="colour_col"><h3 class="colour_vtext">${n}</h3><h3 class="colour_htext">${n}</h3></div>
-    <span class="colour_explore">EXPLORE ${c} SLABS</span>
-    <span class="colour_arrow"><svg><use href="#i-upright"/></svg></span>
-  </div>`).join('');
-$$('.colour_item',cc).forEach(item=>{
-  const act=()=>{ if(item.classList.contains('is-active')){scrollToEl($('#stock'));return}
-    $$('.colour_item',cc).forEach(o=>o.classList.toggle('is-active',o===item)) };
-  item.addEventListener('click',act);
-  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
-});
-$$('.sx-col').forEach(el=>addFx(el,{trigger:el.closest('.colour_item'),smooth:90,frames:()=>[[0,-8],[1,0]],apply:(el,v)=>el.style.translate=`0 ${v}%`}));
 
 /* ============ Newest stock slider (home_header-5: autoplay 4000ms, 500ms ease, not infinite) ============ */
 const stock=[['Calacatta Viola Marble','calacatta-viola','B2611','Honed','3200 x 1900 x 20mm'],['Taj Mahal Quartzite','taj','B2608','Leathered','3240 x 1800 x 20mm'],['Verde Alpi Marble','verde','B2604','Polished','3010 x 1900 x 20mm'],['Rosso Levanto Marble','red','B2599','Honed','3000 x 1940 x 20mm'],['Nero Marquina Gold','gold','B2595','Polished','3100 x 1800 x 20mm'],['Fantasy Dolomite','dolomite','B2590','Honed','3280 x 1850 x 30mm'],['Azul Bahia Granite','blue','B2586','Polished','2950 x 1780 x 30mm']];
