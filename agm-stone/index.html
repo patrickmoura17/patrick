@@ -1,509 +1,763 @@
 <title>AGM Stone</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="AGM Stone: custom stone benchtops, vanities and splashbacks, measured, cut and installed by our own team.">
+<meta name="description" content="AGM Stone: natural and engineered stone benchtops. Browse slabs, book a showroom visit and request a quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600&display=swap">
 <style>
-/* Layout: carved-inscription headings over procedurally drawn stone; quiet honed-limestone ground, one verde accent. */
+/* Layout: gallery-style showroom site. White ground, two-tone charcoal/grey headlines, outlined square buttons, black footer. Single light look by design. */
 :root {
-  --bg: #eceeeb;          /* honed limestone */
-  --surface: #f7f8f6;
-  --ink: #1d2321;         /* basalt */
-  --muted: #5b6460;
-  --line: #cfd4d0;
-  --accent: #2f5d50;      /* verde */
-  --accent-ink: #f3f6f4;
-  --vein: #8a918d;
-  --f-display: "Marcellus", "Trajan Pro", Georgia, serif;
-  --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --s-1: .8125rem; --s0: 1rem; --s1: 1.25rem; --s2: 1.6rem; --s3: 2.2rem; --s4: clamp(2.4rem, 6vw, 4.4rem);
-  --wrap: 1180px;
+  --bg: #ffffff;
+  --soft: #efefef;
+  --ink: #333b3f;
+  --grey: #a5a5a5;
+  --line: #d9d9d9;
+  --black: #000000;
+  --panel: #5c5c5c;
+  --f: "Gabarito", "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1280px;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141917; --surface: #1c2220; --ink: #e6e9e6; --muted: #9aa39e; --line: #2e3633;
-    --accent: #7fb3a2; --accent-ink: #0f1513; --vein: #5d6662; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141917; --surface: #1c2220; --ink: #e6e9e6; --muted: #9aa39e; --line: #2e3633;
-  --accent: #7fb3a2; --accent-ink: #0f1513; --vein: #5d6662; color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-body { background: var(--bg); color: var(--ink); font: 400 var(--s0)/1.6 var(--f-body); }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: .01em; }
-p { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--f); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 500; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+.lt { color: var(--grey); }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font: 500 var(--s-1)/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-.sec-head { display: grid; gap: .9rem; max-width: 62ch; margin-bottom: 2.5rem; }
-.sec-head h2 { font-size: var(--s3); }
-.sec-head p { color: var(--muted); }
+.wrap { max-width: calc(var(--wrap) + 2 * 80px); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px), min(80px, 5vw)); padding-right: max(16px, env(safe-area-inset-right, 0px), min(80px, 5vw)); }
+.h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 
-.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: 2px; font: 600 .95rem/1 var(--f-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { filter: brightness(1.08); }
-.btn-ghost { border-color: currentColor; color: var(--ink); background: transparent; }
-.btn-ghost:hover { background: var(--ink); color: var(--bg); }
+.btn { display: inline-flex; align-items: center; gap: .7rem; padding: .8rem 1.5rem; border: 1px solid var(--ink); background: transparent; text-decoration: none; font-size: .95rem; cursor: pointer; transition: background .25s, color .25s; white-space: nowrap; }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn svg, .link svg { width: 16px; height: 16px; flex: none; }
+.btn.light { border-color: #fff; color: #fff; }
+.btn.light:hover { background: #fff; color: var(--ink); }
+.link { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; padding-bottom: .3rem; border-bottom: 1px solid currentColor; font-size: .95rem; }
+.link:hover svg { transform: translateX(3px); }
+.link svg { transition: transform .2s; }
+.circle-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; }
+.circle-btn:hover { border-color: var(--ink); }
+.circle-btn svg { width: 16px; height: 16px; }
 
-/* Header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
-.logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-.logo-mark { width: 34px; height: 34px; }
-.logo-text { font: 400 1.35rem/1 var(--f-display); letter-spacing: .12em; }
-.logo-text small { display: block; font: 500 .62rem/1 var(--f-mono); letter-spacing: .3em; color: var(--muted); margin-top: .3rem; }
-.nav-links { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
-.nav-links a { text-decoration: none; font-weight: 500; font-size: .93rem; color: var(--muted); }
-.nav-links a:hover { color: var(--ink); }
-.nav-cta { display: flex; align-items: center; gap: .8rem; }
-.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); padding: .5rem .7rem; border-radius: 2px; font: 600 .85rem var(--f-body); cursor: pointer; }
-@media (max-width: 920px) {
-  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem max(16px, env(safe-area-inset-left, 0px)) 1rem; }
-  .nav-links.open { display: flex; }
-  .nav-links a { display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .menu-btn { display: inline-block; }
-  .nav-cta .btn { display: none; }
+/* Stone canvases */
+canvas.stone { display: block; width: 100%; height: 100%; background: var(--fallback, #d8d8d6); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 50; background: #000; }
+.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 40; color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
+.nav.solid { background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 92px; transition: height .3s; }
+.nav.solid .nav-in { height: 72px; }
+.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; }
+.logo b { display: block; font-weight: 400; font-size: 1.35rem; letter-spacing: .06em; line-height: 1; }
+.logo small { display: block; font-size: .58rem; letter-spacing: .42em; margin-top: .3rem; }
+.menu { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; font-size: .82rem; letter-spacing: .12em; }
+.menu a { text-decoration: none; opacity: .92; }
+.menu a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.menu .pill { border: 1px solid currentColor; padding: .45rem .8rem; }
+.nav-right { display: flex; align-items: center; gap: 1.2rem; font-size: .9rem; }
+.nav-right .phone { text-decoration: none; letter-spacing: .04em; user-select: all; }
+.burger { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; }
+.burger span { display: block; width: 24px; height: 1.5px; background: currentColor; margin: 6px auto; }
+@media (max-width: 1040px) {
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; color: var(--ink); padding: .5rem max(16px, env(safe-area-inset-left, 0px)) 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+  .menu.open { display: flex; }
+  .menu a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .menu .pill { border: 0; padding: .9rem 0; }
+  .burger { display: block; }
+  .nav-right .phone { display: none; }
 }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; color: #f2f4f2; background: #2a302d; padding-block: 0; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(14,18,16,.82) 0%, rgba(14,18,16,.55) 50%, rgba(14,18,16,.1) 100%); }
-.hero-inner { position: relative; z-index: 1; padding-block: clamp(4.5rem, 12vw, 8.5rem); display: grid; gap: 1.5rem; max-width: var(--wrap); }
-.hero .eyebrow { color: #a9d3c4; }
-.hero h1 { font-size: var(--s4); max-width: 16ch; }
-.hero p.lede { font-size: var(--s1); max-width: 46ch; color: #d6dcd8; }
-.hero .btn-ghost { color: #f2f4f2; }
-.hero .btn-ghost:hover { background: #f2f4f2; color: #1d2321; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 1.6rem 2.4rem; margin-top: 2rem; font: 400 var(--s-1)/1.4 var(--f-mono); color: #c3cbc6; letter-spacing: .04em; }
-.hero-meta b { display: block; font: 400 1.6rem/1.1 var(--f-display); color: #fff; letter-spacing: 0; }
+.hero { position: relative; height: min(100vh, 900px); min-height: 560px; overflow: hidden; background: #2b2b2a; color: #fff; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease-out; }
+.slide.on { opacity: 1; z-index: 1; }
+.slide canvas { position: absolute; inset: -4%; width: 108%; height: 108%; }
+.slide.on canvas { animation: drift 14s ease-out forwards; }
+@keyframes drift { from { transform: scale(1.06) translate(1%, 1%); } to { transform: scale(1) translate(0, 0); } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.35) 100%); pointer-events: none; }
+.hero-copy { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(5rem, 12vh, 8rem); }
+.hero-copy .txt { display: none; max-width: 760px; }
+.hero-copy .txt.on { display: grid; gap: 1.2rem; animation: rise .6s .25s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.eyebrow { font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.3rem, 5.5vw, 4.4rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; }
+.hero-tabs { position: absolute; z-index: 3; left: 0; right: 0; bottom: 2rem; }
+.hero-tabs .wrap { display: flex; gap: .8rem; }
+.hero-tabs button { flex: 0 1 140px; height: 28px; background: none; border: 0; padding: 0; cursor: pointer; display: grid; gap: .4rem; text-align: left; color: rgba(255,255,255,.7); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.hero-tabs i { display: block; height: 2px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+.hero-tabs i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.hero-tabs button.on { color: #fff; }
+.hero-tabs button.on i::after { animation: fill var(--dur, 6s) linear forwards; }
+@keyframes fill { to { transform: scaleX(1); } }
 
-/* About */
-.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.about-grid > * { min-width: 0; }
-.about-copy { display: grid; gap: 1.1rem; }
-.about-copy h2 { font-size: var(--s3); }
-.about-copy p { color: var(--muted); max-width: 60ch; }
-.slab-figure { position: relative; aspect-ratio: 4 / 3.4; max-width: 100%; }
-.slab-figure canvas { width: 100%; height: 100%; display: block; border-radius: 2px; }
-.slab-tag { position: absolute; left: 1rem; bottom: 1rem; background: var(--surface); color: var(--ink); padding: .6rem .8rem; font: 400 var(--s-1)/1.35 var(--f-mono); border: 1px solid var(--line); }
-.checks { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .55rem; }
-.checks li { display: flex; gap: .65rem; align-items: baseline; }
-.checks li::before { content: ""; flex: none; width: 10px; height: 10px; border: 1.5px solid var(--accent); transform: rotate(45deg) translateY(-1px); }
-@media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+section { padding-block: clamp(4rem, 8vw, 7rem); }
 
-/* Stone range */
-.range { background: var(--surface); border-block: 1px solid var(--line); }
-.range-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
-.stone { display: grid; grid-template-rows: auto 1fr; background: var(--bg); border: 1px solid var(--line); }
-.stone canvas { width: 100%; aspect-ratio: 1 / 1; display: block; }
-.stone-body { padding: 1.1rem 1.1rem 1.3rem; display: grid; gap: .5rem; align-content: start; }
-.stone h3 { font-size: var(--s1); }
-.stone p { color: var(--muted); font-size: .93rem; }
-.spec { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin-top: .4rem; font: 400 .76rem/1.5 var(--f-mono); color: var(--muted); }
-.spec dt { color: var(--ink); }
-.spec dd { margin: 0; }
+/* Section header row */
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.head-row h2 { max-width: 22ch; }
 
-/* Services */
-.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.svc { padding: 1.8rem 1.6rem 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: .7rem; align-content: start; }
-.svc svg { width: 36px; height: 36px; color: var(--accent); }
-.svc h3 { font-size: var(--s1); }
-.svc p { color: var(--muted); font-size: .95rem; }
-@media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } }
+/* Category carousel */
+.track { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; }
+.track::-webkit-scrollbar { display: none; }
+.cat { flex: 0 0 min(80%, 620px); scroll-snap-align: start; position: relative; aspect-ratio: 16 / 11; max-width: 100%; color: #fff; text-decoration: none; overflow: hidden; }
+.cat canvas { transition: transform .8s ease; }
+.cat:hover canvas { transform: scale(1.04); }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.75), rgba(0,0,0,0) 55%); }
+.cat .lbl { position: absolute; z-index: 1; left: 1.8rem; bottom: 1.6rem; display: grid; gap: .9rem; justify-items: start; }
+.cat h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; text-transform: uppercase; letter-spacing: .01em; }
+.cat .link { font-size: .85rem; }
+.track-ctrl { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1.6rem; }
 
-/* Edge profiles */
-.edges { background: var(--ink); color: var(--bg); }
-.edges .sec-head p { color: color-mix(in srgb, var(--bg) 70%, var(--ink)); }
-.edges .eyebrow { color: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
-.edge-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-.edge { border: 1px solid color-mix(in srgb, var(--bg) 22%, var(--ink)); padding: 1.2rem 1rem 1rem; display: grid; gap: .7rem; }
-.edge svg { width: 100%; height: 70px; }
-.edge h3 { font-size: 1.05rem; }
-.edge span { font: 400 .74rem/1.4 var(--f-mono); color: color-mix(in srgb, var(--bg) 62%, var(--ink)); }
+/* Collage */
+.collage-title { font-size: clamp(1.8rem, 3.6vw, 2.9rem); max-width: 18ch; margin-bottom: 3rem; }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); }
+.collage > * { min-width: 0; }
+.col-left { aspect-ratio: 4 / 5; max-width: 100%; }
+.col-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 1.4rem; align-items: start; }
+.col-right .a { aspect-ratio: 3 / 4.6; max-width: 100%; margin-top: 3rem; }
+.col-right .b { aspect-ratio: 3 / 4; max-width: 100%; }
+.col-copy { grid-column: 1 / -1; align-self: end; border-left: 1px solid var(--line); padding-left: 1.6rem; display: grid; gap: 1.4rem; justify-items: start; max-width: 50ch; }
+.col-copy p { font-size: 1rem; }
+.ph { position: relative; overflow: hidden; }
+.ph figcaption { position: absolute; left: .8rem; bottom: .7rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; background: rgba(255,255,255,.85); color: var(--ink); padding: .3rem .5rem; }
+@media (max-width: 860px) { .collage { grid-template-columns: 1fr; } }
 
-/* Gallery */
-.gallery-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.gallery-head .sec-head { margin-bottom: 0; }
-.g-controls { display: flex; gap: .5rem; }
-.g-controls button { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 1.1rem; border-radius: 2px; }
-.g-controls button:hover { border-color: var(--ink); }
-.gallery { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; min-width: 0; scrollbar-width: thin; }
-.g-item { flex: 0 0 min(78%, 380px); scroll-snap-align: start; margin: 0; display: grid; gap: .6rem; }
-.g-item canvas { width: 100%; aspect-ratio: 4 / 5; display: block; }
-.g-item figcaption { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
-.g-item figcaption span { font: 400 .76rem/1.6 var(--f-mono); color: var(--muted); text-align: right; }
+/* Partners */
+.partners { padding-block: clamp(3rem, 6vw, 5rem); text-align: center; }
+.partners h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); margin-bottom: 2.4rem; }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem 3rem; max-width: 1100px; margin-inline: auto; }
+.logos span { display: grid; place-items: center; height: 54px; min-width: 150px; padding-inline: 1rem; border: 1px dashed var(--line); color: var(--grey); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; }
 
-/* Process */
-.process { background: var(--surface); border-block: 1px solid var(--line); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; gap: .55rem; align-content: start; padding-top: 1.2rem; border-top: 2px solid var(--ink); }
-.steps li::before { content: "Step " counter(step); font: 500 var(--s-1)/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.steps h3 { font-size: var(--s1); }
-.steps p { color: var(--muted); font-size: .95rem; }
-.steps .time { font: 400 .76rem/1.4 var(--f-mono); color: var(--ink); }
-@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+/* Colour strips */
+.strips { display: flex; height: clamp(340px, 42vw, 520px); gap: 3px; }
+.strip { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fff; text-decoration: none; transition: flex-grow .6s cubic-bezier(.3,.7,.2,1); }
+.strip.on { flex-grow: 6; }
+.strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0) 50%), rgba(0,0,0,.08); }
+.strip span { position: absolute; z-index: 1; left: 50%; bottom: 1.2rem; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: clamp(1rem, 1.9vw, 1.7rem); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.strip.on span { left: 1.4rem; transform: rotate(180deg); }
+.strip svg { position: absolute; z-index: 1; top: .9rem; right: 50%; transform: translateX(50%); width: 18px; height: 18px; }
+.strip.on svg { right: 1rem; transform: none; }
+@media (max-width: 700px) {
+  .strips { flex-direction: column; height: auto; }
+  .strip, .strip.on { flex: none; height: 64px; }
+  .strip.on { height: 200px; }
+  .strip span, .strip.on span { writing-mode: horizontal-tb; transform: none; left: 1rem; bottom: .9rem; font-size: 1.15rem; }
+  .strip svg, .strip.on svg { right: 1rem; transform: none; }
+}
+
+/* Split feature */
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split > * { min-width: 0; }
+.split-copy { display: grid; gap: 1.6rem; justify-items: start; max-width: 520px; }
+.split-copy h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.split-copy p { font-size: 1.12rem; }
+.split-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.2rem; align-items: center; }
+.split-img { aspect-ratio: 5 / 4; max-width: 100%; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* Stock */
+.stock { background: var(--soft); }
+.stock .h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.stock-track .slab { flex: 0 0 min(86%, 420px); scroll-snap-align: start; display: grid; gap: .55rem; }
+.slab-meta { display: flex; justify-content: space-between; font-size: .76rem; color: #8a8a8a; }
+.slab-img { position: relative; aspect-ratio: 16 / 9.4; max-width: 100%; overflow: hidden; }
+.slab-img canvas { transition: transform .8s ease; }
+.slab:hover .slab-img canvas { transform: scale(1.03); }
+.slab-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.slab h3 { font-size: 1.15rem; font-weight: 500; }
+.slab .code { font-size: .82rem; color: #8a8a8a; }
+.heart { width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; flex: none; }
+.heart svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.heart[aria-pressed="true"] svg { fill: var(--ink); }
+.stock .track-ctrl .circle-btn { background: transparent; }
 
 /* Testimonials */
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-.quote { display: grid; gap: 1rem; align-content: start; }
-.quote blockquote { margin: 0; font: 400 1.22rem/1.45 var(--f-display); }
-.quote cite { font-style: normal; font: 400 .78rem/1.4 var(--f-mono); color: var(--muted); }
-.sample-note { margin-top: 2rem; font: 400 .74rem/1.4 var(--f-mono); color: var(--muted); }
-@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+.reviews { text-align: center; }
+.rev-box { position: relative; max-width: 940px; margin-inline: auto; padding-inline: 64px; }
+.rev { display: none; gap: 1.6rem; justify-items: center; }
+.rev.on { display: grid; animation: rise .5s ease-out both; }
+.stars { color: var(--grey); letter-spacing: .25em; font-size: 1.05rem; }
+.rev blockquote { margin: 0; font-size: clamp(1.15rem, 2.1vw, 1.65rem); line-height: 1.45; }
+.rev cite { font-style: normal; font-size: .95rem; }
+.rev-box .circle-btn { position: absolute; top: 50%; transform: translateY(-50%); border: 0; }
+.rev-box .prev { left: 0; } .rev-box .next { right: 0; }
+.note { margin-top: 2rem; font-size: .75rem; color: var(--grey); letter-spacing: .04em; }
+@media (max-width: 600px) { .rev-box { padding-inline: 0; padding-bottom: 60px; } .rev-box .circle-btn { top: auto; bottom: 0; transform: none; } .rev-box .prev { left: calc(50% - 52px); } .rev-box .next { right: calc(50% - 52px); } }
 
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); }
-.contact-grid > * { min-width: 0; }
-.contact-info { display: grid; gap: 1.6rem; align-content: start; }
-.contact-info h2 { font-size: var(--s3); }
-.contact-info p { color: var(--muted); }
-.info-list { display: grid; gap: 1rem; margin: 0; }
-.info-list dt { font: 500 var(--s-1)/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
-.info-list dd { margin: 0; font-size: 1.05rem; user-select: all; }
-form.quote-form { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.field { display: grid; gap: .35rem; min-width: 0; }
-.field.full { grid-column: 1 / -1; }
-.field label { font-size: .85rem; font-weight: 600; }
-.field input, .field select, .field textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 2px; padding: .7rem .8rem; width: 100%; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
-.field textarea { min-height: 110px; resize: vertical; }
-.form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.form-status { font-size: .9rem; color: var(--accent); font-weight: 600; }
-@media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { form.quote-form { grid-template-columns: 1fr; } }
+/* Scroll gallery */
+.drift-wrap { overflow: hidden; padding-block: clamp(2rem, 5vw, 4rem); }
+.drift { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); width: max-content; will-change: transform; }
+.drift .ph { flex: none; }
+.drift .ph:nth-child(1) { width: 220px; aspect-ratio: 4/3; align-self: flex-start; }
+.drift .ph:nth-child(2) { width: 270px; aspect-ratio: 3/4; }
+.drift .ph:nth-child(3) { width: 190px; aspect-ratio: 4/3; align-self: flex-start; }
+.drift .ph:nth-child(4) { width: 320px; aspect-ratio: 3/4.6; align-self: flex-end; }
+.drift .ph:nth-child(5) { width: 210px; aspect-ratio: 3/4; }
+.drift .ph:nth-child(6) { width: 260px; aspect-ratio: 4/3; align-self: flex-end; }
+.drift .ph:nth-child(7) { width: 200px; aspect-ratio: 3/4; align-self: flex-start; }
+
+/* Visit banner */
+.visit { padding-block: 0 clamp(4rem, 8vw, 7rem); }
+.visit-box { position: relative; overflow: hidden; color: #fff; text-align: center; min-height: 460px; display: grid; place-items: center; padding: 4rem 1.5rem; background: var(--panel); }
+.visit-box canvas { position: absolute; inset: 0; }
+.visit-box::after { content: ""; position: absolute; inset: 0; background: rgba(40,40,40,.62); }
+.visit-in { position: relative; z-index: 1; display: grid; gap: 1.2rem; justify-items: center; }
+.visit-in svg.cal { width: 54px; height: 54px; }
+.visit-in h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.visit-in .addr { font-size: .9rem; letter-spacing: .4em; text-transform: uppercase; user-select: all; }
+
+/* Footer CTA */
+.cta { text-align: center; padding-bottom: 0; }
+.cta .eyebrow-dk { font-size: 1.2rem; }
+.cta h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 17ch; margin: .8rem auto 2rem; }
+.offcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 4vw, 4rem); align-items: center; margin-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.offcut { aspect-ratio: 3 / 4.3; max-width: 100%; filter: drop-shadow(8px 14px 14px rgba(0,0,0,.25)); }
+.offcut canvas { clip-path: var(--cut); }
+.offcut:nth-child(1) { --cut: polygon(2% 3%, 82% 0, 100% 9%, 97% 96%, 4% 100%, 0 50%); transform: rotate(-1deg); }
+.offcut:nth-child(2) { --cut: polygon(0 4%, 98% 0, 100% 100%, 3% 97%); transform: translateY(12px); }
+.offcut:nth-child(3) { --cut: polygon(4% 0, 86% 2%, 100% 10%, 98% 98%, 0 100%, 2% 60%); }
+.offcut:nth-child(4) { --cut: polygon(3% 2%, 97% 0, 100% 97%, 46% 100%, 0 98%); transform: rotate(1.2deg) translateY(10px); }
+@media (max-width: 640px) { .offcuts { grid-template-columns: 1fr 1fr; } }
 
 /* Footer */
-footer.site { border-top: 1px solid var(--line); padding-block: 3rem 2rem; font-size: .92rem; color: var(--muted); }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
-.foot-grid h4 { margin: 0 0 .8rem; font: 500 var(--s-1)/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-.foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
-.foot-grid a { text-decoration: none; }
-.foot-grid a:hover { color: var(--ink); }
-.foot-base { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; font: 400 .76rem/1.4 var(--f-mono); }
-@media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+footer { background: var(--black); color: #fff; padding-block: 4rem 2.5rem; font-size: .92rem; }
+.f-grid { display: grid; grid-template-columns: 1.4fr .7fr 1fr; gap: 2.5rem 3rem; }
+.f-grid > * { min-width: 0; }
+.f-brand { display: grid; gap: 2rem; justify-items: start; align-content: start; }
+.f-book { border: 1px solid rgba(255,255,255,.5); padding: 1.6rem; display: grid; gap: 1.2rem; max-width: 400px; }
+.f-book p { display: flex; gap: .9rem; font-size: 1.2rem; line-height: 1.35; }
+.f-book p svg { width: 26px; height: 26px; flex: none; }
+.f-col h4 { margin: 0 0 1.1rem; font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #bdbdbd; }
+.f-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.f-col a { text-decoration: none; }
+.f-col a:hover { text-decoration: underline; }
+.news { display: flex; margin-top: 1.4rem; max-width: 360px; }
+.news input { flex: 1; min-width: 0; background: transparent; border: 1px solid rgba(255,255,255,.5); border-right: 0; color: #fff; padding: .7rem .9rem; font: inherit; }
+.news input::placeholder { color: #9a9a9a; }
+.news button { border: 1px solid #fff; background: #fff; color: #000; padding: .7rem 1rem; cursor: pointer; }
+.news-msg { font-size: .82rem; color: #bdbdbd; margin-top: .5rem; min-height: 1.2em; }
+.f-base { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem 2rem; color: #a9a9a9; font-size: .82rem; }
+@media (max-width: 820px) { .f-grid { grid-template-columns: 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
+
+/* Wishlist float */
+.wish-float { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.08); padding: .8rem 1.1rem; display: flex; gap: .6rem; align-items: center; text-decoration: none; font-size: .88rem; cursor: pointer; }
+.wish-float svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* Enquiry dialog */
+dialog { border: 0; padding: 0; width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px); color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,.55); }
+.dlg { padding: clamp(1.5rem, 4vw, 2.4rem); display: grid; gap: 1.2rem; }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.dlg-head h2 { font-size: 1.7rem; }
+.x { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: .2rem .4rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.fld { display: grid; gap: .3rem; min-width: 0; }
+.fld.full { grid-column: 1 / -1; }
+.fld label { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: #777; }
+.fld input, .fld select, .fld textarea { font: inherit; font-size: .95rem; border: 1px solid var(--line); padding: .7rem .8rem; width: 100%; background: #fff; color: var(--ink); border-radius: 0; }
+.fld textarea { min-height: 100px; resize: vertical; }
+.dlg-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.dlg-msg { font-size: .88rem; }
+@media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
 </style>
 
-<header class="site">
-  <div class="wrap nav">
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="AGM Stone home">
-      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 26 C11 20 14 23 19 15 S27 8 30 6" fill="none" stroke="var(--accent)" stroke-width="1.5"/><path d="M8 30 C13 26 16 28 22 22" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg>
-      <span class="logo-text">AGM STONE<small>BENCHTOPS · VANITIES</small></span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34 14 8l6 15 6-15 10 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 34h18" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span><b>AGM STONE</b><small>BENCHTOPS &amp; SLABS</small></span>
     </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#range">Stone Range</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#gallery">Projects</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <ul class="menu" id="menu">
+      <li><a href="#range">STONE RANGE</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#reviews">REVIEWS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+      <li><a href="#stock" data-wish-link>WISHLIST (<span class="wish-n">0</span>)</a></li>
+      <li><a class="pill" href="#stock">CLEARANCE</a></li>
     </ul>
-    <div class="nav-cta">
-      <a class="btn btn-primary" href="#contact">Get a Quote</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-right">
+      <span class="phone">(02) 0000 0000</span>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <canvas id="heroStone" aria-hidden="true"></canvas>
-    <div class="wrap hero-inner">
-      <span class="eyebrow">Custom stone benchtops</span>
-      <h1>Stone benchtops cut to fit your kitchen</h1>
-      <p class="lede">AGM Stone templates, fabricates and installs marble, granite, engineered and porcelain surfaces for kitchens, bathrooms and outdoor spaces.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Request a free measure &amp; quote</a>
-        <a class="btn btn-ghost" href="#range">Browse the stone range</a>
-      </div>
-      <div class="hero-meta">
-        <div><b>15+</b>years fabricating</div>
-        <div><b>2,400+</b>benchtops installed</div>
-        <div><b>20 / 40 mm</b>standard thicknesses</div>
-        <div><b>10 yr</b>workmanship warranty</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about-grid">
-      <div class="about-copy">
-        <span class="eyebrow">About AGM Stone</span>
-        <h2>Measured, cut and fitted by the same team</h2>
-        <p>We run our own fabrication workshop, so the people who template your kitchen also cut your stone and install it. Nothing goes to a subcontractor, so you deal with one team from quote to install.</p>
-        <p>We work with homeowners, builders, cabinet makers and designers on new builds and renovations, from a single vanity top to full kitchen and laundry fit-outs.</p>
-        <ul class="checks">
-          <li>Laser templating for a precise fit against out-of-square walls</li>
-          <li>CNC cutting for sinks, cooktops and tap holes</li>
-          <li>Hand-finished edges and invisible joins</li>
-          <li>Silica-free and low-silica options available</li>
-        </ul>
-        <div><a class="btn btn-ghost" href="#process">See how it works</a></div>
-      </div>
-      <figure class="slab-figure" style="margin:0">
-        <canvas id="aboutStone" aria-label="Close-up of a white marble slab with grey veining" role="img"></canvas>
-        <figcaption class="slab-tag">Calacatta-style slab<br>3200 × 1600 × 20 mm</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="range" class="range">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Stone range</span>
-        <h2>Choose a surface that suits how you cook and live</h2>
-        <p>Each material wears differently. Visit the showroom to see full slabs, or ask us to bring samples to your measure.</p>
-      </div>
-      <div class="range-grid">
-        <article class="stone"><canvas data-stone="marble" aria-hidden="true"></canvas><div class="stone-body"><h3>Natural Marble</h3><p>Soft, deep veining with a classic look. Needs sealing and gentle care.</p><dl class="spec"><dt>Finish</dt><dd>Polished, honed</dd><dt>Heat</dt><dd>Good</dd><dt>Stain</dt><dd>Seal yearly</dd></dl></div></article>
-        <article class="stone"><canvas data-stone="granite" aria-hidden="true"></canvas><div class="stone-body"><h3>Granite</h3><p>Very hard and heat tolerant. Speckled patterns that hide wear.</p><dl class="spec"><dt>Finish</dt><dd>Polished, leathered</dd><dt>Heat</dt><dd>Excellent</dd><dt>Stain</dt><dd>Low</dd></dl></div></article>
-        <article class="stone"><canvas data-stone="quartz" aria-hidden="true"></canvas><div class="stone-body"><h3>Engineered Stone</h3><p>Consistent colour, non-porous and low maintenance for busy kitchens.</p><dl class="spec"><dt>Finish</dt><dd>Polished, matte</dd><dt>Heat</dt><dd>Use trivets</dd><dt>Stain</dt><dd>Very low</dd></dl></div></article>
-        <article class="stone"><canvas data-stone="porcelain" aria-hidden="true"></canvas><div class="stone-body"><h3>Porcelain</h3><p>Thin, UV-stable sheets suited to splashbacks and outdoor kitchens.</p><dl class="spec"><dt>Finish</dt><dd>Matte, satin</dd><dt>Heat</dt><dd>Excellent</dd><dt>Stain</dt><dd>Very low</dd></dl></div></article>
-        <article class="stone"><canvas data-stone="quartzite" aria-hidden="true"></canvas><div class="stone-body"><h3>Quartzite</h3><p>The look of marble with far more hardness and scratch resistance.</p><dl class="spec"><dt>Finish</dt><dd>Polished, honed</dd><dt>Heat</dt><dd>Excellent</dd><dt>Stain</dt><dd>Seal yearly</dd></dl></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Services</span>
-        <h2>Benchtops and stonework for every room</h2>
-      </div>
-      <div class="svc-grid">
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="14" width="30" height="4"/><path d="M5 18v14M31 18v14M12 14V8h6v6M24 10a2 2 0 1 1 0 .1"/></svg><h3>Kitchen Benchtops</h3><p>Islands, waterfall ends, undermount sink cut-outs and flush cooktops.</p></div>
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="16" width="26" height="14"/><ellipse cx="18" cy="16" rx="7" ry="2.5"/><path d="M18 6v6M15 6h6"/></svg><h3>Bathroom Vanities</h3><p>Vanity tops with integrated or undermount basins, plus matching shelves and niches.</p></div>
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="28" height="18"/><path d="M4 23h28v8H4zM10 8c4 3 8 0 12 6"/></svg><h3>Splashbacks</h3><p>Full-height slab splashbacks with power-point cut-outs and book-matched veins.</p></div>
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="12" width="28" height="4"/><rect x="8" y="16" width="10" height="14"/><circle cx="13" cy="23" r="3"/><path d="M22 16v14h8V16"/></svg><h3>Laundries</h3><p>Hard-wearing tops over front loaders, with tub cut-outs and upstands.</p></div>
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 31h28M7 31V8h22v23M12 31V18h12v13"/><path d="M16 27c0-3 2-3 2-6 1 2 3 3 2 6"/></svg><h3>Fireplace Surrounds</h3><p>Hearths, mantels and cladding in heat-tolerant stone.</p></div>
-        <div class="svc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="27" cy="8" r="3"/><rect x="4" y="16" width="28" height="4"/><path d="M6 20v11M30 20v11M12 20v8h12v-8"/></svg><h3>Outdoor Kitchens</h3><p>UV-stable porcelain and granite for barbecues and alfresco benches.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="edges" aria-labelledby="edgesTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Edge profiles</span>
-        <h2 id="edgesTitle">The edge you choose changes the look</h2>
-        <p>Pick a profile at your measure appointment. All edges are hand-finished in our workshop.</p>
-      </div>
-      <div class="edge-row">
-        <div class="edge"><svg viewBox="0 0 120 70"><path d="M10 15h80v40H10z" fill="currentColor" opacity=".18"/><path d="M10 15h79l1 1v38l-1 1H10" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Arris</h3><span>Slight bevel · 20 mm</span></div>
-        <div class="edge"><svg viewBox="0 0 120 70"><path d="M10 15h75q5 0 5 5v30q0 5-5 5H10z" fill="currentColor" opacity=".18"/><path d="M10 15h75q5 0 5 5v30q0 5-5 5H10" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Pencil Round</h3><span>3 mm radius · 20 mm</span></div>
-        <div class="edge"><svg viewBox="0 0 120 70"><path d="M10 15h60a20 20 0 0 1 0 40H10z" fill="currentColor" opacity=".18"/><path d="M10 15h60a20 20 0 0 1 0 40H10" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Full Bullnose</h3><span>Fully rounded · 40 mm</span></div>
-        <div class="edge"><svg viewBox="0 0 120 70"><path d="M10 15h72l8 8v32H10z" fill="currentColor" opacity=".18"/><path d="M10 15h72l8 8v32H10" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Bevel</h3><span>45° chamfer · 20–40 mm</span></div>
-        <div class="edge"><svg viewBox="0 0 120 70"><path d="M10 10h80v50H70V20H10z" fill="currentColor" opacity=".18"/><path d="M10 10h80v50H70V20H10M70 20l20-10" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Mitred Apron</h3><span>Built-up face · 40–80 mm</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery">
-    <div class="wrap">
-      <div class="gallery-head">
-        <div class="sec-head">
-          <span class="eyebrow">Recent projects</span>
-          <h2>Recent kitchens, bathrooms and laundries</h2>
+  <!-- Hero: auto-rotating slides -->
+  <header class="hero" id="hero">
+    <div class="slide on"><canvas class="stone" data-stone="calacatta" data-res="640" data-seed="3" aria-hidden="true"></canvas></div>
+    <div class="slide"><canvas class="stone" data-stone="taj" data-res="640" data-seed="8" aria-hidden="true"></canvas></div>
+    <div class="slide"><canvas class="stone" data-stone="nero" data-res="640" data-seed="15" aria-hidden="true"></canvas></div>
+    <div class="hero-copy">
+      <div class="wrap">
+        <div class="txt on">
+          <span class="eyebrow">Stone Benchtops</span>
+          <h1>Custom stone benchtops, cut and installed by AGM Stone</h1>
+          <div class="hero-actions"><a class="btn light" href="#range">Browse Collection <svg><use href="#i-arrow"/></svg></a><button class="btn light" data-enquire>Enquire Now <svg><use href="#i-arrow"/></svg></button></div>
         </div>
-        <div class="g-controls">
-          <button type="button" id="gPrev" aria-label="Previous project">←</button>
-          <button type="button" id="gNext" aria-label="Next project">→</button>
+        <div class="txt">
+          <span class="eyebrow">Showroom</span>
+          <h1>Choose your slab in person at our showroom</h1>
+          <div class="hero-actions"><a class="btn light" href="#visit">Book Appointment <svg><use href="#i-cal"/></svg></a><a class="btn light" href="#stock">Newest Stock <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="txt">
+          <span class="eyebrow">Fabrication</span>
+          <h1>Kitchens, vanities and splashbacks made to measure</h1>
+          <div class="hero-actions"><button class="btn light" data-enquire>Request a Quote <svg><use href="#i-arrow"/></svg></button><a class="btn light" href="#about">About Us <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
-      <div class="gallery" id="gallery" tabindex="0" aria-label="Project gallery">
-        <figure class="g-item"><canvas data-stone="marble" aria-hidden="true"></canvas><figcaption>Island with waterfall ends<span>Marble · 40 mm mitred</span></figcaption></figure>
-        <figure class="g-item"><canvas data-stone="quartz" aria-hidden="true"></canvas><figcaption>Family kitchen renovation<span>Engineered · 20 mm pencil</span></figcaption></figure>
-        <figure class="g-item"><canvas data-stone="granite" aria-hidden="true"></canvas><figcaption>Outdoor barbecue bench<span>Granite · leathered</span></figcaption></figure>
-        <figure class="g-item"><canvas data-stone="quartzite" aria-hidden="true"></canvas><figcaption>Double vanity, ensuite<span>Quartzite · honed</span></figcaption></figure>
-        <figure class="g-item"><canvas data-stone="porcelain" aria-hidden="true"></canvas><figcaption>Full-height splashback<span>Porcelain · 12 mm</span></figcaption></figure>
-      </div>
     </div>
-  </section>
+    <div class="hero-tabs"><div class="wrap" role="tablist" aria-label="Hero slides">
+      <button class="on" role="tab" aria-selected="true">Benchtops<i></i></button>
+      <button role="tab" aria-selected="false">Showroom<i></i></button>
+      <button role="tab" aria-selected="false">Fabrication<i></i></button>
+    </div></div>
+  </header>
 
-  <section id="process" class="process">
+  <!-- Category carousel -->
+  <section id="range">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">How it works</span>
-        <h2>From first quote to finished install</h2>
+      <div class="head-row">
+        <h2 class="h2">Browse our range of stone slabs, all in stock at our <span class="lt">AGM Stone showroom.</span></h2>
+        <a class="btn" href="#stock">Browse All <svg><use href="#i-arrow"/></svg></a>
       </div>
-      <ol class="steps">
-        <li><h3>Quote &amp; selection</h3><p>Send plans or photos for a quote, then choose your stone and edge in the showroom.</p><span class="time">1–3 days</span></li>
-        <li><h3>Templating</h3><p>Once cabinets are in, we laser-measure on site and mark sink, tap and cooktop positions.</p><span class="time">1 visit</span></li>
-        <li><h3>Fabrication</h3><p>Slabs are CNC cut, joined and edge-polished in our workshop. You can view the layout first.</p><span class="time">5–7 working days</span></li>
-        <li><h3>Installation</h3><p>Our team installs, seals and cleans up, usually within a single day.</p><span class="time">Same day</span></li>
-      </ol>
+      <div class="track" id="catTrack">
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="statuario" data-seed="21" aria-hidden="true"></canvas><span class="lbl"><h3>Marble</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="patagonia" data-seed="22" aria-hidden="true"></canvas><span class="lbl"><h3>Quartzite</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="engineered" data-seed="23" aria-hidden="true"></canvas><span class="lbl"><h3>Engineered Stone</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="porcelain" data-seed="24" aria-hidden="true"></canvas><span class="lbl"><h3>Porcelain</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="granite" data-seed="25" aria-hidden="true"></canvas><span class="lbl"><h3>Granite</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="dolomite" data-seed="26" aria-hidden="true"></canvas><span class="lbl"><h3>Dolomite</h3><span class="link">Browse Collection</span></span></a>
+        <a class="cat" href="#stock"><canvas class="stone" data-stone="travertine" data-seed="27" aria-hidden="true"></canvas><span class="lbl"><h3>Travertine</h3><span class="link">Browse Collection</span></span></a>
+      </div>
+      <div class="track-ctrl">
+        <button class="circle-btn" data-scroll="catTrack" data-dir="-1" aria-label="Previous category"><svg><use href="#i-left"/></svg></button>
+        <button class="circle-btn" data-scroll="catTrack" data-dir="1" aria-label="Next category"><svg><use href="#i-arrow"/></svg></button>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="quotesTitle">
+  <!-- About collage -->
+  <section id="about" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Client feedback</span>
-        <h2 id="quotesTitle">What clients say</h2>
-      </div>
-      <div class="quotes">
-        <figure class="quote" style="margin:0"><blockquote>“The joins on our island are almost impossible to find. They lined up the veins exactly like the layout they showed us.”</blockquote><cite>Homeowner · Kitchen renovation</cite></figure>
-        <figure class="quote" style="margin:0"><blockquote>“Measured on Monday and installed the following week. They were tidy and on time, and our trades were never held up.”</blockquote><cite>Builder · New home</cite></figure>
-        <figure class="quote" style="margin:0"><blockquote>“They talked us out of marble for the laundry and into something tougher. Good advice, and it still looks new.”</blockquote><cite>Homeowner · Laundry &amp; vanity</cite></figure>
-      </div>
-      <p class="sample-note">Template note: these are placeholder testimonials. Replace them with real client reviews before launch.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="range">
-    <div class="wrap contact-grid">
-      <div class="contact-info">
-        <span class="eyebrow">Get a quote</span>
-        <h2>Tell us about your project</h2>
-        <p>Send your plans, sizes or a rough sketch. We usually reply with a quote within one business day.</p>
-        <dl class="info-list">
-          <div><dt>Phone</dt><dd>(00) 0000 0000</dd></div>
-          <div><dt>Email</dt><dd>hello@agmstone.example</dd></div>
-          <div><dt>Showroom &amp; workshop</dt><dd>Unit 1, 00 Example Street<br>Your Suburb, State 0000</dd></div>
-          <div><dt>Hours</dt><dd>Mon–Fri 7:00–16:30 · Sat 8:00–12:00</dd></div>
-        </dl>
-      </div>
-      <form class="quote-form" id="quoteForm" novalidate>
-        <div class="field"><label for="qName">Name</label><input id="qName" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="qPhone">Phone</label><input id="qPhone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field full"><label for="qEmail">Email</label><input id="qEmail" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="qType">Project type</label><select id="qType" name="type"><option>Kitchen benchtop</option><option>Bathroom vanity</option><option>Splashback</option><option>Laundry</option><option>Fireplace</option><option>Outdoor kitchen</option><option>Other</option></select></div>
-        <div class="field"><label for="qStone">Preferred stone</label><select id="qStone" name="stone"><option>Not sure yet</option><option>Natural marble</option><option>Granite</option><option>Engineered stone</option><option>Porcelain</option><option>Quartzite</option></select></div>
-        <div class="field full"><label for="qMsg">Project details</label><textarea id="qMsg" name="message" placeholder="Approximate sizes, suburb, timeline, edge profile…"></textarea></div>
-        <div class="form-foot">
-          <span class="form-status" id="formStatus" role="status"></span>
-          <button class="btn btn-primary" type="submit">Send enquiry</button>
+      <h2 class="collage-title"><span class="lt">The kitchen you've been planning,</span> made <span class="lt">in</span> stone.</h2>
+      <div class="collage">
+        <figure class="ph col-left" style="margin:0"><canvas class="stone" data-stone="calacatta" data-seed="31" aria-hidden="true"></canvas><figcaption>Project photo</figcaption></figure>
+        <div class="col-right">
+          <figure class="ph a" style="margin:0"><canvas class="stone" data-stone="statuario" data-seed="32" aria-hidden="true"></canvas><figcaption>Detail photo</figcaption></figure>
+          <figure class="ph b" style="margin:0"><canvas class="stone" data-stone="verde" data-seed="33" aria-hidden="true"></canvas><figcaption>Detail photo</figcaption></figure>
+          <div class="col-copy">
+            <p>AGM Stone supplies, cuts and installs stone benchtops for homeowners, builders and designers. We hold a large range of slabs in our showroom, and our team will help you choose the right stone for how you use your kitchen or bathroom.</p>
+            <a class="link" href="#range">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-      </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="partners" style="padding-top:0">
+    <div class="wrap">
+      <h2><span class="lt">Trusted by</span> builders, designers <span class="lt">and</span> cabinet makers.</h2>
+      <div class="logos" aria-label="Partner logos (placeholders)">
+        <span>Partner logo</span><span>Partner logo</span><span>Partner logo</span><span>Partner logo</span><span>Partner logo</span>
+        <span>Partner logo</span><span>Partner logo</span><span>Partner logo</span><span>Partner logo</span><span>Partner logo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colour strips -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="h2"><span class="lt">Browse Range by</span> Colour.</h2>
+        <a class="btn" href="#stock">Browse All <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="strips" id="strips">
+        <a class="strip on" href="#stock"><canvas class="stone" data-stone="statuario" data-seed="41" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>White</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="nero" data-seed="42" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Black</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="blue" data-seed="43" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Blue</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="brown" data-seed="44" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Brown</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="cream" data-seed="45" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Cream</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="gold" data-seed="46" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Gold</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="verde" data-seed="47" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Green</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="grey" data-seed="48" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Grey</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="pink" data-seed="49" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Pink</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="red" data-seed="50" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Red</span></a>
+        <a class="strip" href="#stock"><canvas class="stone" data-stone="travertine" data-seed="51" aria-hidden="true"></canvas><svg><use href="#i-diag"/></svg><span>Beige</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split feature -->
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div class="split-copy">
+        <h2><span class="lt">Hand Selected,</span> Made to Measure, <span class="lt">Built to</span> Last</h2>
+        <p>Every slab is checked in our yard before it is cut. We template on site, fabricate in our own workshop, and install with our own team.</p>
+        <div class="split-actions">
+          <a class="btn" href="#visit">Book Appointment <svg><use href="#i-cal"/></svg></a>
+          <a class="link" href="#range">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="ph split-img" style="margin:0"><canvas class="stone" data-stone="taj" data-seed="61" aria-hidden="true"></canvas><figcaption>Workshop / install photo</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Newest stock -->
+  <section class="stock" id="stock">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="h2">Newest <span class="lt">Showroom Stock</span></h2>
+        <a class="btn" href="#stock">Browse All <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="track stock-track" id="stockTrack"></div>
+      <div class="track-ctrl">
+        <button class="circle-btn" data-scroll="stockTrack" data-dir="-1" aria-label="Previous slab"><svg><use href="#i-left"/></svg></button>
+        <button class="circle-btn" data-scroll="stockTrack" data-dir="1" aria-label="Next slab"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="rev-box">
+        <div class="rev on"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>“The team helped us pick a slab that suited our island, then measured, cut and installed it within two weeks. The joins are almost invisible.”</blockquote><cite>Sample Review · Kitchen renovation</cite></div>
+        <div class="rev"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>“Walking the showroom and seeing full slabs made the decision easy. Great advice on what would hold up in a busy family kitchen.”</blockquote><cite>Sample Review · New home</cite></div>
+        <div class="rev"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>“We use AGM Stone on all our builds. Templating is accurate, they turn jobs around quickly, and the install crew leaves the site clean.”</blockquote><cite>Sample Review · Builder</cite></div>
+        <button class="circle-btn prev" aria-label="Previous review"><svg><use href="#i-left"/></svg></button>
+        <button class="circle-btn next" aria-label="Next review"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="note">Template note: sample reviews. Replace them with real Google reviews before launch.</p>
+    </div>
+  </section>
+
+  <!-- Drifting gallery -->
+  <div class="drift-wrap" aria-label="Project gallery">
+    <div class="drift" id="drift">
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="taj" data-seed="71" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="statuario" data-seed="72" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="dolomite" data-seed="73" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="pink" data-seed="74" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="patagonia" data-seed="75" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="calacatta" data-seed="76" aria-hidden="true"></canvas></figure>
+      <figure class="ph" style="margin:0"><canvas class="stone" data-stone="verde" data-seed="77" aria-hidden="true"></canvas></figure>
+    </div>
+  </div>
+
+  <!-- Visit banner -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-box">
+        <canvas class="stone" data-stone="grey" data-seed="81" aria-hidden="true"></canvas>
+        <div class="visit-in">
+          <svg class="cal" aria-hidden="true"><use href="#i-cal"/></svg>
+          <h2>Visit Our Stone Showroom</h2>
+          <span class="addr">00 Example Street, Your Suburb NSW</span>
+          <button class="link" data-enquire style="background:none;border-left:0;border-right:0;border-top:0;color:#fff;cursor:pointer">Book Appointment <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="cta" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow-dk">Get in Touch</p>
+      <h2>Your new benchtop starts here. Come and see the stone up close.</h2>
+      <button class="btn" data-enquire>Enquire Now <svg><use href="#i-arrow"/></svg></button>
+      <div class="offcuts" aria-hidden="true">
+        <div class="offcut"><canvas class="stone" data-stone="patagonia" data-seed="91"></canvas></div>
+        <div class="offcut"><canvas class="stone" data-stone="statuario" data-seed="92"></canvas></div>
+        <div class="offcut"><canvas class="stone" data-stone="grey" data-seed="93"></canvas></div>
+        <div class="offcut"><canvas class="stone" data-stone="nero" data-seed="94"></canvas></div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#top" style="margin-bottom:1rem"><span class="logo-text" style="color:var(--ink)">AGM STONE</span></a>
-        <p style="max-width:34ch">Custom stone benchtops, vanities and splashbacks, measured, cut and installed by our own team.</p>
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#top" aria-label="AGM Stone home">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34 14 8l6 15 6-15 10 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 34h18" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span><b>AGM STONE</b><small>BENCHTOPS &amp; SLABS</small></span>
+        </a>
+        <div class="f-book">
+          <p><svg aria-hidden="true"><use href="#i-cal"/></svg>Choose your stone in person at the AGM Stone showroom.</p>
+          <button class="btn light" data-enquire style="justify-self:start">Book Appointment <svg><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
-      <div><h4>Stone</h4><ul><li><a href="#range">Marble</a></li><li><a href="#range">Granite</a></li><li><a href="#range">Engineered stone</a></li><li><a href="#range">Porcelain</a></li><li><a href="#range">Quartzite</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="#services">Kitchens</a></li><li><a href="#services">Bathrooms</a></li><li><a href="#services">Splashbacks</a></li><li><a href="#services">Outdoor</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#gallery">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="f-col">
+        <h4>Browse</h4>
+        <ul><li><a href="#range">Stone Range</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#stock">Newest Stock</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#stock">Wishlist</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Connect</h4>
+        <ul><li style="user-select:all">hello@agmstone.example</li><li style="user-select:all">(02) 0000 0000</li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li></ul>
+        <form class="news" id="news" novalidate><label for="newsEmail" style="position:absolute;left:-9999px">Email for newsletter</label><input id="newsEmail" type="email" placeholder="Join our newsletter" autocomplete="email"><button type="submit">Join</button></form>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </div>
     </div>
-    <div class="foot-base"><span>© 2026 AGM Stone. All rights reserved.</span><span>ABN 00 000 000 000</span></div>
+    <div class="f-base">
+      <span>00 Example Street, Your Suburb NSW 0000</span>
+      <span>Mon–Fri: 8:30am – 5pm, Sat: 9am – 2pm</span>
+      <span>© 2026 AGM Stone. All rights reserved.</span>
+    </div>
   </div>
 </footer>
 
+<button class="wish-float" id="wishFloat" data-wish-link><svg><use href="#i-heart"/></svg> View Wishlist (<span class="wish-n">0</span>)</button>
+
+<dialog id="enquire" aria-labelledby="dlgTitle">
+  <form class="dlg" id="enqForm" novalidate>
+    <div class="dlg-head"><h2 id="dlgTitle">Enquire Now</h2><button type="button" class="x" id="dlgClose" aria-label="Close">×</button></div>
+    <p style="font-size:.95rem;color:#666">Tell us about your project and we'll get back to you within one business day.</p>
+    <div class="fields">
+      <div class="fld"><label for="eName">Name</label><input id="eName" autocomplete="name"></div>
+      <div class="fld"><label for="ePhone">Phone</label><input id="ePhone" type="tel" autocomplete="tel"></div>
+      <div class="fld full"><label for="eEmail">Email</label><input id="eEmail" type="email" autocomplete="email"></div>
+      <div class="fld"><label for="eType">Enquiry</label><select id="eType"><option>Quote for benchtops</option><option>Book a showroom visit</option><option>Slab availability</option><option>Trade account</option></select></div>
+      <div class="fld"><label for="eStone">Stone</label><select id="eStone"><option>Not sure yet</option><option>Marble</option><option>Quartzite</option><option>Engineered stone</option><option>Porcelain</option><option>Granite</option></select></div>
+      <div class="fld full"><label for="eMsg">Message</label><textarea id="eMsg" placeholder="Sizes, suburb, timeline, or slabs from your wishlist…"></textarea></div>
+    </div>
+    <div class="dlg-foot"><span class="dlg-msg" id="dlgMsg" role="status"></span><button class="btn" type="submit">Send Enquiry <svg><use href="#i-arrow"/></svg></button></div>
+  </form>
+</dialog>
+
 <script>
 (() => {
-  // Menu
-  const btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
-  btn.addEventListener('click', () => { const o = links.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
-  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Value noise + fractal turbulence for procedural stone
-  function makeNoise(seed) {
-    const p = new Uint8Array(512); let s = seed >>> 0 || 1;
+  /* ---------- Procedural stone ---------- */
+  function noise2(seed) {
+    let s = (seed * 2654435761) >>> 0 || 1;
     const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-    const perm = [...Array(256).keys()];
-    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+    const p = new Uint8Array(512), perm = [...Array(256).keys()];
+    for (let i = 255; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [perm[i], perm[j]] = [perm[j], perm[i]]; }
     for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
     const g = new Float32Array(256); for (let i = 0; i < 256; i++) g[i] = rnd();
-    const fade = t => t * t * (3 - 2 * t);
     return (x, y) => {
-      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-      const X = xi & 255, Y = yi & 255;
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, X = xi & 255, Y = yi & 255;
       const a = g[p[p[X] + Y]], b = g[p[p[X + 1] + Y]], c = g[p[p[X] + Y + 1]], d = g[p[p[X + 1] + Y + 1]];
-      const u = fade(xf), v = fade(yf);
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
       return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
     };
   }
-  const fbm = (n, x, y, oct) => { let v = 0, a = .5, f = 1; for (let i = 0; i < oct; i++) { v += a * n(x * f, y * f); f *= 2; a *= .5; } return v; };
-  const mix = (a, b, t) => a + (b - a) * t;
-
-  const STONES = {
-    marble:    { base: [238,236,232], base2: [224,222,218], vein: [92,96,100],  freq: 2.2, turb: 5.5, sharp: 14, kind: 'vein' },
-    quartzite: { base: [214,212,206], base2: [190,186,178], vein: [120,108,94], freq: 1.6, turb: 4.2, sharp: 6,  kind: 'vein' },
-    quartz:    { base: [232,231,228], base2: [226,225,222], vein: [150,150,152],freq: 3.0, turb: 3.0, sharp: 22, kind: 'vein', fleck: true },
-    porcelain: { base: [58,60,62],    base2: [40,42,44],    vein: [200,196,188],freq: 1.8, turb: 6.0, sharp: 18, kind: 'vein' },
-    granite:   { base: [70,72,74],    base2: [30,31,33],    vein: [196,190,182],kind: 'granite' },
-    hero:      { base: [212,214,210], base2: [176,180,176], vein: [60,66,64],   freq: 1.4, turb: 6.5, sharp: 10, kind: 'vein' },
+  const fbm = (n, x, y, o) => { let v = 0, a = .5, f = 1, t = 0; for (let i = 0; i < o; i++) { v += a * n(x * f, y * f); t += a; f *= 2.03; a *= .5; } return v / t; };
+  const L = (a, b, t) => a + (b - a) * t;
+  // base, base2, vein, vein2, settings
+  const P = {
+    calacatta:  { b: [242,240,236], b2: [226,223,217], v: [86,88,92],   v2: [178,152,110], f: 1.6, w: 4.2, s: 16 },
+    statuario:  { b: [246,246,245], b2: [228,229,230], v: [70,74,80],   v2: [150,154,160], f: 2.2, w: 5.0, s: 9 },
+    taj:        { b: [232,226,214], b2: [210,200,184], v: [170,150,120],v2: [244,240,232], f: 1.3, w: 6.5, s: 5 },
+    patagonia:  { b: [226,214,196], b2: [150,120,96],  v: [40,34,30],   v2: [246,240,232], f: 2.8, w: 7.0, s: 3, breccia: true },
+    engineered: { b: [238,238,236], b2: [232,232,230], v: [160,160,164],v2: [210,210,212], f: 2.0, w: 3.0, s: 26, fleck: true },
+    porcelain:  { b: [70,70,72],    b2: [46,46,48],    v: [212,206,196],v2: [140,136,130], f: 1.7, w: 6.0, s: 20 },
+    granite:    { granite: true, b: [78,76,76], b2: [24,24,26], v: [210,204,196] },
+    dolomite:   { b: [236,236,234], b2: [214,215,216], v: [150,154,160],v2: [190,192,196], f: 1.1, w: 3.5, s: 7 },
+    travertine: { b: [222,206,180], b2: [200,182,152], v: [176,154,120],v2: [236,224,204], f: 6.0, w: 1.2, s: 4, banded: true },
+    nero:       { b: [34,34,36],    b2: [14,14,16],    v: [226,222,214],v2: [190,160,110], f: 1.9, w: 6.0, s: 22 },
+    blue:       { b: [46,62,96],    b2: [22,30,52],    v: [210,214,224],v2: [120,140,180], f: 2.4, w: 6.5, s: 6, breccia: true },
+    brown:      { b: [110,82,60],   b2: [60,44,32],    v: [210,190,160],v2: [40,28,20],    f: 2.0, w: 5.0, s: 12 },
+    cream:      { b: [238,228,208], b2: [222,206,180], v: [190,168,130],v2: [246,240,230], f: 1.5, w: 5.0, s: 10 },
+    gold:       { b: [28,26,24],    b2: [12,12,12],    v: [214,170,80], v2: [240,220,170], f: 2.6, w: 7.0, s: 5, breccia: true },
+    verde:      { b: [40,70,60],    b2: [18,36,30],    v: [214,228,220],v2: [90,130,112],  f: 3.0, w: 7.0, s: 7, breccia: true },
+    grey:       { b: [140,142,144], b2: [96,98,100],   v: [232,232,232],v2: [60,62,64],    f: 1.8, w: 5.5, s: 10 },
+    pink:       { b: [236,222,216], b2: [214,186,178], v: [120,60,70],  v2: [196,140,140], f: 2.4, w: 6.5, s: 6, breccia: true },
+    red:        { b: [112,30,34],   b2: [64,14,18],    v: [232,220,214],v2: [160,70,70],   f: 2.2, w: 6.0, s: 9 },
   };
+  for (const k in P) { const c = P[k].b; P[k].css = `rgb(${c})`; }
 
-  function paint(canvas, key, seed) {
-    const cfg = STONES[key]; const r = canvas.getBoundingClientRect();
-    const scale = Math.min(1, 420 / Math.max(r.width, r.height, 1)) * Math.min(devicePixelRatio || 1, 2);
-    const w = Math.max(60, Math.round(r.width * scale)), h = Math.max(60, Math.round(r.height * scale));
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
-    const n = makeNoise(seed), n2 = makeNoise(seed * 7 + 3), unit = 1 / Math.max(w, h);
+  function paint(cv) {
+    const c = P[cv.dataset.stone] || P.calacatta; const seed = +cv.dataset.seed || 1;
+    const r = cv.getBoundingClientRect(); const max = +cv.dataset.res || 360;
+    const k = Math.min(1, max / Math.max(r.width, r.height, 1));
+    const w = Math.max(40, Math.round(r.width * k)), h = Math.max(40, Math.round(r.height * k));
+    if (cv.width === w && cv.height === h && cv.dataset.done) return;
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
+    const n = noise2(seed), m = noise2(seed * 31 + 7), q = noise2(seed * 97 + 13);
+    const U = 1 / 400; // fixed world scale so textures look consistent across sizes
+    const ang = (seed * 0.7) % 1 * 1.2 - .6, ca = Math.cos(ang), sa = Math.sin(ang);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const u = x * unit, v = y * unit, i = (y * w + x) * 4;
+      const u0 = (x / k) * U, v0 = (y / k) * U, i = (y * w + x) * 4;
+      const u = u0 * ca - v0 * sa, v = u0 * sa + v0 * ca;
       let R, G, B;
-      if (cfg.kind === 'granite') {
-        const cloud = fbm(n, u * 3, v * 3, 3), grain = n2(u * 160, v * 160), grain2 = n(u * 90 + 40, v * 90);
-        const t = Math.min(1, Math.max(0, cloud * .9 + grain * .5 - .2));
-        R = mix(cfg.base2[0], cfg.base[0], t); G = mix(cfg.base2[1], cfg.base[1], t); B = mix(cfg.base2[2], cfg.base[2], t);
-        if (grain2 > .8) { const k = (grain2 - .8) * 4; R = mix(R, cfg.vein[0], k); G = mix(G, cfg.vein[1], k); B = mix(B, cfg.vein[2], k); }
-        if (grain < .12) { R *= .55; G *= .55; B *= .55; }
+      if (c.granite) {
+        const cl = fbm(n, u * 4, v * 4, 3), gr = m(u * 260, v * 260), gr2 = q(u * 140 + 9, v * 140);
+        const t = Math.min(1, Math.max(0, cl * .8 + gr * .55 - .25));
+        R = L(c.b2[0], c.b[0], t); G = L(c.b2[1], c.b[1], t); B = L(c.b2[2], c.b[2], t);
+        if (gr2 > .78) { const e = Math.min(1, (gr2 - .78) * 4.5); R = L(R, c.v[0], e); G = L(G, c.v[1], e); B = L(B, c.v[2], e); }
+        if (gr < .14) { R *= .5; G *= .5; B *= .5; }
       } else {
-        const cloud = fbm(n2, u * 2, v * 2, 3);
-        R = mix(cfg.base2[0], cfg.base[0], cloud); G = mix(cfg.base2[1], cfg.base[1], cloud); B = mix(cfg.base2[2], cfg.base[2], cloud);
-        const t = fbm(n, u * 3, v * 3, 5);
-        const vein = Math.abs(Math.sin((u * .8 + v * .45) * cfg.freq * Math.PI * 2 + t * cfg.turb));
-        const k = Math.pow(1 - vein, cfg.sharp) * .9;
-        const vein2 = Math.abs(Math.sin((u * .3 - v * .9) * cfg.freq * 5 + fbm(n2, u * 6, v * 6, 4) * cfg.turb * 1.3));
-        const k2 = Math.pow(1 - vein2, cfg.sharp * 2.5) * .45;
-        const kk = Math.min(1, k + k2);
-        R = mix(R, cfg.vein[0], kk); G = mix(G, cfg.vein[1], kk); B = mix(B, cfg.vein[2], kk);
-        if (cfg.fleck) { const f = n2(u * 220, v * 220); if (f > .9) { R -= 40; G -= 40; B -= 38; } }
+        const cl = fbm(m, u * 1.6, v * 1.6, 4);
+        R = L(c.b2[0], c.b[0], cl); G = L(c.b2[1], c.b[1], cl); B = L(c.b2[2], c.b[2], cl);
+        // domain-warped veins
+        const wx = fbm(n, u * .9, v * .9, 6), wy = fbm(q, u * 1.1 + 5.2, v * 1.1 + 1.3, 6);
+        const F = c.f * .55;
+        let t;
+        if (c.banded) t = Math.abs(Math.sin((v + wx * .08) * c.f * 6.283 + wy * c.w));
+        else t = Math.abs(Math.sin((u * .9 + v * .4) * F * 6.283 + (wx - .5) * c.w * 2.2 + (wy - .5) * c.w));
+        const vis = Math.min(1, Math.max(0, (fbm(m, u * 1.3 + 3, v * 1.3, 3) - .38) * 3.2));
+        let e = Math.pow(1 - t, c.s) * (.25 + .75 * vis);
+        const t2 = Math.abs(Math.sin((u * .25 - v * .95) * c.f * 4.1 + fbm(m, u * 5, v * 5, 4) * c.w * 1.4));
+        const e2 = Math.pow(1 - t2, c.s * 3) * .55;
+        if (c.breccia) { const cell = fbm(q, u * 3.4, v * 3.4, 3); const edge = Math.pow(1 - Math.abs(cell - .5) * 2, 18); e = Math.max(e * .6, edge); }
+        R = L(R, c.v2[0], e2); G = L(G, c.v2[1], e2); B = L(B, c.v2[2], e2);
+        const ee = Math.min(1, e * .95);
+        R = L(R, c.v[0], ee); G = L(G, c.v[1], ee); B = L(B, c.v[2], ee);
+        if (c.fleck) { const f = m(u * 380, v * 380); if (f > .9) { R -= 30; G -= 30; B -= 28; } }
+        if (c.banded) { const pit = q(u * 90, v * 30); if (pit > .86) { R *= .86; G *= .86; B *= .86; } }
       }
       d[i] = R; d[i + 1] = G; d[i + 2] = B; d[i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-    // polished sheen
-    const gr = ctx.createLinearGradient(0, 0, w, h);
-    gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(.45, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.06)');
-    ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+    const gl = ctx.createLinearGradient(0, 0, w, h);
+    gl.addColorStop(0, 'rgba(255,255,255,.09)'); gl.addColorStop(.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.05)');
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, w, h);
+    cv.dataset.done = 1;
   }
 
-  function paintAll() {
-    paint(document.getElementById('heroStone'), 'hero', 11);
-    paint(document.getElementById('aboutStone'), 'marble', 29);
-    document.querySelectorAll('canvas[data-stone]').forEach((c, i) => paint(c, c.dataset.stone, 101 + i * 37));
+  /* ---------- Newest stock (template data) ---------- */
+  const STOCK = [
+    ['Taj Mahal Quartzite', 'taj', 'Honed', '3240 × 1800 × 20 mm'],
+    ['Calacatta Gold Marble', 'calacatta', 'Polished', '3200 × 1650 × 20 mm'],
+    ['Patagonia Quartzite', 'patagonia', 'Polished', '3050 × 1900 × 20 mm'],
+    ['Verde Alpi Marble', 'verde', 'Honed', '2900 × 1750 × 20 mm'],
+    ['Statuario Marble', 'statuario', 'Polished', '3300 × 1800 × 20 mm'],
+    ['Nero Marquina Marble', 'nero', 'Honed', '3000 × 1700 × 20 mm'],
+    ['Rosa Breccia Marble', 'pink', 'Honed', '3100 × 1850 × 20 mm'],
+    ['Bianco Dolomite', 'dolomite', 'Honed', '3200 × 1600 × 20 mm'],
+    ['Silver Travertine', 'travertine', 'Filled & Honed', '2800 × 1600 × 20 mm'],
+  ];
+  const track = $('#stockTrack');
+  track.innerHTML = STOCK.map(([name, key, fin, dim], i) => `
+    <article class="slab">
+      <div class="slab-meta"><span>${fin}</span><span>${dim}</span></div>
+      <div class="slab-img"><canvas class="stone" data-stone="${key}" data-seed="${101 + i}" aria-hidden="true"></canvas></div>
+      <div class="slab-foot"><div><h3>${name}</h3><span class="code">AGM-${(1048 - i * 3)}</span></div>
+      <button class="heart" aria-pressed="false" aria-label="Add ${name} to wishlist" data-id="AGM-${1048 - i * 3}"><svg><use href="#i-heart"/></svg></button></div>
+    </article>`).join('');
+
+  /* paint everything: set fallback colours first so nothing is ever blank, then render in idle batches */
+  const canvases = $$('canvas.stone');
+  canvases.forEach(cv => cv.style.setProperty('--fallback', (P[cv.dataset.stone] || P.calacatta).css));
+  const queue = canvases.slice().sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 12 }), 16));
+  (function pump(deadline) {
+    while (queue.length && deadline.timeRemaining() > 4) paint(queue.shift());
+    if (queue.length) idle(pump);
+  })({ timeRemaining: () => 40 });
+  let lastW = innerWidth, rt;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 100) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => canvases.forEach(cv => { delete cv.dataset.done; queue.push(cv); }) || idle(pump2), 300); });
+  function pump2(dl) { while (queue.length && dl.timeRemaining() > 4) paint(queue.shift()); if (queue.length) idle(pump2); }
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav'), hero = $('#hero');
+  const setNav = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 100);
+  addEventListener('scroll', setNav, { passive: true }); setNav();
+  const burger = $('#burger'), menu = $('#menu');
+  burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); nav.classList.add('solid'); };
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); setNav(); } });
+
+  /* ---------- Hero slides ---------- */
+  const slides = $$('.slide'), txts = $$('.hero-copy .txt'), tabs = $$('.hero-tabs button');
+  let cur = 0, timer;
+  const DUR = 6500;
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    [slides, txts].forEach(set => set.forEach((el, j) => el.classList.toggle('on', j === cur)));
+    tabs.forEach((t, j) => { t.classList.remove('on'); t.setAttribute('aria-selected', j === cur); });
+    void tabs[cur].offsetWidth; tabs[cur].classList.add('on'); tabs[cur].style.setProperty('--dur', DUR + 'ms');
+    clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(cur + 1), DUR);
   }
-  paintAll();
-  let rt; let lastW = innerWidth;
-  addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 80) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(paintAll, 250); });
+  tabs.forEach((t, i) => t.onclick = () => go(i));
+  go(0);
 
-  // Gallery controls
-  const gal = document.getElementById('gallery');
-  const step = dir => { const item = gal.querySelector('.g-item'); gal.scrollBy({ left: dir * (item.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  document.getElementById('gPrev').onclick = () => step(-1);
-  document.getElementById('gNext').onclick = () => step(1);
-  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+  /* ---------- Carousels ---------- */
+  $$('[data-scroll]').forEach(b => b.onclick = () => {
+    const t = document.getElementById(b.dataset.scroll), item = t.firstElementChild;
+    t.scrollBy({ left: +b.dataset.dir * (item.offsetWidth + 19), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  $$('.track').forEach(t => { t.tabIndex = 0; t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); t.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * (t.firstElementChild.offsetWidth + 19), behavior: reduce ? 'auto' : 'smooth' }); }
+  }); });
 
-  // Quote form (preview only: no backend connected)
-  const form = document.getElementById('quoteForm'), status = document.getElementById('formStatus');
+  /* ---------- Colour strips ---------- */
+  const strips = $$('.strip');
+  strips.forEach(s => { const on = () => strips.forEach(x => x.classList.toggle('on', x === s)); s.addEventListener('mouseenter', on); s.addEventListener('focus', on); });
+
+  /* ---------- Reviews ---------- */
+  const revs = $$('.rev'); let ri = 0;
+  const showRev = i => { ri = (i + revs.length) % revs.length; revs.forEach((r, j) => r.classList.toggle('on', j === ri)); };
+  $('.rev-box .prev').onclick = () => showRev(ri - 1);
+  $('.rev-box .next').onclick = () => showRev(ri + 1);
+
+  /* ---------- Drift gallery ---------- */
+  const drift = $('#drift'), dw = drift.parentElement;
+  function moveDrift() {
+    const r = dw.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = 1 - (r.top + r.height) / (innerHeight + r.height); // 0..1 through viewport
+    const span = Math.max(0, drift.scrollWidth - dw.clientWidth);
+    drift.style.transform = `translateX(${-(reduce ? .5 : p) * span}px)`;
+  }
+  addEventListener('scroll', moveDrift, { passive: true }); addEventListener('resize', moveDrift); moveDrift();
+
+  /* ---------- Wishlist (per-browser) ---------- */
+  let wish = [];
+  try { wish = JSON.parse(localStorage.getItem('agm-wish') || '[]'); } catch (e) {}
+  const syncWish = () => {
+    $$('.wish-n').forEach(n => n.textContent = wish.length);
+    $$('.heart').forEach(h => h.setAttribute('aria-pressed', wish.includes(h.dataset.id)));
+    try { localStorage.setItem('agm-wish', JSON.stringify(wish)); } catch (e) {}
+  };
+  track.addEventListener('click', e => { const h = e.target.closest('.heart'); if (!h) return; const id = h.dataset.id; wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]; syncWish(); });
+  syncWish();
+
+  /* ---------- Enquiry dialog ---------- */
+  const dlg = $('#enquire'), form = $('#enqForm'), msg = $('#dlgMsg');
+  const openDlg = () => {
+    msg.textContent = '';
+    if (wish.length && !$('#eMsg').value) $('#eMsg').value = 'Slabs on my wishlist: ' + wish.join(', ');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  };
+  $$('[data-enquire]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openDlg(); }));
+  $$('[data-wish-link]').forEach(b => b.addEventListener('click', e => { if (wish.length) { e.preventDefault(); openDlg(); } else if (b.tagName === 'BUTTON') $('#stock').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+  $('#dlgClose').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const name = form.name.value.trim(), email = form.email.value.trim();
-    if (!name) { status.textContent = 'Add your name so we know who to reply to.'; form.name.focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(email)) { status.textContent = 'Enter an email address like name@example.com.'; form.email.focus(); return; }
-    status.textContent = 'Preview only: connect this form to an email or CRM service before launch.';
+    if (!$('#eName').value.trim()) { msg.textContent = 'Add your name so we know who to reply to.'; $('#eName').focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test($('#eEmail').value.trim())) { msg.textContent = 'Enter an email like name@example.com.'; $('#eEmail').focus(); return; }
+    msg.textContent = 'Preview only: connect this form to your email or CRM before launch.';
+  });
+
+  /* ---------- Newsletter ---------- */
+  $('#news').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#newsEmail').value.trim();
+    $('#newsMsg').textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Preview only: connect this to your mailing list before launch.' : 'Enter an email like name@example.com.';
   });
 })();
 </script>
