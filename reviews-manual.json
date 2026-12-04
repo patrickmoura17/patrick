@@ -1,0 +1,19 @@
+{
+  "note": "Real Google reviews copied from the Surffaces Business Profile, shown until the live Google connection works. rating/count describe the whole profile.",
+  "rating": 5.0,
+  "count": 3,
+  "reviews": [
+    {
+      "author": "Guilherme S.",
+      "rating": 5,
+      "text": "I highly recommend this company! They did the floors in my home, showed up on time, and did excellent work. They also communicated clearly throughout the project. I'd gladly hire them again for any future flooring projects and recommend them to anyone looking for quality work.",
+      "when": "December 2026"
+    },
+    {
+      "author": "Harry B.",
+      "rating": 5,
+      "text": "As soon as I met Erickson & Patrick I knew this was one top of the line company in Myrtle Beach. As a contractor myself they impressed me with ideas & their smooth work, could not recommend them enough",
+      "when": "December 2026"
+    }
+  ]
+}

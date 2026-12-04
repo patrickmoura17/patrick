@@ -13,12 +13,20 @@ declare(strict_types=1);
 
 const CACHE_FILE  = __DIR__ . '/private/reviews-cache.json';
 const CONFIG_FILE = __DIR__ . '/private/google-places.php';
+const MANUAL_FILE = __DIR__ . '/reviews-manual.json';   // real reviews added by hand until Google lists the business
 const CACHE_HOURS = 24;
 const SHOW        = 3;
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
 header('X-Content-Type-Options: nosniff');
+
+function manual(): array {
+    $m = is_file(MANUAL_FILE) ? json_decode((string)file_get_contents(MANUAL_FILE), true) : null;
+    if (!is_array($m)) return ['reviews' => []];
+    return ['rating' => $m['rating'] ?? null, 'count' => (int)($m['count'] ?? 0), 'url' => '',
+            'reviews' => array_slice(array_map(fn($r) => $r + ['author_url' => '', 'time' => ''], (array)($m['reviews'] ?? [])), 0, SHOW)];
+}
 
 function out(array $data): never { echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 
@@ -30,7 +38,7 @@ if ($fresh && ($cache['place_id'] ?? '') === trim((string)($cfgPeek['place_id'] 
 
 $cfg = is_file(CONFIG_FILE) ? (require CONFIG_FILE) : null;
 if (!is_array($cfg) || empty($cfg['api_key']) || !function_exists('curl_init')) {
-    out(is_array($cache) ? $cache['public'] : ['reviews' => []]);   // not set up yet
+    out(manual());   // not connected to Google yet
 }
 
 function google(string $method, string $url, string $key, string $fields, ?array $body = null): ?array {
@@ -55,7 +63,7 @@ $key = (string)$cfg['api_key'];
 // Only ever show the listing named in the settings file. Looking the business up by
 // name can match a different company, so there is no name search.
 $placeId = trim((string)($cfg['place_id'] ?? ''));
-if ($placeId === '') out(['reviews' => []]);
+if ($placeId === '') out(manual());
 
 $place = $placeId !== ''
     ? google('GET', 'https://places.googleapis.com/v1/places/' . rawurlencode($placeId), $key, 'rating,userRatingCount,reviews,googleMapsUri')
@@ -82,6 +90,8 @@ foreach ((array)($place['reviews'] ?? []) as $r) {
     ];
 }
 usort($reviews, fn($a, $b) => strcmp($b['time'], $a['time']));   // newest first
+
+if (!$reviews) { $public = manual(); @file_put_contents(CACHE_FILE, json_encode(['fetched_at' => time(), 'place_id' => $placeId, 'public' => $public], JSON_UNESCAPED_UNICODE), LOCK_EX); out($public); }
 
 $public = [
     'rating'  => isset($place['rating']) ? round((float)$place['rating'], 1) : null,
