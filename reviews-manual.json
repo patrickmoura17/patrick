@@ -1,7 +1,7 @@
 {
-  "note": "Real Google reviews copied from the Surffaces Business Profile, shown until the live Google connection works. rating/count describe the whole profile.",
+  "note": "Real Google reviews from customers, copied from the Surffaces Business Profile and shown until the live Google connection works. Reviews by owners or partners (e.g. Erickson Reis) are left out and not counted.",
   "rating": 5.0,
-  "count": 3,
+  "count": 2,
   "reviews": [
     {
       "author": "Guilherme S.",
