@@ -18,7 +18,7 @@ const CACHE_HOURS = 24;
 const SHOW        = 3;
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Cache-Control: public, max-age=3600');
+header('Cache-Control: public, max-age=600');
 header('X-Content-Type-Options: nosniff');
 
 function manual(): array {
