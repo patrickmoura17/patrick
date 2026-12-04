@@ -8,13 +8,13 @@ declare(strict_types=1);
 // Needs a settings file on the server only (never in this repository):
 //   private/google-places.php
 //   <?php return ['api_key' => '...', 'place_id' => 'ChIJ...'];
-// place_id is optional: without it, the business is looked up by name once and remembered.
+// place_id is required (the Surffaces listing's Google Place ID). Until it is set,
+// the section shows the "Review us on Google" note and nothing from Google.
 
 const CACHE_FILE  = __DIR__ . '/private/reviews-cache.json';
 const CONFIG_FILE = __DIR__ . '/private/google-places.php';
 const CACHE_HOURS = 24;
 const SHOW        = 3;
-const SEARCH_TEXT = 'Surffaces Myrtle Beach SC';
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
@@ -24,7 +24,9 @@ function out(array $data): never { echo json_encode($data, JSON_UNESCAPED_UNICOD
 
 $cache = is_file(CACHE_FILE) ? json_decode((string)file_get_contents(CACHE_FILE), true) : null;
 $fresh = is_array($cache) && isset($cache['fetched_at']) && (time() - (int)$cache['fetched_at']) < CACHE_HOURS * 3600;
-if ($fresh) out($cache['public']);
+$cfgPeek = is_file(CONFIG_FILE) ? (require CONFIG_FILE) : [];
+// Reuse the saved copy only if it belongs to the listing currently configured.
+if ($fresh && ($cache['place_id'] ?? '') === trim((string)($cfgPeek['place_id'] ?? ''))) out($cache['public']);
 
 $cfg = is_file(CONFIG_FILE) ? (require CONFIG_FILE) : null;
 if (!is_array($cfg) || empty($cfg['api_key']) || !function_exists('curl_init')) {
@@ -50,11 +52,10 @@ function google(string $method, string $url, string $key, string $fields, ?array
 }
 
 $key = (string)$cfg['api_key'];
-$placeId = (string)($cfg['place_id'] ?? ($cache['place_id'] ?? ''));
-if ($placeId === '') {
-    $found = google('POST', 'https://places.googleapis.com/v1/places:searchText', $key, 'places.id,places.displayName', ['textQuery' => SEARCH_TEXT]);
-    $placeId = (string)($found['places'][0]['id'] ?? '');
-}
+// Only ever show the listing named in the settings file. Looking the business up by
+// name can match a different company, so there is no name search.
+$placeId = trim((string)($cfg['place_id'] ?? ''));
+if ($placeId === '') out(['reviews' => []]);
 
 $place = $placeId !== ''
     ? google('GET', 'https://places.googleapis.com/v1/places/' . rawurlencode($placeId), $key, 'rating,userRatingCount,reviews,googleMapsUri')
