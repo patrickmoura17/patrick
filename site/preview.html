@@ -181,6 +181,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- Features w/ 3D slab (home_header-4) ---------- */
 .feature_grid{display:grid;grid-template-columns:1fr;max-width:60rem;margin:0 auto}
+.feature_heading{max-width:40rem;margin-bottom:4rem}
+@media (max-width:767px){.feature_heading{margin-bottom:2.5rem}}
 .feature_content p{margin-top:1rem}
 .feature_content .button-group{margin-top:2rem;gap:1.5rem}
 /* Edge-profile viewer: WebGL slab whose cross-section is the selected edge profile */
@@ -549,6 +551,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- ================= FEATURE + 3D SLAB (home_header-4) ================= -->
 <section id="feature">
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
+    <h2 class="heading-style-h2 feature_heading sx-offset" data-smooth="80"><span class="text-secondary">The</span> perfect edge, <span class="text-secondary">shaped for</span> your Stone.</h2>
     <div class="feature_grid sx-offset" data-smooth="80">
       <div class="edge-viewer">
         <div class="slab-scene" id="slabScene">
