@@ -244,12 +244,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:991px){.review-card{flex-basis:calc((100% - 1.5rem)/2)}}
 @media (max-width:767px){.review-card{flex-basis:88%;padding:2rem 1.75rem}.reviews_head{margin-bottom:2.5rem}.review-card_text{font-size:1.1rem}}
 
-/* ---------- Scroll gallery ---------- */
-.section_scroll-gallery{overflow:hidden}
-.scroll-gallery{display:grid;grid-template-columns:1fr 1.25fr .9fr 1.5fr 1fr;gap:4rem;width:100vw;align-items:start;will-change:transform}
-.scroll-gallery img{width:100%}
-.sg-1{margin-top:1rem}.sg-2{margin-top:3rem}.sg-4{margin-top:5rem}.sg-5{margin-top:2rem}
-
 /* ---------- Visit banner (home_benefits-2) ---------- */
 .visit_card{position:relative;z-index:5;min-height:40rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem;overflow:hidden;color:#fff;text-align:center}
 .visit_bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#333}
@@ -363,7 +357,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .colour_vtext{display:none}
   .colour_htext{display:block;font-size:1.5rem;font-weight:700;text-transform:uppercase}
   .colour_arrow{opacity:1;top:1.25rem}
-  .scroll-gallery{gap:2rem;width:180vw}
   .footer_top{grid-template-columns:1fr 1fr}
   .footer_top>div:first-child{grid-column:1/-1}
   .nav-menu_inner{grid-template-columns:1fr 1fr}
@@ -597,19 +590,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div></div></div>
 </section>
 
-<!-- ================= SCROLL GALLERY ================= -->
-<div class="section_scroll-gallery" id="scrollGallery">
-  <div class="padding-section-large">
-    <div class="scroll-gallery" id="scrollGalleryTrack">
-      <div class="sg-1"><img src="img/gallery-1.webp" alt="" loading="lazy"></div>
-      <div class="sg-2"><img src="img/gallery-4.webp" alt="" loading="lazy"></div>
-      <div class="sg-3"><img src="img/gallery-3.webp" alt="" loading="lazy"></div>
-      <div class="sg-4"><img src="img/kitchen-white.webp" alt="" loading="lazy"></div>
-      <div class="sg-5"><img src="img/gallery-2.webp" alt="" loading="lazy"></div>
-    </div>
-  </div>
-</div>
-
 <!-- ================= VISIT (home_benefits-2) ================= -->
 <section id="visit">
   <div class="padding-global"><div class="container-large"><div class="padding-section-medium">
@@ -824,9 +804,6 @@ $$('.hero_image').forEach(el=>addFx(el,{trigger:hero,smooth:80,frames:()=>[[0,-2
 $$('.sx-hero').forEach(el=>addFx(el,{trigger:hero,smooth:90,frames:()=>isDesktop()?[[.5,0],[1,-44]]:[[0,0],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
 // a-125 Stone Types BG parallax (tablet/mobile): -17% → 0 ; desktop keeps cards still
 $$('.sx-card').forEach(el=>addFx(el,{trigger:el.closest('.type-card'),smooth:90,frames:()=>isDesktop()?[[0,-8],[1,-8]]:[[0,-17],[1,0]],apply:(el,v)=>el.style.transform=`translate3d(0,${v}%,0)`}));
-// a-65 Scroll Gallery: translateX 33% → -20% with custom bezier (smoothing 90)
-addFx($('#scrollGalleryTrack'),{trigger:$('#scrollGallery'),smooth:90,
-  frames:()=>[[0,33],[1,-20,bezier(.456,-.017,0,1.012)]],apply:(el,v)=>el.style.transform=`translate3d(${v}%,0,0)`});
 
 function runFx(force){
   for(const f of scrollFx){
