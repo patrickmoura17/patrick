@@ -180,7 +180,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wm10{font:500 2rem/1 Gabarito;letter-spacing:.35em;font-variant:small-caps}
 
 /* ---------- Features w/ 3D slab (home_header-4) ---------- */
-.feature_grid{display:grid;grid-template-columns:.75fr 1fr;gap:5rem;align-items:center}
+.feature_grid{display:grid;grid-template-columns:1fr;max-width:60rem;margin:0 auto}
 .feature_content p{margin-top:1rem}
 .feature_content .button-group{margin-top:2rem;gap:1.5rem}
 /* Edge-profile viewer: WebGL slab whose cross-section is the selected edge profile */
@@ -541,10 +541,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <div class="img-frame interior_img2"><img class="sx-par" data-smooth="90" src="img/interior-2.webp" alt="Stone bathroom vanity" loading="lazy"></div>
           <div class="img-frame interior_img3"><img class="sx-par" data-smooth="90" src="img/interior-3.webp" alt="Stone breakfast bar" loading="lazy"></div>
         </div>
-        <div class="interior_text">
-          <p>At AGM Stone, we're passionate about turning natural stone into the centerpiece of your home. Our team hand-selects every slab, helps you choose the right grade for your budget and lifestyle, so your countertops fit flawlessly. Visit our showroom and let our specialists guide you from first sample to final install.</p>
-          <a href="#types" class="button is-link">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-        </div>
       </div>
     </div>
   </div></div>
@@ -554,15 +550,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section id="feature">
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
     <div class="feature_grid sx-offset" data-smooth="80">
-      <div class="feature_content">
-        <h2 class="heading-style-h3"><span class="text-secondary">Hand Selected,</span> Custom Cut, <span class="text-secondary">Expertly</span> Installed <span class="text-secondary">in Myrtle Beach</span></h2>
-        <p class="text-size-large">From Calacatta marble to Taj Mahal quartzite, we help you pick the right slab and grade, then install it with care – often within the same week.</p>
-        <p class="text-size-large">Choose from 18 edge profiles. Tap one to see it cut on the slab, then drag to turn it.</p>
-        <div class="button-group">
-          <a href="#" class="button" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
-          <a href="#types" class="button is-link">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
       <div class="edge-viewer">
         <div class="slab-scene" id="slabScene">
           <canvas id="slabCanvas" aria-label="3D white marble slab showing the selected edge profile"></canvas>
