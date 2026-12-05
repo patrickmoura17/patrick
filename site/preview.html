@@ -109,7 +109,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero_content h1{margin-bottom:1.5rem}
 .hero_tagline{font-size:1.5rem;letter-spacing:.01em;opacity:.92}
 @media (max-width:767px){.hero_tagline{font-size:1.15rem}}
-.hero_content .button-group{margin-top:2rem}
+.hero_actions{position:absolute;left:0;right:0;bottom:3.5rem;gap:1rem;padding:0 5%;z-index:2}
+@media (max-width:767px){.hero_actions{bottom:2rem;gap:.5rem;flex-wrap:nowrap;padding:0 16px}.hero_actions .button{padding-left:.8rem;padding-right:.8rem;gap:.5rem;font-size:.85rem;white-space:nowrap}}
 .hero_image-wrapper{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bg-alternate)}
 .hero_overlay{position:absolute;inset:0;z-index:1;background:#0003}
 .hero_overlay.is-darker{background:#00000080}
@@ -453,12 +454,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <div class="hero_content">
             <h1 class="heading-style-h1 is-hero text-white">Best Countertop Contractor in Myrtle Beach, SC</h1>
             <p class="hero_tagline text-white">Where Stone Meets Excellence.</p>
-            <div class="button-group is-center is-vertical">
-              <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
-              <a href="#" class="button is-link is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-            </div>
           </div>
         </div></div></div>
+        <div class="button-group is-center hero_actions">
+          <a href="#types" class="button is-alternate">Browse Collection <svg><use href="#i-arrow"/></svg></a>
+          <a href="#" class="button is-alternate" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
       <div class="hero_image-wrapper"><div class="hero_overlay is-fade"></div><div class="hero_overlay"></div><img class="hero_image" src="img/hero-1.webp" alt="Kitchen with a white marble waterfall island" fetchpriority="high"></div>
     </div>
