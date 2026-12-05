@@ -196,9 +196,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slab-scene canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .slab-scene canvas:active{cursor:grabbing}
 .edge-tag{position:absolute;left:0;top:0;pointer-events:none}
-.edge-tag .eyebrow{display:block;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:.35rem}
-.edge-tag .heading-style-h5{transition:opacity .25s var(--ease)}
-.edge-tag .meta{display:block;font-size:.85rem;color:var(--text-secondary);margin-top:.15rem}
+.edge-name{display:block;font-size:2.5rem;line-height:1;letter-spacing:-.02em;transition:opacity .25s var(--ease)}
+@media (max-width:767px){.edge-name{font-size:2rem}}
 .edge-hint{position:absolute;right:0;bottom:0;font-size:.75rem;color:var(--text-secondary);pointer-events:none}
 .edge-fallback{display:none;position:absolute;inset:3rem 10% 2rem;width:80%;height:calc(100% - 5rem)}
 .slab-scene.no-webgl canvas,.slab-scene.no-webgl .edge-hint{display:none}
@@ -565,7 +564,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="slab-scene" id="slabScene">
           <canvas id="slabCanvas" aria-label="3D white marble slab showing the selected edge profile"></canvas>
           <svg class="edge-fallback" id="edgeFallback" aria-hidden="true"></svg>
-          <div class="edge-tag"><span class="eyebrow">Edge profile</span><span class="heading-style-h5" id="edgeName">Pencil</span><span class="meta" id="edgeMeta">3 cm slab</span></div>
+          <div class="edge-tag"><span class="edge-name" id="edgeName">Pencil</span></div>
           <span class="edge-hint">Drag to turn the slab</span>
         </div>
         <div class="edge-options" id="edgeOptions" role="radiogroup" aria-label="Edge profile"></div>
@@ -972,13 +971,13 @@ function edgePath(pts){
 const edgeOpts=$('#edgeOptions');
 edgeOpts.innerHTML=EDGES.map((e,i)=>`<button type="button" class="edge-opt" role="radio" aria-checked="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}">
   <svg viewBox="-5.4 -0.6 6.2 ${Math.min(7.2,Math.max(4.4,-Math.min(...e.pts.map(p=>p[1]))+1.2))}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="p-fill" d="${edgePath(e.pts)}"/></svg><span>${e.name}</span></button>`).join('');
-const scene=$('#slabScene'),edgeName=$('#edgeName'),edgeMeta=$('#edgeMeta'),fallback=$('#edgeFallback');
+const scene=$('#slabScene'),edgeName=$('#edgeName'),fallback=$('#edgeFallback');
 let edgeIdx=0;
 function selectEdge(i,focus){
   edgeIdx=(i+EDGES.length)%EDGES.length;const e=EDGES[edgeIdx];
   $$('.edge-opt',edgeOpts).forEach((b,k)=>{b.setAttribute('aria-checked',k===edgeIdx);b.tabIndex=k===edgeIdx?0:-1});
   const btn=edgeOpts.children[edgeIdx]; if(focus)btn.focus();
-  edgeName.textContent=e.name; edgeMeta.textContent=e.meta;
+  edgeName.textContent=e.name;
   fallback.setAttribute('viewBox','-5.4 -0.6 6.2 '+(e.name==='Mitered'?11.2:7.2));
   fallback.innerHTML=`<path d="${edgePath(e.pts)}" fill="#ecebe8" stroke="#333b3f" stroke-width=".06" stroke-linejoin="round"/>`;
   slab3d&&slab3d.setEdge(e.pts);
