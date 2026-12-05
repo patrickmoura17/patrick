@@ -559,7 +559,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="slab-scene" id="slabScene">
           <canvas id="slabCanvas" aria-label="3D white marble slab showing the selected edge profile"></canvas>
           <svg class="edge-fallback" id="edgeFallback" aria-hidden="true"></svg>
-          <div class="edge-tag"><span class="edge-name" id="edgeName">Pencil</span></div>
+          <div class="edge-tag"><span class="edge-name" id="edgeName">Eased</span></div>
           <span class="edge-hint">Drag to turn the slab</span>
         </div>
         <div class="edge-options" id="edgeOptions" role="radiogroup" aria-label="Edge profile"></div>
@@ -955,7 +955,8 @@ const EDGES=(()=>{
     ['6cm Chisel',[[-1.2,0],[0,-1.2],...jag(-1.4,-5.8,8,.55,29),[-.4,-6],...lam],'6 cm built-up edge'],
     ['6cm Ogee Bullnose',[...ogee(.9,1.5),[0,-3.6],...A(-2.4,-3.6,2.4,0,-90,18),...lam],'6 cm built-up edge'],
     ['Mitered',[...A(-.15,-.15,.15,90,0,4),...A(-.15,-9.85,.15,0,-90,4),[-3,-10],[-3,-3]],'10 cm mitered apron']
-  ].map(([name,pts,meta])=>({name,pts,meta}));
+  ].map(([name,pts,meta])=>({name,pts,meta}))
+   .sort((x,y)=>{const f=['Eased','Full Bullnose','Mitered'],r=n=>{const k=f.indexOf(n);return k<0?f.length:k};return r(x.name)-r(y.name)}); // featured edges first, rest keep their order
 })();
 // profile icon (same geometry as the 3D slab, cropped to the front 6 cm)
 function edgePath(pts){
