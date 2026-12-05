@@ -210,42 +210,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .edge-opt[aria-checked="true"] .p-fill{fill:#fff}
 .edge-opt:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
 
-/* ---------- Newest stock slider (home_header-5) ---------- */
-.section_stock{background-image:linear-gradient(168deg,var(--neutral-lightest),#fff 62%)}
-.stock_slider{position:relative;overflow:hidden}
-.stock_track{display:flex;transition:transform .5s var(--ease)}
-.stock_item{flex:0 0 100%;text-decoration:none;color:inherit;display:flex;flex-direction:column}
-.stock_specs{display:flex;justify-content:space-between;margin-bottom:.5rem}
-.stock_scene{position:relative;aspect-ratio:1280/760;overflow:hidden;background:#2a2b2d}
-.stock_scene-inner{position:absolute;inset:0;transition:transform .8s var(--ease),filter .5s var(--ease)}
-.stock_wall{position:absolute;inset:0 0 22%;background:radial-gradient(120% 80% at 50% 10%,#3b3c3f,#1d1e20);}
-.stock_wall::after{content:"";position:absolute;inset:0;opacity:.35;background-image:repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 7px),repeating-linear-gradient(0deg,#00000014 0 2px,#0000 2px 9px)}
-.stock_floor{position:absolute;inset:78% 0 0;background:linear-gradient(#5d6063,#3f4245);}
-.stock_floor::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 0,#ffffff1f,#0000 60%)}
-.stock_slab{position:absolute;left:0;right:0;top:20%;height:58%;background-size:cover;background-position:center;box-shadow:0 30px 40px -20px #0009}
-.stock_item.is-lifting .stock_slab{animation:lift 3.6s var(--out-quart) both}
-.stock_item.is-lifting .stock_clamp{animation:clamp 3.6s var(--out-quart) both}
-@keyframes lift{0%{transform:translateY(40%)}55%{transform:translateY(-2%)}75%{transform:translateY(1%)}100%{transform:translateY(0)}}
-@keyframes clamp{0%{transform:translate(-50%,40%)}55%{transform:translate(-50%,-2%)}75%{transform:translate(-50%,1%)}100%{transform:translate(-50%,0)}}
-.stock_clamp{position:absolute;left:50%;top:0;width:7%;height:33%;transform:translate(-50%,0)}
-.stock_clamp .cable{position:absolute;left:50%;top:-10%;width:4%;height:42%;margin-left:-2%;background:linear-gradient(90deg,#111,#555,#111)}
-.stock_clamp .shackle{position:absolute;left:50%;top:22%;width:42%;aspect-ratio:1;margin-left:-21%;border:.35vw solid #b9bcbf;border-radius:50% 50% 30% 30%;border-bottom-color:transparent}
-.stock_clamp .bolt{position:absolute;left:28%;right:28%;top:37%;height:5%;background:#d9a11c;border-radius:4px}
-.stock_clamp .body{position:absolute;left:0;right:0;top:41%;height:37%;background:linear-gradient(90deg,#c8510f,#f07a1e 40%,#c8510f);border-radius:12% 12% 4% 4%}
-.stock_clamp .jaw{position:absolute;left:4%;right:4%;top:70%;height:36%;background:linear-gradient(90deg,#b8b8b4,#e6e6e2 50%,#b8b8b4);border-radius:6% 6% 14% 14%;display:flex;align-items:center;justify-content:center;font:700 clamp(.6rem,1.2vw,1.2rem)/1 Gabarito;color:#0000002e;letter-spacing:.05em}
-.stock_name{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.75rem}
-.stock_sku{font-size:.75rem;color:var(--text-secondary);margin-top:.2rem}
-@media (hover:hover) and (min-width:992px){
-  .stock_item:hover .stock_scene-inner{transform:scale(1.1);filter:brightness(.6)}
-}
-.stock_arrows{display:flex;gap:.5rem;justify-content:flex-end;margin-bottom:1rem}
-.stock_arrows button{width:2rem;height:2rem;border-radius:100%;display:flex;align-items:center;justify-content:center;color:var(--text-primary);background:#fff;transition:background .3s}
-.stock_arrows button:hover{background:#e6e6e6}
-.stock_arrows svg{width:1rem;height:1rem}
-.stock_dots{display:flex;justify-content:center;gap:.6rem;margin-top:2rem}
-.stock_dots button{width:.5rem;height:.5rem;border-radius:50%;background:#333b3f33;transition:background .3s}
-.stock_dots button.is-active{background:var(--text-primary)}
-
 /* ---------- Testimonial slider (home_header-6) ---------- */
 .quotes{position:relative;padding-bottom:4rem}
 .quotes_mask{overflow:hidden}
@@ -409,7 +373,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .trust_row{gap:1.5rem 2rem}
   .trust_row .wordmark{transform:scale(.7)}
   .quotes_slide{padding:0 2.5rem}
-  .stock_scene{aspect-ratio:4/3.4}
   .cta_slabs{gap:8px}
   .visit_card{min-height:30rem;padding:2rem}
   .footer_top{grid-template-columns:1fr}
@@ -460,7 +423,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <nav class="nav-menu" id="navMenu" data-lenis-prevent>
     <div class="nav-menu_inner">
       <div class="nav-menu_col"><h4><span>01</span>STONE RANGE</h4>
-        <a href="#types">Marble</a><a href="#types">Quartzite</a><a href="#types">Dolomite</a><a href="#types">Granite</a><a href="#types">Travertine</a><a href="#types">Quartz</a><a href="#stock">Remnants &amp; Specials</a></div>
+        <a href="#types">Marble</a><a href="#types">Quartzite</a><a href="#types">Dolomite</a><a href="#types">Granite</a><a href="#types">Travertine</a><a href="#types">Quartz</a></div>
       <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
         <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
       <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
@@ -513,17 +476,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
     <div class="intro-row">
       <h2 class="heading-style-h3">Browse our range of premium stone slabs, all in stock at our <span class="text-secondary">Myrtle Beach Showroom.</span></h2>
-      <a href="#stock" class="button hide-mobile">Browse All <svg><use href="#i-arrow"/></svg></a>
+      <a href="#" class="button hide-mobile" data-open="enquire">Browse All <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="types_slider" id="typesSlider">
       <div class="types_mask">
         <div class="types_track">
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-marble.webp" alt="Marble slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Marble</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-quartzite.webp" alt="Quartzite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartzite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-dolomite.webp" alt="Dolomite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Dolomite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-granite.webp" alt="Granite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Granite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-travertine.webp" alt="Travertine slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Travertine</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
-          <a href="#stock" class="type-card"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/dolomite.webp" alt="Quartz slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartz</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-marble.webp" alt="Marble slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Marble</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-quartzite.webp" alt="Quartzite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartzite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-dolomite.webp" alt="Dolomite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Dolomite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-granite.webp" alt="Granite slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Granite</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/type-travertine.webp" alt="Travertine slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Travertine</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
+          <a href="#" class="type-card" data-open="enquire"><div class="type-card_image-wrapper"><img class="type-card_image sx-card" src="img/dolomite.webp" alt="Quartz slab close-up" loading="lazy"></div><div class="type-card_overlay"></div><h3>Quartz</h3><div class="type-card_bottom"><span class="type-card_link">Browse Collection<span class="type-card_line"></span></span></div></a>
         </div>
       </div>
       <button class="slider-arrow is-left" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button>
@@ -565,19 +528,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="edge-options" id="edgeOptions" role="radiogroup" aria-label="Edge profile"></div>
       </div>
     </div>
-  </div></div></div>
-</section>
-
-<!-- ================= NEWEST STOCK (home_header-5) ================= -->
-<section class="section_stock" id="stock">
-  <div class="padding-global"><div class="container-large"><div class="padding-section-large sx-offset" data-smooth="80">
-    <div class="intro-row" style="margin-bottom:5rem">
-      <h2 class="heading-style-h2">Newest <span class="text-secondary">Showroom Stock</span></h2>
-      <a href="#" class="button hide-mobile" data-open="enquire">Browse All <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="stock_arrows"><button id="stockPrev" aria-label="Previous slab"><svg><use href="#i-arrow-l"/></svg></button><button id="stockNext" aria-label="Next slab"><svg><use href="#i-arrow"/></svg></button></div>
-    <div class="stock_slider" id="stockSlider"><div class="stock_track" id="stockTrack"></div></div>
-    <div class="stock_dots" id="stockDots"></div>
   </div></div></div>
 </section>
 
@@ -716,9 +666,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <a href="#" class="button is-link is-alternate" data-open="appt">Book Appointment <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
-      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#about">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a><a href="#stock">Showroom Stock</a></div>
+      <div class="footer_col"><h5>Browse</h5><a href="#types">Stone Range</a><a href="#about">About</a><a href="#interior">Kitchens</a><a href="#interior">Bathrooms</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a></div>
       <div class="footer_col"><h5>Connect</h5><a href="tel:+18436502467">(843) 650-2467</a><a href="https://www.facebook.com/profile.php?id=61585448073141" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=AGM+Stone+8050+Moss+Creek+Rd+Myrtle+Beach+SC" target="_blank" rel="noopener">Google Reviews</a>
-        <a href="#stock" class="button is-alternate">REMNANT DEALS</a>
         <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
       </div>
     </div>
@@ -905,24 +854,6 @@ slider({track:$('.types_track',ts),items:$$('.type-card',ts),prev:$('.is-left',t
 // Testimonials (home_header-6): infinite, no autoplay
 const qs=$('#quotes-slider');
 slider({track:$('.quotes_track',qs),items:$$('.quotes_slide',qs),prev:$('.is-left',qs),next:$('.is-right',qs),perView:()=>1,infinite:true,dots:$('.quotes_nav',qs)});
-
-/* ============ Newest stock slider (home_header-5: autoplay 4000ms, 500ms ease, not infinite) ============ */
-const stock=[['Calacatta Viola Marble','calacatta-viola','B2611','Honed','3200 x 1900 x 20mm'],['Taj Mahal Quartzite','taj','B2608','Leathered','3240 x 1800 x 20mm'],['Verde Alpi Marble','verde','B2604','Polished','3010 x 1900 x 20mm'],['Rosso Levanto Marble','red','B2599','Honed','3000 x 1940 x 20mm'],['Nero Marquina Gold','gold','B2595','Polished','3100 x 1800 x 20mm'],['Fantasy Dolomite','dolomite','B2590','Honed','3280 x 1850 x 30mm'],['Azul Bahia Granite','blue','B2586','Polished','2950 x 1780 x 30mm']];
-$('#stockTrack').innerHTML=stock.map(([n,img,sku,fin,size])=>`
-  <a href="#" class="stock_item" data-open="enquire">
-    <div class="stock_specs"><span class="text-size-tiny text-secondary">${fin}</span><span class="text-size-tiny text-secondary">${size}</span></div>
-    <div class="stock_scene"><div class="stock_scene-inner">
-      <div class="stock_wall"></div><div class="stock_floor"></div>
-      <div class="stock_slab" style="background-image:url(img/${img}.webp)"></div>
-      <div class="stock_clamp"><div class="cable"></div><div class="shackle"></div><div class="bolt"></div><div class="body"></div><div class="jaw">AGM</div></div>
-    </div></div>
-    <div class="stock_name"><div><div class="heading-style-h5">${n}</div><div class="stock_sku">${sku}</div></div><span class="button is-link">Enquire <svg><use href="#i-arrow"/></svg></span></div>
-  </a>`).join('');
-const stockItems=$$('.stock_item');
-let stockSeen=false;
-function lift(i){const it=stockItems[i];if(!it)return;it.classList.remove('is-lifting');void it.offsetWidth;it.classList.add('is-lifting')}
-const stockSl=slider({track:$('#stockTrack'),items:stockItems,prev:$('#stockPrev'),next:$('#stockNext'),perView:()=>1,infinite:false,autoplay:4000,dots:$('#stockDots'),onChange:i=>{if(stockSeen)lift(i)}});
-new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){stockSeen=true;lift(stockSl.idx);o.disconnect()}},{threshold:.35}).observe($('#stockSlider'));
 
 /* ============ 3D edge-profile slab (stands in for the source's Spline scene) ============
    Each profile is a 2D cross-section of the front edge in cm: x = 0 is the front face (body at x<0),
