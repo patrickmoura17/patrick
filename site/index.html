@@ -732,6 +732,8 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesktop=()=>innerWidth>=992;
 document.getElementById('yr').textContent=new Date().getFullYear();
+// Inside an embedded preview frame, phone links can't navigate the frame itself; open them in a new window so the dialer still starts.
+if(window.top!==window)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 
 /* ============ Smooth scroll (Lenis config from source: lerp .5, wheelMultiplier .95, no touch smoothing) ============ */
 const smooth={target:scrollY,current:scrollY,active:false,stopped:false};
