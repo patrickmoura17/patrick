@@ -116,20 +116,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes kenburns{from{scale:1}to{scale:1.12}}
 
 /* ---------- About ---------- */
-.about_grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
-.about_eyebrow{display:block;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:1.25rem}
-.about_content .heading-style-h2{margin-bottom:2rem}
-.about_content p{font-size:1.125rem;line-height:1.55;margin-bottom:1rem;max-width:34rem}
-.about_points{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2.5rem 0;padding-top:2rem;border-top:1px solid #333b3f26}
-.about_point h3{font-size:1.05rem;font-weight:500;margin-bottom:.4rem}
-.about_point p{font-size:.9rem;line-height:1.45;color:#5d6569;margin:0}
-.about_media{position:relative}
-.about_media .img-frame{aspect-ratio:4/4.6}
-.about_badge{position:absolute;left:-2rem;bottom:2.5rem;background:#fff;padding:1.1rem 1.4rem;box-shadow:0 18px 40px -18px #0000004d}
-.about_badge strong{display:block;font-size:1.35rem;font-weight:400;line-height:1.1;letter-spacing:-.01em}
-.about_badge small{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-secondary);margin-top:.35rem}
-@media (max-width:991px){.about_grid{grid-template-columns:1fr;gap:3rem}.about_badge{left:1rem}}
-@media (max-width:767px){.about_points{grid-template-columns:1fr;gap:1.1rem}.about_badge{bottom:1rem;padding:.9rem 1.1rem}}
+.about_grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:end}
+.about_text p{font-size:1.125rem;line-height:1.6;margin-bottom:1rem;max-width:34rem}
+.about_text p:last-child{margin-bottom:0}
+@media (max-width:991px){.about_grid{grid-template-columns:1fr;gap:2rem}}
 
 /* ---------- Stone types slider (gallery22) ---------- */
 .section_types{overflow:hidden}
@@ -505,23 +495,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section id="about">
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
     <div class="about_grid sx-offset" data-smooth="80">
-      <div class="about_content">
-        <h2 class="heading-style-h2"><span class="text-secondary">A</span> family-owned <span class="text-secondary">stone company, built on</span> care <span class="text-secondary">and</span> craftsmanship.</h2>
+      <h2 class="heading-style-h2"><span class="text-secondary">A</span> family-owned <span class="text-secondary">stone company, built on</span> care <span class="text-secondary">and</span> craftsmanship.</h2>
+      <div class="about_text">
         <p>AGM Stone is a family-owned and operated countertop company in Myrtle Beach. We treat every kitchen, island and vanity as if it were going into our own home.</p>
         <p>When you visit our showroom on Moss Creek Road, you're working with the family behind the business. We'll help you choose the right stone for your style and budget, then see your project through templating, fabrication and installation.</p>
-        <div class="about_points">
-          <div class="about_point"><h3>Family values</h3><p>Honest advice, fair pricing and people who stand behind their work.</p></div>
-          <div class="about_point"><h3>Personal service</h3><p>You'll know who you're working with, from first visit to final install.</p></div>
-          <div class="about_point"><h3>Local roots</h3><p>Proud to serve homeowners and builders across the Grand Strand.</p></div>
-        </div>
-        <div class="button-group" style="gap:1.5rem">
-          <a href="#" class="button" data-open="appt">Visit the Showroom <svg><use href="#i-cal"/></svg></a>
-          <a href="#" class="button is-link" data-open="enquire">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="about_media">
-        <div class="img-frame"><img class="sx-par" data-smooth="90" src="img/about.webp" alt="White stone countertop in a bright kitchen" loading="lazy"></div>
-        <div class="about_badge"><strong>Family Owned</strong><small>&amp; Operated in Myrtle Beach</small></div>
       </div>
     </div>
   </div></div></div>
