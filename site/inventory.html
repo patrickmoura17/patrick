@@ -209,23 +209,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .edge-opt:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
 
 /* ---------- Testimonial slider (home_header-6) ---------- */
-.quotes{position:relative;padding-bottom:4rem}
-.quotes_mask{overflow:hidden}
-.quotes_track{display:flex;transition:transform .5s var(--ease)}
-.quotes_slide{flex:0 0 100%;padding:0 4rem}
-.quotes_content{max-width:50.8rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.quotes_icons{display:flex;gap:.25rem;margin-bottom:2rem;color:var(--text-secondary)}
-.quotes_icons svg{width:1.25rem;height:1.25rem}
-.quotes_content .heading-style-h4{margin:0}
-.quotes_client{padding-top:2rem;font-size:1.25rem}
-.quotes_source{font-size:.8rem;color:var(--text-secondary);margin-top:.25rem}
-.quotes_arrow{position:absolute;top:50%;margin-top:-3rem;width:2rem;height:2rem;border-radius:100%;display:flex;align-items:center;justify-content:center;transition:background .3s}
-.quotes_arrow:hover{background:#eee}
-.quotes_arrow svg{width:1rem;height:1rem}
-.quotes_arrow.is-left{left:0}.quotes_arrow.is-right{right:0}
-.quotes_nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:.6rem;height:1.75rem;align-items:center}
-.quotes_nav button{width:.5rem;height:.5rem;border-radius:50%;background:#333b3f33}
-.quotes_nav button.is-active{background:var(--text-primary)}
+.section_reviews{background:var(--neutral-lightest)}
+.reviews_head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:4rem}
+.reviews_rating{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.75rem;font-size:1.125rem}
+.reviews_stars{display:flex;gap:.2rem;color:var(--text-primary)}
+.reviews_stars svg,.review-card_stars svg{width:1.15rem;height:1.15rem;display:block}
+.star-half{position:relative;display:block;color:#333b3f33}
+.star-half::after{content:"";position:absolute;inset:0;background:var(--text-primary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;clip-path:inset(0 50% 0 0)}
+.reviews_mask{overflow:hidden}
+.reviews_track{display:flex;gap:1.5rem;transition:transform .5s var(--ease)}
+.review-card{flex:0 0 calc((100% - 3rem)/3);background:#fff;padding:2.5rem 2.25rem;display:flex;flex-direction:column}
+.review-card_stars{display:flex;gap:.2rem;color:var(--text-primary);margin-bottom:1.75rem}
+.review-card_text{font-size:1.2rem;line-height:1.5;flex:1}
+.review-card_foot{border-top:1px solid #333b3f26;margin-top:2rem;padding-top:1.5rem}
+.review-card_name{font-size:1.1rem;font-weight:500}
+.review-card_src{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:#5d6569;margin-top:.35rem}
+.g-logo{width:1rem;height:1rem;flex:none}
+.reviews_controls{display:flex;justify-content:space-between;align-items:center;margin-top:2.5rem}
+.reviews_dots{display:flex;gap:.6rem}
+.reviews_dots button{width:.5rem;height:.5rem;border-radius:50%;background:#333b3f33;transition:background .3s}
+.reviews_dots button.is-active{background:var(--text-primary)}
+.reviews_arrows{display:flex;gap:.5rem}
+.reviews_arrows button{width:3rem;height:3rem;border:1px solid #333b3f4d;display:flex;align-items:center;justify-content:center;transition:border-color .3s,opacity .3s}
+.reviews_arrows button:hover{border-color:#000}
+.reviews_arrows button:disabled{opacity:.3;cursor:default}
+.reviews_arrows svg{width:1rem;height:1rem}
+@media (max-width:991px){.review-card{flex-basis:calc((100% - 1.5rem)/2)}}
+@media (max-width:767px){.review-card{flex-basis:88%;padding:2rem 1.75rem}.reviews_head{margin-bottom:2.5rem}.review-card_text{font-size:1.1rem}}
 
 /* ---------- Scroll gallery ---------- */
 .section_scroll-gallery{overflow:hidden}
@@ -370,7 +380,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .interior_group{gap:1rem}
   .trust_row{gap:1.5rem 2rem}
   .trust_row .wordmark{transform:scale(.7)}
-  .quotes_slide{padding:0 2.5rem}
   .cta_slabs{gap:8px}
   .visit_card{min-height:30rem;padding:2rem}
   .footer_top{grid-template-columns:1fr}
