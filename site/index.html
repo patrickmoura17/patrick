@@ -117,9 +117,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero_actions .hero_phone-ic{width:1.25rem;height:1.25rem}
 .hero_actions .button{padding:1.25rem 2.5rem;font-size:1.15rem;min-width:16rem;letter-spacing:.02em}
 .hero_actions{position:absolute;left:0;right:0;bottom:3.5rem;gap:1rem;padding:0 5%;z-index:2;align-items:stretch}
+@media (max-width:767px){.hero_image{object-position:36% 50%}}
 @media (max-width:767px){.hero_actions{bottom:2rem;gap:.5rem;flex-wrap:nowrap;padding:0 16px}.hero_actions .button{flex:1;min-width:0;padding:1.1rem .6rem;gap:.5rem;font-size:.95rem;white-space:nowrap}}
 .hero_image-wrapper{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bg-alternate)}
-.hero_overlay{position:absolute;inset:0;z-index:1;background:#0003}
+.hero_overlay{position:absolute;inset:0;z-index:1;background:#00000059}
 .hero_overlay.is-darker{background:#00000080}
 .hero_overlay.is-fade{opacity:0;transition:opacity 1s var(--out-quart) 1.5s}
 .hero_overlay.is-fade.is-in{opacity:1}
@@ -471,7 +472,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <a href="tel:+18436502467" class="button is-alternate" aria-label="Call AGM Stone at (843) 650-2467"><svg class="hero_phone-ic"><use href="#i-phone"/></svg>(843) 650-2467</a>
         </div>
       </div>
-      <div class="hero_image-wrapper"><div class="hero_overlay is-fade"></div><div class="hero_overlay"></div><img class="hero_image" src="img/hero-1.webp" alt="Kitchen with a white marble waterfall island" fetchpriority="high"></div>
+      <div class="hero_image-wrapper"><div class="hero_overlay is-fade"></div><div class="hero_overlay"></div><img class="hero_image" src="img/hero-slab.webp" alt="AGM Stone crew lifting a large stone slab with a forklift" fetchpriority="high"></div>
     </div>
   </div>
 </header>
