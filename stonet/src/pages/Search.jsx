@@ -14,8 +14,10 @@ export default function Search() {
   const maxMoq = params.get("moq") ? Number(params.get("moq")) : null;
   const priceMax = params.get("price") ? Number(params.get("price")) : null;
   const sort = params.get("sort") || "best";
+  const onlyNew = params.get("new") === "1";
+  const onlySale = params.get("sale") === "1";
 
-  const results = searchProducts({ q, cat, countries: cs, finish, verified, maxMoq, priceMax, sort });
+  const results = searchProducts({ q, cat, countries: cs, finish, verified, maxMoq, priceMax, onlyNew, onlySale, sort });
 
   function update(key, value, multi = false) {
     const p = new URLSearchParams(params);
@@ -29,8 +31,9 @@ export default function Search() {
     setParams(p, { replace: true });
   }
 
-  const heading = [q && `“${q}”`, cat && categoryById[cat]?.name].filter(Boolean).join(" in ") || "All stone products";
-  const activeFilters = cs.length + (finish ? 1 : 0) + (verified ? 1 : 0) + (maxMoq ? 1 : 0) + (priceMax ? 1 : 0) + (cat ? 1 : 0);
+  const prefix = onlyNew ? "New arrivals" : onlySale ? "On sale" : "";
+  const heading = [prefix, q && `“${q}”`, cat && categoryById[cat]?.name].filter(Boolean).join(" · ") || "Full inventory";
+  const activeFilters = (onlyNew ? 1 : 0) + (onlySale ? 1 : 0) + cs.length + (finish ? 1 : 0) + (verified ? 1 : 0) + (maxMoq ? 1 : 0) + (priceMax ? 1 : 0) + (cat ? 1 : 0);
 
   return (
     <div className="wrap search-page">
@@ -49,7 +52,9 @@ export default function Search() {
         </fieldset>
 
         <fieldset>
-          <legend>Supplier</legend>
+          <legend>Show</legend>
+          <label className="check"><input type="checkbox" checked={onlyNew} onChange={(e) => update("new", e.target.checked)} /> New arrivals</label>
+          <label className="check"><input type="checkbox" checked={onlySale} onChange={(e) => update("sale", e.target.checked)} /> On sale</label>
           <label className="check"><input type="checkbox" checked={verified} onChange={(e) => update("verified", e.target.checked)} /> Verified suppliers only</label>
         </fieldset>
 

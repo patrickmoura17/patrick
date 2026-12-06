@@ -5,7 +5,7 @@ import { useStore } from "../store.jsx";
 import StoneSwatch from "../components/StoneSwatch.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import InquiryModal from "../components/InquiryModal.jsx";
-import { Stars, VerifiedBadge } from "../components/Layout.jsx";
+import { Flag, SectionTitle, Stars, VerifiedBadge } from "../components/Layout.jsx";
 import NotFound from "./NotFound.jsx";
 
 export default function Product() {
@@ -50,13 +50,21 @@ export default function Product() {
         <div className="pdp-info">
           <h1>{p.title}</h1>
           <div className="row gap-sm muted small">
-            <Stars value={p.rating} /> · {p.sold.toLocaleString()} {p.unit} sold · Origin: {p.origin}
+            <Stars value={p.rating} /> · {p.sold.toLocaleString()} {p.unit} sold · <Flag flag={sup.flag} label={`Stock in ${sup.country}`} />
+            {p.salePct > 0 && <span className="badge badge-sale">On sale −{p.salePct}%</span>}
+            {p.isNew && <span className="badge badge-new">New arrival</span>}
           </div>
+          <ul className="inv-facts">
+            <li><span>Block</span><b>{p.block}</b></li>
+            <li><span>Bundle</span><b>{p.bundle}</b></li>
+            <li><span>{p.formId === "slab" ? "Slabs" : "Lots"} in bundle</span><b>{p.slabs}</b></li>
+            <li><span>Grade</span><b>{p.grade}</b></li>
+          </ul>
 
           <div className="tiers">
             {p.tiers.map((t) => (
               <div key={t.min} className={`tier ${t === tier && !belowMoq ? "active" : ""}`}>
-                <b>{money(t.price)}</b>
+                <b>{money(t.price)}{p.salePct > 0 && <s>{money(t.was)}</s>}</b>
                 <span>{t.max ? `${t.min}–${t.max}` : `≥ ${t.min}`} {p.unit}</span>
               </div>
             ))}
@@ -101,7 +109,7 @@ export default function Product() {
           </div>
 
           <div className="row gap wrap-row">
-            <button className="btn btn-primary btn-lg" onClick={() => setModal("inquiry")}>Contact supplier</button>
+            <button className="btn-dark btn-lg" onClick={() => setModal("inquiry")}>Contact supplier</button>
             {p.samples && <button className="btn btn-lg" onClick={() => setModal("sample")}>Request sample</button>}
             <button className={`btn btn-lg ${isSaved(p.id) ? "btn-saved" : ""}`} onClick={() => toggleSaved(p.id)}>
               {isSaved(p.id) ? "♥ Saved" : "♡ Save"}
@@ -132,7 +140,7 @@ export default function Product() {
       </div>
 
       <section className="section">
-        <h2>Specifications</h2>
+        <SectionTitle>Specifications</SectionTitle>
         <table className="specs">
           <tbody>
             <tr><th>Stone</th><td>{v.name}</td><th>Category</th><td>{categoryById[p.cat].name}</td></tr>
@@ -145,14 +153,14 @@ export default function Product() {
 
       {fromSupplier.length > 0 && (
         <section className="section">
-          <div className="section-head"><h2>More from {sup.name}</h2><Link to={`/supplier/${sup.id}`}>All products →</Link></div>
+          <SectionTitle>More from {sup.name}</SectionTitle>
           <div className="product-grid">{fromSupplier.map((x) => <ProductCard key={x.id} p={x} />)}</div>
         </section>
       )}
 
       {related.length > 0 && (
         <section className="section">
-          <h2>Similar products</h2>
+          <SectionTitle>Similar products</SectionTitle>
           <div className="product-grid">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div>
         </section>
       )}

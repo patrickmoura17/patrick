@@ -92,6 +92,8 @@ const formsByCat = {
   sintered: ["slab", "countertop"],
 };
 
+const grades = ["Premium", "High Standard", "Standard", "Commercial"];
+
 const catPrice = { marble: 85, granite: 48, quartzite: 120, quartz: 62, travertine: 32, limestone: 40, onyx: 160, slate: 22, sintered: 70 };
 
 // Small deterministic PRNG so the catalogue is the same on every load.
@@ -124,10 +126,12 @@ function buildProducts() {
         const finishes = finishesByCat[v.cat];
         const baseFinish = finishes[Math.floor(r() * finishes.length)];
         const unitPrice = Math.round(catPrice[v.cat] * f.base * (0.75 + r() * 0.6));
+        const salePct = r() > 0.8 ? [10, 15, 20, 25][Math.floor(r() * 4)] : 0;
+        const off = (n) => Math.round(n * (1 - salePct / 100));
         const tiers = [
-          { min: f.moq, max: f.moq * 4 - 1, price: unitPrice },
-          { min: f.moq * 4, max: f.moq * 10 - 1, price: Math.round(unitPrice * 0.9) },
-          { min: f.moq * 10, max: null, price: Math.round(unitPrice * 0.82) },
+          { min: f.moq, max: f.moq * 4 - 1, price: off(unitPrice), was: unitPrice },
+          { min: f.moq * 4, max: f.moq * 10 - 1, price: off(unitPrice * 0.9), was: Math.round(unitPrice * 0.9) },
+          { min: f.moq * 10, max: null, price: off(unitPrice * 0.82), was: Math.round(unitPrice * 0.82) },
         ];
         out.push({
           id: `${sup.id}--${vid}--${fid}`,
@@ -151,6 +155,13 @@ function buildProducts() {
           rating: Math.round((4 + r()) * 10) / 10,
           samples: r() > 0.25,
           seed: Math.floor(r() * 1000),
+          // Slab-yard inventory details shown on cards
+          block: 10000 + Math.floor(r() * 2000),
+          bundle: 8000 + Math.floor(r() * 9000),
+          slabs: 1 + Math.floor(r() * 12),
+          grade: grades[Math.floor(r() * grades.length)],
+          isNew: r() > 0.72,
+          salePct,
         });
       }
     }
@@ -167,7 +178,7 @@ export function money(n) {
   return "$" + n.toLocaleString("en-US");
 }
 
-export function searchProducts({ q = "", cat = "", countries: cs = [], finish = "", verified = false, maxMoq = null, priceMax = null, sort = "best" }) {
+export function searchProducts({ q = "", cat = "", countries: cs = [], finish = "", verified = false, maxMoq = null, priceMax = null, onlyNew = false, onlySale = false, sort = "best" }) {
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   let list = products.filter((p) => {
     const sup = supplierById[p.supplierId];
@@ -179,6 +190,8 @@ export function searchProducts({ q = "", cat = "", countries: cs = [], finish = 
     if (verified && !sup.verified) return false;
     if (maxMoq != null && p.moq > maxMoq) return false;
     if (priceMax != null && p.priceFrom > priceMax) return false;
+    if (onlyNew && !p.isNew) return false;
+    if (onlySale && !p.salePct) return false;
     return true;
   });
   const by = {
