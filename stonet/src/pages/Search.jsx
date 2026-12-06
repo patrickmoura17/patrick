@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { categories, categoryById, countries, searchProducts } from "../data.js";
 import { originById, originPorts, warehouses } from "../logistics.js";
@@ -8,6 +9,7 @@ const allFinishes = ["Polished", "Honed", "Leathered", "Brushed", "Matte", "Flam
 
 export default function Search() {
   const [params, setParams] = useSearchParams();
+  const [showFilters, setShowFilters] = useState(false);
   const q = params.get("q") || "";
   const cat = params.get("cat") || "";
   const cs = params.getAll("country");
@@ -41,7 +43,10 @@ export default function Search() {
 
   return (
     <div className="wrap search-page">
-      <aside className="filters" aria-label="Filters">
+      <button className="filters-toggle btn" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>
+        {showFilters ? "Hide filters" : `Filters${activeFilters ? ` (${activeFilters})` : ""}`}
+      </button>
+      <aside className={`filters ${showFilters ? "open" : ""}`} aria-label="Filters">
         <div className="filters-head">
           <h3>Filters</h3>
           {activeFilters > 0 && <Link to={q ? `/search?q=${encodeURIComponent(q)}` : "/search"} className="small">Clear all</Link>}
@@ -117,7 +122,7 @@ export default function Search() {
         <div className="results-head">
           <div>
             <h1>{heading}</h1>
-            <span className="muted">{results.length} bundles · prices per sq ft, sold by the bundle</span>
+            <span className="muted">{results.length} bundles · sold by the bundle</span>
           </div>
           <div className="results-tools">
           <StatePicker />

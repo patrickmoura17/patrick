@@ -16,13 +16,13 @@ export function StatePicker({ label = "Deliver to", className = "" }) {
   );
 }
 
-export function Logo() {
+export function Logo({ dark = false }) {
   return (
-    <Link to="/" className="logo" aria-label="Stonet home">
+    <Link to="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Stonet home">
       <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M4 21l12-6.5L28 21l-12 6.5z" fill="#9fb3c8" />
-        <path d="M4 15.5L16 9l12 6.5L16 22z" fill="#fff" />
-        <path d="M4 10l12-6.5L28 10 16 16.5z" fill="#d9e2ec" opacity="0.65" />
+        <path d="M4 21l12-6.5L28 21l-12 6.5z" fill={dark ? "#54697e" : "#9fb3c8"} />
+        <path d="M4 15.5L16 9l12 6.5L16 22z" fill={dark ? "#2c3e50" : "#fff"} />
+        <path d="M4 10l12-6.5L28 10 16 16.5z" fill={dark ? "#9fb3c8" : "#d9e2ec"} opacity="0.65" />
       </svg>
       <span className="logo-text">
         <b>Stonet</b>
@@ -59,21 +59,23 @@ export function SearchBar({ autoFocus = false, onDone }) {
   );
 }
 
+const Icon = {
+  user: <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.9" /><path d="M3.5 21c1.4-4.2 4.6-6.2 8.5-6.2s7.1 2 8.5 6.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>,
+  orders: <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.9" /><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>,
+  container: <svg width="24" height="22" viewBox="0 0 30 24" aria-hidden="true"><rect x="1.5" y="4" width="27" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M7 7v10M12 7v10M17 7v10M22 7v10" stroke="currentColor" strokeWidth="1.7" /></svg>,
+  menu: <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>,
+};
+
 export function Header() {
   const { user, logout, container } = useStore();
   const inContainer = container.items.length;
   const { pathname, search } = useLocation();
   const [menu, setMenu] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobile, setMobile] = useState(false);
   const menuRef = useRef(null);
+  const onSearch = pathname === "/search";
+  const stockView = onSearch && search.includes("stock=");
 
-  useEffect(() => {
-    setMenu(false);
-    setSearchOpen(false);
-    setMobile(false);
-  }, [pathname, search]);
-
+  useEffect(() => setMenu(false), [pathname, search]);
   useEffect(() => {
     const close = (e) => menuRef.current && !menuRef.current.contains(e.target) && setMenu(false);
     document.addEventListener("mousedown", close);
@@ -88,62 +90,55 @@ export function Header() {
           <span className="topbar-links">
             <Link to="/pricing">Fees &amp; plans</Link>
             <Link to="/seller">Sell on Stonet</Link>
-            {user ? (
-              <>
-                <Link to={user.role === "seller" ? "/seller" : "/account"} className="topbar-user">{user.role === "seller" ? "Seller" : "Buyer"}: {user.company || user.name}</Link>
-                <button className="linklike" onClick={logout}>Sign out</button>
-              </>
-            ) : (
-              <Link to="/login">Sign in / Register</Link>
-            )}
+            <Link to="/rfq">Get quotes</Link>
+            {user && <button className="linklike" onClick={logout}>Sign out</button>}
           </span>
         </div>
       </div>
-      <div className="mainbar">
-        <div className="wrap mainbar-inner">
-          <Logo />
-          <nav className={`mainnav ${mobile ? "open" : ""}`} aria-label="Main">
-            <div className="dropdown" ref={menuRef}>
-              <button className={`navlink ${menu ? "active" : ""}`} onClick={() => setMenu(!menu)} aria-expanded={menu}>
-                Stone types <span className="caret">▾</span>
-              </button>
-              {menu && (
-                <div className="dropdown-menu">
-                  {categories.map((c) => (
-                    <Link key={c.id} to={`/search?cat=${c.id}`}>{c.name}</Link>
-                  ))}
-                </div>
-              )}
-            </div>
-            <NavLink to="/search" className={() => `navlink ${pathname === "/search" && !search.includes("stock=") ? "active" : ""}`} end>Inventory</NavLink>
-            <NavLink to="/shared" className="navlink">Shared containers</NavLink>
-            <NavLink to="/search?stock=us" className={() => `navlink ${pathname === "/search" && search.includes("stock=") ? "active" : ""}`}>US stock</NavLink>
-            <NavLink to="/suppliers" className="navlink">Suppliers</NavLink>
-            <NavLink to="/rfq" className="navlink">Buying requests</NavLink>
+      <div className="headbar">
+        <div className="wrap headbar-inner">
+          <Logo dark />
+          <div className="head-search"><SearchBar /></div>
+          <nav className="head-actions" aria-label="Account">
+            <Link to={user ? (user.role === "seller" ? "/seller" : "/account") : "/login"} className="head-action">
+              {Icon.user}
+              <span>{user ? <><small>{user.role === "seller" ? "Seller" : "Buyer"}</small>{user.company || user.name}</> : <><small>Welcome</small>Sign in</>}</span>
+            </Link>
+            <Link to="/account?tab=orders" className="head-action">
+              {Icon.orders}
+              <span><small>My</small>Orders</span>
+            </Link>
+            <Link to="/container" className="head-action">
+              <span className="icon-badge">{Icon.container}{inContainer > 0 && <b>{inContainer}</b>}</span>
+              <span><small>My</small>Container</span>
+            </Link>
           </nav>
-          <div className="mainbar-right">
-            <button className="navlink" onClick={() => setSearchOpen(!searchOpen)} aria-expanded={searchOpen}>
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M15 15l6 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
-              <span className="hide-sm">Search</span>
-            </button>
-            <NavLink to="/container" className="navlink container-link">
-              <svg width="18" height="15" viewBox="0 0 30 24" aria-hidden="true"><rect x="1.5" y="4" width="27" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" /><path d="M7 7v10M12 7v10M17 7v10M22 7v10" stroke="currentColor" strokeWidth="1.8" /></svg>
-              <span className="hide-sm">Container</span> ({inContainer})
-            </NavLink>
-            <NavLink to="/account" className="navlink hide-sm">My Stonet</NavLink>
-            <button className="burger" onClick={() => setMobile(!mobile)} aria-label="Menu" aria-expanded={mobile}>
-              <span /><span /><span />
-            </button>
-          </div>
         </div>
       </div>
-      {searchOpen && (
-        <div className="search-panel">
-          <div className="wrap">
-            <SearchBar autoFocus onDone={() => setSearchOpen(false)} />
+      <div className="catbar">
+        <div className="wrap catbar-inner">
+          <div className="dropdown" ref={menuRef}>
+            <button className={`cat-toggle ${menu ? "active" : ""}`} onClick={() => setMenu(!menu)} aria-expanded={menu}>
+              {Icon.menu} <span>All categories</span>
+            </button>
+            {menu && (
+              <div className="dropdown-menu">
+                {categories.map((c) => (
+                  <Link key={c.id} to={`/search?cat=${c.id}`}>{c.name}</Link>
+                ))}
+              </div>
+            )}
           </div>
+          <nav className="catnav" aria-label="Main">
+            <NavLink to="/search" className={() => `navlink ${onSearch && !stockView ? "active" : ""}`} end>Inventory</NavLink>
+            <NavLink to="/shared" className="navlink">Shared containers</NavLink>
+            <NavLink to="/search?stock=us" className={() => `navlink ${stockView ? "active" : ""}`}>US stock</NavLink>
+            <NavLink to="/suppliers" className="navlink">Suppliers</NavLink>
+            <NavLink to="/rfq" className="navlink">Buying requests</NavLink>
+            <NavLink to="/pricing" className="navlink catnav-right">Stonet Guarantee</NavLink>
+          </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }

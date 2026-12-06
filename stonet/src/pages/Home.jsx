@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { categories, products, suppliers } from "../data.js";
-import { loadCosts, originById, portById, sharedContainers, warehouses } from "../logistics.js";
+import { loadCosts, originById, portById, sharedContainers, stateById, warehouses } from "../logistics.js";
 import { useStore } from "../store.jsx";
-import { Flag, LoadMore, SearchBar, SectionTitle, Stars, VerifiedBadge } from "../components/Layout.jsx";
+import { Flag, LoadMore, SectionTitle, Stars, VerifiedBadge } from "../components/Layout.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import StoneSwatch from "../components/StoneSwatch.jsx";
 
 const slides = [
-  { variety: "calacatta-gold", seed: 42, kicker: "Carrara → New York", title: "Stone straight from the quarry to your door", text: "Buy by the bundle at the supplier's price. We handle freight, US customs and truck delivery with a forklift, state to state.", cta: "Browse bundles", to: "/search" },
-  { variety: "blue-bahia", seed: 7, kicker: "Brazil → Houston", title: "Fill your own container", text: "Pick up to 6 bundles that load at the same port, choose the US port, and see the delivered price before you pay.", cta: "Bundles from Brazil", to: "/search?origin=VIX" },
+  { variety: "calacatta-gold", seed: 42, kicker: "Carrara → New York", title: "Stone straight from the quarry to your door", text: "Buy by the bundle at the supplier's price. We handle freight, US customs and truck delivery with a forklift.", cta: "Browse bundles", to: "/search" },
+  { variety: "blue-bahia", seed: 7, kicker: "Brazil → Houston", title: "Fill your own container", text: "Pick up to 6 bundles that load at the same port, choose the US port, and see the delivered price before you pay.", cta: "Bundles from Brazil", to: "/search?origin=VIX&stock=origin" },
   { variety: "travertine-classico", seed: 11, kicker: "Xiamen → Los Angeles", title: "Or share a container", text: "Only need one or two bundles? Secure your space on a scheduled container. It sails once it's full.", cta: "See shared containers", to: "/shared" },
 ];
 
-function Hero() {
+function Banner() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -23,33 +23,83 @@ function Hero() {
   }, [paused]);
   const s = slides[i];
   return (
-    <section className="hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel">
-      <div className="hero-stage">
-        {slides.map((sl, k) => (
-          <div key={sl.variety} className={`hero-slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
-            <StoneSwatch varietyId={sl.variety} seed={sl.seed} rounded={false} />
-          </div>
-        ))}
-        <div className="hero-copy" key={i}>
-          <span className="hero-kicker">{s.kicker}</span>
-          <h1>{s.title}</h1>
-          <p>{s.text}</p>
-          <Link to={s.to} className="btn-dark btn-lg">{s.cta}</Link>
+    <section className="banner" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel">
+      {slides.map((sl, k) => (
+        <div key={sl.variety} className={`hero-slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
+          <StoneSwatch varietyId={sl.variety} seed={sl.seed} rounded={false} />
         </div>
-        <button className="hero-arrow prev" onClick={() => setI((i + slides.length - 1) % slides.length)} aria-label="Previous slide">‹</button>
-        <button className="hero-arrow next" onClick={() => setI((i + 1) % slides.length)} aria-label="Next slide">›</button>
-        <div className="hero-dots">
-          {slides.map((sl, k) => (
-            <button key={sl.variety} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} />
-          ))}
+      ))}
+      <div className="banner-copy" key={i}>
+        <span className="hero-kicker">{s.kicker}</span>
+        <h1>{s.title}</h1>
+        <p>{s.text}</p>
+        <Link to={s.to} className="btn-red">{s.cta}</Link>
+      </div>
+      <div className="hero-dots">
+        {slides.map((sl, k) => (
+          <button key={sl.variety} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function UserPanel() {
+  const { user, orders, container, calls } = useStore();
+  return (
+    <aside className="user-panel">
+      <div className="user-hello">
+        <span className="avatar" aria-hidden="true">{(user?.name || "?").slice(0, 1).toUpperCase()}</span>
+        <div>
+          <small>Welcome to Stonet</small>
+          <b>{user ? user.company || user.name : "Hi there"}</b>
         </div>
       </div>
-      <aside className="hero-promo">
-        <span className="promo-kicker">Ready in the US</span>
-        <b>Warehouse stock in NY, Houston, Kansas City &amp; San Francisco</b>
-        <p>Bundles already cleared and waiting. Truck + forklift delivery in days.</p>
-        <Link to="/search?stock=us" className="btn-red">Shop US stock</Link>
-      </aside>
+      {user ? (
+        <div className="user-stats">
+          <Link to="/account?tab=orders"><b>{orders.length}</b>Orders</Link>
+          <Link to="/container"><b>{container.items.length}</b>In container</Link>
+          <Link to="/account?tab=calls"><b>{calls.length}</b>Video calls</Link>
+        </div>
+      ) : (
+        <div className="user-btns">
+          <Link to="/login?role=buyer" className="btn-red">Join as buyer</Link>
+          <Link to="/login" className="btn">Sign in</Link>
+        </div>
+      )}
+      <ul className="user-links">
+        <li><Link to="/rfq">Post a buying request</Link></li>
+        <li><Link to="/shared">Reserve container space</Link></li>
+        <li><Link to="/seller">Sell on Stonet</Link></li>
+      </ul>
+    </aside>
+  );
+}
+
+function QuickQuote() {
+  const { prefs } = useStore();
+  const [f, setF] = useState({ cat: "granite", details: "", qty: 6 });
+  const nav = useNavigate();
+  function submit(e) {
+    e.preventDefault();
+    nav(`/rfq?cat=${f.cat}&qty=${f.qty}&details=${encodeURIComponent(f.details)}`);
+  }
+  return (
+    <section className="quote-band">
+      <div className="wrap quote-inner">
+        <div className="quote-copy">
+          <h2>One request, multiple quotes</h2>
+          <p>Tell us the stone and how many bundles. Matching suppliers reply with prices delivered to {stateById[prefs.stateId].name}.</p>
+        </div>
+        <form className="quote-form" onSubmit={submit}>
+          <select value={f.cat} onChange={(e) => setF({ ...f, cat: e.target.value })} aria-label="Stone type">
+            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          <input value={f.details} onChange={(e) => setF({ ...f, details: e.target.value })} placeholder="What are you looking for? e.g. Taj Mahal leathered 3cm" aria-label="Details" />
+          <input type="number" min={1} value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value })} aria-label="Bundles" />
+          <button className="btn-red">Request quotes</button>
+        </form>
+      </div>
     </section>
   );
 }
@@ -71,10 +121,9 @@ function Shelf({ title, items, seeAll }) {
 
 export default function Home() {
   const newArrivals = products.filter((p) => p.isNew);
-  const inventory = [...products].sort((a, b) => b.sold * b.rating - a.sold * a.rating);
+  const usStock = products.filter((p) => p.warehouseId);
   const onSale = products.filter((p) => p.salePct > 0).sort((a, b) => b.salePct - a.salePct);
   const topSuppliers = suppliers.filter((s) => s.verified).sort((a, b) => b.rating - a.rating).slice(0, 4);
-  const usStock = products.filter((p) => p.warehouseId);
   const store = useStore();
   const costs = loadCosts();
   const nextShared = sharedContainers().filter((s) => ["VIX-HOU", "XMN-LAX", "SPE-NYNJ"].includes(`${s.origin}-${s.port}`)).slice(0, 3);
@@ -82,50 +131,60 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
-      <div className="wrap search-strip">
-        <SearchBar />
+      <div className="home-top">
+        <div className="wrap home-grid">
+          <nav className="cat-side" aria-label="Stone types">
+            <h2>Stone types</h2>
+            {categories.map((c) => (
+              <Link key={c.id} to={`/search?cat=${c.id}`}>
+                <span>{c.name}</span>
+                <span className="muted">{products.filter((p) => p.cat === c.id).length} ›</span>
+              </Link>
+            ))}
+          </nav>
+          <Banner />
+          <UserPanel />
+        </div>
       </div>
 
-      <section className="wrap shelf">
-        <SectionTitle>Two ways to buy</SectionTitle>
-        <div className="options-2">
-          <div className="card option-card">
-            <span className="option-num">Option 1</span>
-            <h2>Build your own container</h2>
-            <p>Choose up to {costs.containerBundles} bundles that load at the same port. Pick Houston, Los Angeles, New York/New Jersey or any of 10 US ports; we show the cheapest for your state.</p>
-            <Link to="/search?stock=origin" className="btn-dark">Start a container</Link>
-          </div>
-          <div className="card option-card">
-            <span className="option-num">Option 2</span>
-            <h2>Join a shared container</h2>
-            <p>Buy one bundle or a few. Pay a {costs.sharedDepositPct}% deposit to secure your space; the container sails once it's full.</p>
-            <ul className="mini-sailings">
-              {nextShared.map((s) => {
-                const taken = s.filled + (store.sharedTaken[s.id] || 0);
-                return (
-                  <li key={s.id}>
-                    <span>{originById[s.origin].name} → {portById[s.port].name}</span>
-                    <span className="fill"><i style={{ width: `${(taken / costs.containerBundles) * 100}%` }} /></span>
-                    <span>{costs.containerBundles - taken} free</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link to="/shared" className="btn-dark">See all sailings</Link>
-          </div>
-        </div>
-        <ul className="promise">
-          <li><b>Every price listed</b>Supplier price + delivered estimate to your state</li>
-          <li><b>Inspected</b>Slabs and container loading checked by Stonet inspectors</li>
-          <li><b>Escrow</b>Seller is paid after you confirm delivery</li>
-          <li><b>Truck + forklift</b>Straight to your site, no warehouse needed</li>
-        </ul>
+      <section className="wrap tiles">
+        <Link to="/search?stock=origin" className="tile">
+          <span className="option-num">Option 1</span>
+          <b>Build your own container</b>
+          <span>Up to {costs.containerBundles} bundles · you pick the US port</span>
+        </Link>
+        <Link to="/shared" className="tile">
+          <span className="option-num">Option 2</span>
+          <b>Join a shared container</b>
+          <ul className="mini-sailings">
+            {nextShared.map((s) => {
+              const taken = s.filled + (store.sharedTaken[s.id] || 0);
+              return (
+                <li key={s.id}>
+                  <span>{originById[s.origin].name} → {portById[s.port].name}</span>
+                  <span className="fill"><i style={{ width: `${(taken / costs.containerBundles) * 100}%` }} /></span>
+                </li>
+              );
+            })}
+          </ul>
+        </Link>
+        <Link to="/search?stock=us" className="tile">
+          <span className="option-num">Ready now</span>
+          <b>US warehouse stock</b>
+          <span>{warehouses.map((w) => w.name.split(" /")[0]).join(" · ")}</span>
+        </Link>
+        <Link to="/pricing" className="tile">
+          <span className="option-num">Stonet Guarantee</span>
+          <b>Inspected, insured, in escrow</b>
+          <span>Seller paid only after you confirm delivery</span>
+        </Link>
       </section>
 
-      <Shelf title="In US warehouses" items={usStock} seeAll="/search?stock=us" />
       <Shelf title="New arrivals" items={newArrivals} seeAll="/search?new=1" />
-      <Shelf title="Full inventory" items={inventory} seeAll="/search" />
+      <Shelf title="Stock in US warehouses" items={usStock} seeAll="/search?stock=us" />
+
+      <QuickQuote />
+
       <Shelf title="On sale" items={onSale} seeAll="/search?sale=1" />
 
       <section className="wrap shelf">
@@ -141,7 +200,7 @@ export default function Home() {
       </section>
 
       <section className="wrap shelf">
-        <SectionTitle>Top suppliers</SectionTitle>
+        <SectionTitle>Verified suppliers</SectionTitle>
         <div className="supplier-grid">
           {topSuppliers.map((s) => (
             <Link key={s.id} to={`/supplier/${s.id}`} className="scard">
@@ -158,19 +217,6 @@ export default function Home() {
           ))}
         </div>
         <LoadMore to="/suppliers">view supplier directory</LoadMore>
-      </section>
-
-      <section className="wrap shelf">
-        <SectionTitle>US warehouses</SectionTitle>
-        <div className="wh-grid">
-          {warehouses.map((w) => (
-            <Link key={w.id} to={`/search?stock=${w.id}`} className="card wh">
-              <b>{w.name}</b>
-              <span>{w.city}</span>
-              <span className="muted small">{usStock.filter((p) => p.warehouseId === w.id).length} bundles in stock</span>
-            </Link>
-          ))}
-        </div>
       </section>
     </>
   );
