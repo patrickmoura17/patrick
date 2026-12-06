@@ -675,3 +675,66 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pcard-price b { font-size: 1.1rem; color: var(--slate-dark); }
 .pcard-price .incoterm { margin-left: 4px; }
 @media (max-width: 560px) { .pcard-price b { font-size: 1rem; } .pcard-price .incoterm { font-size: 0.6rem; } }
+
+/* ---------- Bundle page (slab-yard style) ---------- */
+.bundle-view { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; background: #fff; border: 1px solid var(--line); padding: 32px; }
+.bv-main { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.bv-main svg { width: 100%; height: 100%; display: block; }
+.bv-caption { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 8px 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.bv-thumbs-wrap { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 6px; }
+.bv-arrow { background: none; border: 0; font-size: 2rem; color: var(--slate-soft); cursor: pointer; line-height: 1; padding: 0; }
+.bv-arrow:disabled { opacity: 0.25; }
+.bv-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bv-thumbs .thumb { width: calc(25% - 8px); aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; overflow: hidden; }
+.bv-thumbs .thumb.active { outline: 2px solid var(--slate); outline-offset: 1px; }
+.bv-thumbs .thumb svg { width: 100%; height: 100%; display: block; }
+.bv-info h1 { font-family: var(--display); font-weight: 500; text-transform: uppercase; font-size: 2.6rem; letter-spacing: 0.02em; color: var(--slate); margin: 0 0 14px; line-height: 1.05; }
+.bv-product { font-family: var(--display); font-weight: 300; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.3rem; color: var(--slate); margin: 0 0 10px; }
+.bv-facts { margin: 0 0 14px; }
+.bv-facts div { display: flex; gap: 8px; padding: 7px 0; font-size: 1.05rem; }
+.bv-facts dt { font-weight: 700; color: var(--slate); white-space: nowrap; }
+.bv-facts dd { margin: 0; color: var(--ink); }
+.bv-info .flag-line { font-size: 1.05rem; gap: 14px; margin: 6px 0 18px; }
+.bv-info .flag { font-size: 2rem; }
+.bv-price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.bv-price-btn { font-size: 1.15rem; padding: 10px 18px; cursor: default; }
+.bv-price .muted { flex-basis: 100%; }
+.bv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.bv-links { color: var(--muted); margin: 18px 0 0; }
+.bv-links .linklike { color: var(--slate); text-decoration: none; font-size: 1rem; }
+.bv-links .linklike:hover { text-decoration: underline; }
+.bv-tabs { background: #fff; border: 1px solid var(--line); border-top: 0; padding: 0 32px 24px; }
+.bv-tablist { display: flex; border-bottom: 4px solid #c4ccd0; }
+.bv-tablist button { background: none; border: 0; padding: 14px 26px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 1.15rem; color: var(--red); cursor: pointer; }
+.bv-tablist button.active { background: #c4ccd0; color: #fff; }
+.slab-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 1.02rem; }
+.slab-table th { text-align: left; padding: 12px 14px; border-bottom: 2px solid var(--line); font-weight: 700; }
+.slab-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.bv-desc, .bv-video { padding: 16px 0; max-width: 760px; }
+.bv-tabs-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 1.05rem; }
+.btn-pill { border: 1px solid var(--line); border-radius: 22px; padding: 9px 22px; color: var(--slate); background: #fff; }
+.btn-pill:hover { border-color: var(--slate-soft); text-decoration: none; }
+.ship-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+.ship-grid .sailings { padding: 16px; margin: 0 0 16px; }
+.ship-grid .sailings li { grid-template-columns: 1fr 1fr; }
+.ship-grid .sup-box { position: static; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(15, 22, 30, 0.92); display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; padding: 40px 10px; }
+.lb-image { width: 100%; max-height: 80vh; aspect-ratio: 16 / 9; justify-self: center; max-width: calc(80vh * 16 / 9); }
+.lb-image svg { width: 100%; height: 100%; display: block; }
+.lb-arrow { background: none; border: 0; color: #fff; font-size: 3rem; cursor: pointer; }
+.lb-close { color: #fff; top: 12px; right: 16px; font-size: 2.2rem; }
+.lb-caption { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #d5dde5; }
+@media (max-width: 900px) {
+  .bundle-view { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+  .bv-tabs { padding: 0 16px 18px; }
+  .ship-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bundle-view { padding: 16px 12px; margin: 0 -4px; }
+  .bv-info h1 { font-size: 2rem; }
+  .bv-facts div { font-size: 0.98rem; flex-wrap: wrap; gap: 4px 8px; }
+  .bv-tablist button { padding: 12px 14px; font-size: 0.95rem; letter-spacing: 0.08em; }
+  .slab-table th, .slab-table td { padding: 10px 6px; font-size: 0.92rem; }
+  .bv-thumbs-wrap { grid-template-columns: 26px 1fr 26px; }
+  .lightbox { grid-template-columns: 36px 1fr 36px; }
+}

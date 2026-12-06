@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { categoryById, money, productById, products, supplierById, varietyById } from "../data.js";
 import { landedCost, loadCosts, originById, portById, rankPorts, sharedContainers, stateById, usPorts, warehouseById } from "../logistics.js";
@@ -17,13 +17,42 @@ export default function ProductRoute() {
   return <Product key={id} id={id} />;
 }
 
+const n3 = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const n2 = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function Lightbox({ p, views, index, setIndex, onClose }) {
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIndex((index + 1) % views.length);
+      if (e.key === "ArrowLeft") setIndex((index + views.length - 1) % views.length);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [index, views.length, onClose, setIndex]);
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged slab picture" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <button className="modal-close lb-close" onClick={onClose} aria-label="Close">×</button>
+      <button className="lb-arrow prev" onClick={() => setIndex((index + views.length - 1) % views.length)} aria-label="Previous picture">‹</button>
+      <div className="lb-image"><StoneSwatch key={index} varietyId={p.varietyId} seed={views[index].seed} finish={p.finish} rounded={false} /></div>
+      <button className="lb-arrow next" onClick={() => setIndex((index + 1) % views.length)} aria-label="Next picture">›</button>
+      <span className="lb-caption">{views[index].label} · {index + 1} / {views.length}</span>
+    </div>
+  );
+}
+
 function Product({ id }) {
   const p = productById[id];
   const [view, setView] = useState(0);
+  const [page, setPage] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  const [tab, setTab] = useState("slabs");
   const [mode, setMode] = useState("shared");
   const [portChoice, setPortChoice] = useState("");
   const [modal, setModal] = useState(null);
   const [msg, setMsg] = useState(null);
+  const [copied, setCopied] = useState("");
+  const mainRef = useRef(null);
   const store = useStore();
   const { isSaved, toggleSaved, prefs, container } = store;
   const nav = useNavigate();
@@ -31,98 +60,187 @@ function Product({ id }) {
   if (!p) return <NotFound />;
   const sup = supplierById[p.supplierId];
   const v = varietyById[p.varietyId];
+  const cat = categoryById[p.cat];
   const origin = originById[p.origin];
   const costs = loadCosts();
   const wh = p.warehouseId && warehouseById[p.warehouseId];
   const inContainer = container.items.includes(p.id);
 
-  // Own container: estimate with this bundle repeated to fill it, shown per sq ft
+  // One picture per slab, plus close-ups of the first slab
+  const views = [
+    ...p.slabList.map((s) => ({ seed: p.seed + s.no * 17, label: `Slab ${s.no}` })),
+    { seed: p.seed + 900, label: "Close-up" },
+    { seed: p.seed + 917, label: "Bundle edge" },
+  ];
+  const perPage = 12;
+  const pages = Math.ceil(views.length / perPage);
+
   const items = mode === "own" ? Array(costs.containerBundles).fill(p).filter((_, i, a) => a.slice(0, i + 1).reduce((s, x) => s + x.weightLb, 0) <= costs.containerMaxLb) : [p];
   const ranked = wh ? null : rankPorts({ items, mode, stateId: prefs.stateId, costs });
   const portId = wh ? null : portChoice || ranked[0].port.id;
   const result = wh ? landedCost({ items: [p], mode: "warehouse", stateId: prefs.stateId, costs }) : ranked.find((r) => r.port.id === portId);
   const sailings = wh ? [] : sharedContainers().filter((s) => s.origin === p.origin);
-
   const related = products.filter((x) => x.id !== p.id && (x.varietyId === p.varietyId || x.cat === p.cat)).slice(0, 4);
-  const fromSupplier = products.filter((x) => x.supplierId === sup.id && x.id !== p.id).slice(0, 4);
 
   function add(m) {
     const why = store.addToContainer(p, m);
     if (why) setMsg({ bad: true, text: why });
     else {
       if (!wh) store.setContainer({ portId });
-      setMsg({ text: "Added to your container." });
+      setMsg({ text: wh ? "Added to your order." : "Added to your container." });
     }
+  }
+
+  function copyLink() {
+    const url = window.location.href;
+    const done = () => setCopied("Link copied");
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, () => setCopied(url));
+    else setCopied(url);
+  }
+
+  // Saves the picture currently shown as an SVG file
+  function download(name) {
+    const svg = mainRef.current?.querySelector("svg");
+    if (!svg) return;
+    const s = svg.outerHTML;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([s], { type: "image/svg+xml" }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   return (
     <div className="wrap">
       <nav className="crumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link> › <Link to={`/search?cat=${p.cat}`}>{categoryById[p.cat].name}</Link> › <span>{v.name} · bundle {p.bundle}</span>
+        <Link to="/">Home</Link> › <Link to={`/search?cat=${p.cat}`}>{cat.name}</Link> › <span>{v.name} · bundle {p.bundle}</span>
       </nav>
 
-      <div className="pdp">
-        <div className="gallery">
-          <div className="gallery-main">
-            <StoneSwatch key={view} varietyId={p.varietyId} seed={p.seed + view * 17} finish={p.finish} />
-          </div>
-          <div className="thumbs">
-            {[0, 1, 2, 3].map((i) => (
-              <button key={i} className={`thumb ${view === i ? "active" : ""}`} onClick={() => setView(i)} aria-label={`Slab ${i + 1}`}>
-                <StoneSwatch varietyId={p.varietyId} seed={p.seed + i * 17} finish={p.finish} />
-              </button>
-            ))}
-          </div>
-          <p className="muted small">Illustration of the stone's typical colour and veining. Book a video call to see the real slabs in this bundle before you pay.</p>
-          <div className="guarantee">
-            <h3>Every Stonet order includes</h3>
-            <ul>
-              <li><b>Escrow.</b> Your payment is held by Stonet and released to the seller only after delivery.</li>
-              <li><b>Slab inspection.</b> A Stonet inspector photographs and measures every slab at origin.</li>
-              <li><b>Loading inspection.</b> The container is checked and sealed on video before it sails.</li>
-              <li><b>Delivery guarantee.</b> Wrong, broken or missing slabs are replaced or refunded.</li>
-            </ul>
+      <div className="bundle-view">
+        <div className="bv-gallery">
+          <button className="bv-main" ref={mainRef} onClick={() => setZoom(true)} aria-label="Enlarge picture">
+            <StoneSwatch key={view} varietyId={p.varietyId} seed={views[view].seed} finish={p.finish} rounded={false} />
+            {p.salePct > 0 && <span className="ribbon ribbon-sale">−{p.salePct}%</span>}
+          </button>
+          <p className="bv-caption">Click on the picture above to enlarge</p>
+          <div className="bv-thumbs-wrap">
+            <button className="bv-arrow" onClick={() => setPage((page + pages - 1) % pages)} disabled={pages < 2} aria-label="Previous pictures">◁</button>
+            <div className="bv-thumbs">
+              {views.slice(page * perPage, page * perPage + perPage).map((t, k) => {
+                const i = page * perPage + k;
+                return (
+                  <button key={i} className={`thumb ${view === i ? "active" : ""}`} onClick={() => setView(i)} aria-label={t.label} title={t.label}>
+                    <StoneSwatch varietyId={p.varietyId} seed={t.seed} finish={p.finish} rounded={false} />
+                  </button>
+                );
+              })}
+            </div>
+            <button className="bv-arrow" onClick={() => setPage((page + 1) % pages)} disabled={pages < 2} aria-label="Next pictures">▷</button>
           </div>
         </div>
 
-        <div className="pdp-info">
-          <h1>{p.title}</h1>
-          <div className="row gap-sm muted small wrap-row">
-            <Stars value={p.rating} /> · {p.sold} bundles sold · <Flag flag={wh ? "🇺🇸" : sup.flag} label={wh ? `In ${wh.city} warehouse` : `Loads at ${origin.name}, ${origin.country}`} />
-            {p.salePct > 0 && <span className="badge badge-sale">On sale −{p.salePct}%</span>}
-            {p.isNew && <span className="badge badge-new">New arrival</span>}
-          </div>
-          <ul className="inv-facts">
-            <li><span>Block</span><b>{p.block}</b></li>
-            <li><span>Bundle</span><b>{p.bundle}</b></li>
-            <li><span>Slabs</span><b>{p.slabs}</b></li>
-            <li><span>Grade</span><b>{p.grade}</b></li>
-            <li><span>Slab size</span><b>{p.slabSize}</b></li>
-            <li><span>Thickness</span><b>{p.thickness}</b></li>
-            <li><span>Bundle area</span><b>{p.sqft} sq ft</b></li>
-            <li><span>Weight</span><b>{p.weightLb.toLocaleString()} lb</b></li>
-          </ul>
+        <div className="bv-info">
+          <h1>{v.name}</h1>
+          <p className="bv-product">Product: {cat.name}</p>
+          <dl className="bv-facts">
+            <div><dt>Quality:</dt><dd>{p.grade}</dd></div>
+            <div><dt>Finish:</dt><dd>{p.finish}</dd></div>
+            <div><dt>Thickness:</dt><dd>{p.thickness.replace(" ", "")}</dd></div>
+            <div><dt>Block:</dt><dd>{p.block}</dd></div>
+            <div><dt>Bundle:</dt><dd>{p.bundle}</dd></div>
+            <div><dt>Location:</dt><dd>{wh ? `in stock · ${wh.city} warehouse` : `at origin · loads at ${origin.name}`}</dd></div>
+            <div><dt>Slab Quantity:</dt><dd>{p.slabs}</dd></div>
+            <div><dt>Average Size:</dt><dd>{n3(p.avgL)}" x {n3(p.avgH)}" = {n3((p.avgL * p.avgH) / 144)} sqft</dd></div>
+            <div><dt>Country of Origin:</dt><dd>{p.country}</dd></div>
+          </dl>
+          <Flag flag={wh ? "🇺🇸" : sup.flag} label={`Stock in ${wh ? wh.name.split(" /")[0] : p.country}`} />
 
-          <div className="price-box">
-            <div>
-              <span className="incoterm">{wh ? "US warehouse price" : `FOB ${origin.name}`}</span>
-              <b className="big">{money(p.perSqft, true)}<small>/sq ft</small></b>
-              {p.wasPerSqft && <s>{money(p.wasPerSqft, true)}</s>}
-            </div>
-            <div className="price-box-total">
-              <span>Whole bundle ({p.sqft} sq ft)</span>
-              <b>{money(p.priceTotal)}</b>
-              <span className="muted small">Sold by the bundle only</span>
-            </div>
+          <div className="bv-price">
+            <span className="btn-dark bv-price-btn"><span aria-hidden="true">$</span> {money(p.perSqft, true)} / sqft</span>
+            {p.wasPerSqft && <s>{money(p.wasPerSqft, true)}</s>}
+            <span className="muted small">{wh ? "US warehouse price, duties paid" : `FOB ${origin.name}`} · bundle {money(p.priceTotal)}</span>
           </div>
 
+          <div className="bv-actions">
+            {inContainer ? (
+              <Link to="/container" className="btn-red">In your container: view</Link>
+            ) : wh ? (
+              <button className="btn-red" onClick={() => add("warehouse")}>Add to order</button>
+            ) : mode === "own" ? (
+              <button className="btn-red" onClick={() => add("own")}>Add to my container</button>
+            ) : (
+              <button className="btn-red" onClick={() => add("shared")}>Reserve space on a shared container</button>
+            )}
+            <button className="btn" onClick={() => setModal("call")}>Schedule video call</button>
+            <button className={`btn ${isSaved(p.id) ? "btn-saved" : ""}`} onClick={() => toggleSaved(p.id)}>{isSaved(p.id) ? "♥ Saved" : "♡ Save"}</button>
+          </div>
+          {msg && (
+            <p className={msg.bad ? "warn" : "ok"} role="status">
+              {msg.text} {!msg.bad && <button className="linklike" onClick={() => nav("/container")}>Go to container →</button>}
+            </p>
+          )}
+
+          <p className="bv-links">
+            <button className="linklike" onClick={copyLink}>Link Product</button> |{" "}
+            <button className="linklike" onClick={() => download(`${v.name}-${p.bundle}-${views[view].label}.svg`.replace(/\s+/g, "-"))}>Download Image</button> |{" "}
+            <button className="linklike" onClick={() => setModal("inquiry")}>Contact supplier</button>
+            {p.samples && <> | <button className="linklike" onClick={() => setModal("sample")}>Request sample</button></>}
+          </p>
+          {copied && <p className="ok small" role="status">{copied}</p>}
+        </div>
+      </div>
+
+      <section className="bv-tabs">
+        <div className="bv-tablist" role="tablist">
+          {[["slabs", "Slabs"], ["desc", "Descriptions"], ["video", "Video"]].map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "active" : ""} onClick={() => setTab(k)}>{label}</button>
+          ))}
+        </div>
+        {tab === "slabs" && (
+          <table className="slab-table">
+            <thead><tr><th>#</th><th>L(")</th><th>H(")</th><th>T(sqft)</th></tr></thead>
+            <tbody>
+              {p.slabList.map((s) => (
+                <tr key={s.no}><td>{s.no}</td><td>{n2(s.L)}</td><td>{n2(s.H)}</td><td>{n3(s.sqft)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {tab === "desc" && (
+          <div className="bv-desc">
+            <p><b>{v.name}</b> is a {cat.name.toLowerCase()} from {p.country}. {cat.blurb}.</p>
+            <p>This bundle has {p.slabs} slabs from block {p.block}, {p.finish.toLowerCase()} finish, {p.thickness} thick, about {p.weightLb.toLocaleString()} lb, packed on a fumigated wooden A-frame.</p>
+            <p>Sold by <Link to={`/supplier/${sup.id}`}>{sup.name}</Link> ({sup.city}, {sup.country}) · {sup.type} since {sup.since} · {sup.verified ? "Verified · " : ""}rated {sup.rating.toFixed(1)}.</p>
+            <ul className="ticks">
+              <li>Payment held in Stonet escrow until you confirm delivery</li>
+              <li>Every slab inspected and photographed at origin</li>
+              <li>Container loading checked and sealed on video</li>
+              <li>Wrong, broken or missing slabs replaced or refunded</li>
+            </ul>
+          </div>
+        )}
+        {tab === "video" && (
+          <div className="bv-video">
+            <p>See these exact slabs live before you buy. {sup.name} or a Stonet inspector walks through every slab, front and back, on a video call.</p>
+            <button className="btn-dark" onClick={() => setModal("call")}>Schedule video call</button>
+          </div>
+        )}
+        <div className="bv-tabs-foot">
+          <span><b>Total Sqft:</b> {n3(p.sqftExact)}</span>
+          <Link to="/search" className="btn-pill">⌂ Continue Shopping</Link>
+        </div>
+      </section>
+
+      <section className="section ship-section">
+        <SectionTitle>Ship it to you</SectionTitle>
+        <div className="ship-grid">
           <div className="ship-calc card">
             <div className="ship-calc-head">
-              <h2>Ship it to you</h2>
+              <h2>Delivered price</h2>
               <StatePicker />
             </div>
             {wh ? (
-              <p className="small">This bundle is already in the US, duties paid. It goes by truck with a forklift for unloading from {wh.city}, no warehouse needed on your side.</p>
+              <p className="small">This bundle is already in the US, duties paid. It goes by truck with a forklift for unloading from {wh.city}; no warehouse needed on your side.</p>
             ) : (
               <>
                 <div className="seg" role="tablist" aria-label="How to ship">
@@ -143,90 +261,41 @@ function Product({ id }) {
             <CostBreakdown result={result} title={`To ${stateById[prefs.stateId].name}${portId ? ` via ${portById[portId].name}` : ""}`} />
           </div>
 
-          <div className="row gap wrap-row">
-            {inContainer ? (
-              <Link to="/container" className="btn-red btn-lg">In your container: view</Link>
-            ) : wh ? (
-              <button className="btn-red btn-lg" onClick={() => add("warehouse")}>Add to order</button>
-            ) : mode === "own" ? (
-              <button className="btn-red btn-lg" onClick={() => add("own")}>Add to my container</button>
-            ) : (
-              <button className="btn-red btn-lg" onClick={() => { add("shared"); }}>Reserve space on a shared container</button>
+          <div>
+            {!wh && sailings.length > 0 && (
+              <div className="sailings card">
+                <h3>Shared containers from {origin.name}</h3>
+                <ul>
+                  {sailings.slice(0, 4).map((s) => {
+                    const taken = s.filled + (store.sharedTaken[s.id] || 0);
+                    return (
+                      <li key={s.id}>
+                        <b>→ {portById[s.port].name}</b>
+                        <span>Departs {s.depart} · book by {s.cutoff}</span>
+                        <span className="fill"><i style={{ width: `${(taken / costs.containerBundles) * 100}%` }} /></span>
+                        <span>{costs.containerBundles - taken} of {costs.containerBundles} free</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link to={`/shared?origin=${p.origin}`}>All shared containers →</Link>
+              </div>
             )}
-            <button className="btn-dark btn-lg" onClick={() => setModal("call")}>Schedule video call</button>
+            <aside className="card sup-box">
+              <Link to={`/supplier/${sup.id}`} className="sup-box-name">{sup.name}</Link>
+              <span className="muted small">{sup.flag} {sup.city}, {sup.country}</span>
+              <div className="row gap-sm">{sup.verified && <VerifiedBadge />}<Stars value={sup.rating} /></div>
+              <dl>
+                <dt>Business type</dt><dd>{sup.type}</dd>
+                <dt>Loads at</dt><dd>{originById[sup.originPort].name}</dd>
+                <dt>Ready to load</dt><dd>{wh ? "1–3 days" : `${p.leadDays} days`}</dd>
+                <dt>Response time</dt><dd>≤ {sup.responseHours} h</dd>
+              </dl>
+              <Link to={`/supplier/${sup.id}`} className="btn btn-block">Visit supplier</Link>
+            </aside>
           </div>
-          {msg && (
-            <p className={msg.bad ? "warn" : "ok"} role="status">
-              {msg.text} {!msg.bad && <button className="linklike" onClick={() => nav("/container")}>Go to container →</button>}
-            </p>
-          )}
-          <div className="row gap wrap-row">
-            <button className="btn" onClick={() => setModal("inquiry")}>Contact supplier</button>
-            {p.samples && <button className="btn" onClick={() => setModal("sample")}>Request sample</button>}
-            <button className={`btn ${isSaved(p.id) ? "btn-saved" : ""}`} onClick={() => toggleSaved(p.id)}>{isSaved(p.id) ? "♥ Saved" : "♡ Save"}</button>
-          </div>
-
-          {!wh && sailings.length > 0 && (
-            <div className="sailings">
-              <h3>Shared containers from {origin.name}</h3>
-              <ul>
-                {sailings.slice(0, 4).map((s) => {
-                  const taken = s.filled + (store.sharedTaken[s.id] || 0);
-                  return (
-                    <li key={s.id}>
-                      <b>→ {portById[s.port].name}</b>
-                      <span>Departs {s.depart} · book by {s.cutoff}</span>
-                      <span className="fill"><i style={{ width: `${(taken / costs.containerBundles) * 100}%` }} /></span>
-                      <span>{costs.containerBundles - taken} of {costs.containerBundles} slots free</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Link to={`/shared?origin=${p.origin}`}>All shared containers →</Link>
-            </div>
-          )}
-
-          <ul className="facts">
-            <li><span>Ready to load</span>{wh ? "Ships from warehouse in 1–3 days" : `${p.leadDays} days`}</li>
-            <li><span>Terms</span>{wh ? "Consigned stock, duties paid (CFR into US)" : "FOB: Stonet contracts with the supplier and books the freight"}</li>
-            <li><span>Packing</span>Fumigated wooden A-frame bundle</li>
-            <li><span>Samples</span>{p.samples ? "Available (buyer pays courier)" : "Not offered"}</li>
-          </ul>
         </div>
-
-        <aside className="card sup-box">
-          <Link to={`/supplier/${sup.id}`} className="sup-box-name">{sup.name}</Link>
-          <span className="muted small">{sup.flag} {sup.city}, {sup.country}</span>
-          <div className="row gap-sm">{sup.verified && <VerifiedBadge />}<Stars value={sup.rating} /></div>
-          <dl>
-            <dt>Business type</dt><dd>{sup.type}</dd>
-            <dt>Loads at</dt><dd>{originById[sup.originPort].name}</dd>
-            <dt>In business since</dt><dd>{sup.since}</dd>
-            <dt>Response time</dt><dd>≤ {sup.responseHours} h</dd>
-          </dl>
-          <div className="certs">{sup.certs.map((c) => <span key={c} className="chip">{c}</span>)}</div>
-          <Link to={`/supplier/${sup.id}`} className="btn btn-block">Visit supplier</Link>
-        </aside>
-      </div>
-
-      <section className="section">
-        <SectionTitle>Specifications</SectionTitle>
-        <table className="specs">
-          <tbody>
-            <tr><th>Stone</th><td>{v.name}</td><th>Category</th><td>{categoryById[p.cat].name}</td></tr>
-            <tr><th>Country of origin</th><td>{p.country}</td><th>Loading port</th><td>{origin.name}</td></tr>
-            <tr><th>Finish</th><td>{p.finish}</td><th>Thickness</th><td>{p.thickness}</td></tr>
-            <tr><th>Slabs × size</th><td>{p.slabs} × {p.slabSize}</td><th>Selling unit</th><td>1 bundle ({p.sqft} sq ft)</td></tr>
-          </tbody>
-        </table>
       </section>
-
-      {fromSupplier.length > 0 && (
-        <section className="section">
-          <SectionTitle>More from {sup.name}</SectionTitle>
-          <div className="product-grid">{fromSupplier.map((x) => <ProductCard key={x.id} p={x} />)}</div>
-        </section>
-      )}
 
       {related.length > 0 && (
         <section className="section">
@@ -235,6 +304,7 @@ function Product({ id }) {
         </section>
       )}
 
+      {zoom && <Lightbox p={p} views={views} index={view} setIndex={setView} onClose={() => setZoom(false)} />}
       {modal === "call" && <VideoCallModal product={p} onClose={() => setModal(null)} />}
       {(modal === "inquiry" || modal === "sample") && <InquiryModal product={p} kind={modal} onClose={() => setModal(null)} />}
     </div>

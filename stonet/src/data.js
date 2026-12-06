@@ -123,7 +123,15 @@ function buildProducts() {
         const w = w0 + Math.round((r() - 0.5) * 8);
         const h = h0 + Math.round((r() - 0.5) * 6);
         const slabs = 5 + Math.floor(r() * 5); // 5–9 slabs
-        const sqft = Math.round(((w * h) / 144) * slabs);
+        // Each slab is measured: lengths and heights vary a little within a bundle
+        const rs = rng(`${sup.id}${vid}${n}slabs`);
+        const slabList = Array.from({ length: slabs }, (_, k) => {
+          const L = Math.round((w + (rs() - 0.5) * 10) * 100) / 100;
+          const H = Math.round((h + (rs() - 0.5) * 5) * 100) / 100;
+          return { no: k + 1, L, H, sqft: Math.round(((L * H) / 144) * 1000) / 1000 };
+        });
+        const sqftExact = slabList.reduce((t, x) => t + x.sqft, 0);
+        const sqft = Math.round(sqftExact);
         const weightLb = sqft * lbPerSqft[thickness];
         const grade = grades[Math.floor(r() * grades.length)];
         const gradeAdj = { Premium: 1.25, "First choice": 1.08, Standard: 1, Commercial: 0.85 }[grade];
@@ -146,6 +154,10 @@ function buildProducts() {
           defaultFinish: finish,
           thickness,
           slabSize: `${w}" × ${h}"`,
+          slabList,
+          sqftExact: Math.round(sqftExact * 1000) / 1000,
+          avgL: Math.round((slabList.reduce((t, x) => t + x.L, 0) / slabs) * 1000) / 1000,
+          avgH: Math.round((slabList.reduce((t, x) => t + x.H, 0) / slabs) * 1000) / 1000,
           slabs,
           sqft,
           weightLb,
