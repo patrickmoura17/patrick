@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { categories, products, suppliers } from "../data.js";
+import { loadCosts, originById, portById, sharedContainers, warehouses } from "../logistics.js";
+import { useStore } from "../store.jsx";
 import { Flag, LoadMore, SearchBar, SectionTitle, Stars, VerifiedBadge } from "../components/Layout.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import StoneSwatch from "../components/StoneSwatch.jsx";
 
 const slides = [
-  { variety: "calacatta-gold", seed: 42, kicker: "From the quarry to your project", title: "Buy stone direct from the source", text: `${suppliers.length} quarries, factories and distributors in ${new Set(suppliers.map((s) => s.country)).size} countries, one place to compare.`, cta: "Browse full inventory", to: "/search" },
-  { variety: "blue-bahia", seed: 7, kicker: "Exotic granites & quartzites", title: "Fresh bundles from Brazil", text: "Polished and leathered slabs, block and bundle numbers on every listing.", cta: "See stock in Brazil", to: "/search?country=Brazil" },
-  { variety: "travertine-classico", seed: 11, kicker: "One request, many quotes", title: "Tell suppliers what you need", text: "Post a buying request with your stone, size, quantity and port. Matching suppliers reply with prices.", cta: "Post a buying request", to: "/rfq" },
+  { variety: "calacatta-gold", seed: 42, kicker: "Carrara → New York", title: "Stone straight from the quarry to your door", text: "Buy by the bundle at the supplier's price. We handle freight, US customs and truck delivery with a forklift, state to state.", cta: "Browse bundles", to: "/search" },
+  { variety: "blue-bahia", seed: 7, kicker: "Brazil → Houston", title: "Fill your own container", text: "Pick up to 6 bundles that load at the same port, choose the US port, and see the delivered price before you pay.", cta: "Bundles from Brazil", to: "/search?origin=VIX" },
+  { variety: "travertine-classico", seed: 11, kicker: "Xiamen → Los Angeles", title: "Or share a container", text: "Only need one or two bundles? Secure your space on a scheduled container. It sails once it's full.", cta: "See shared containers", to: "/shared" },
 ];
 
 function Hero() {
@@ -43,10 +45,10 @@ function Hero() {
         </div>
       </div>
       <aside className="hero-promo">
-        <span className="promo-kicker">Now available</span>
-        <b>Samples shipped worldwide</b>
-        <p>Order a sample on any listing marked “samples available” before you commit to a container.</p>
-        <Link to="/search" className="btn-red">Find samples</Link>
+        <span className="promo-kicker">Ready in the US</span>
+        <b>Warehouse stock in NY, Houston, Kansas City &amp; San Francisco</b>
+        <p>Bundles already cleared and waiting. Truck + forklift delivery in days.</p>
+        <Link to="/search?stock=us" className="btn-red">Shop US stock</Link>
       </aside>
     </section>
   );
@@ -62,7 +64,7 @@ function Shelf({ title, items, seeAll }) {
       <div className="product-grid">
         {items.slice(0, n).map((p) => <ProductCard key={p.id} p={p} />)}
       </div>
-      {more ? <LoadMore onClick={() => setN(n + 4)} /> : <LoadMore to={seeAll}>view all {items.length} products</LoadMore>}
+      {more ? <LoadMore onClick={() => setN(n + 4)}>+ load more bundles</LoadMore> : <LoadMore to={seeAll}>view all {items.length} bundles</LoadMore>}
     </section>
   );
 }
@@ -72,6 +74,10 @@ export default function Home() {
   const inventory = [...products].sort((a, b) => b.sold * b.rating - a.sold * a.rating);
   const onSale = products.filter((p) => p.salePct > 0).sort((a, b) => b.salePct - a.salePct);
   const topSuppliers = suppliers.filter((s) => s.verified).sort((a, b) => b.rating - a.rating).slice(0, 4);
+  const usStock = products.filter((p) => p.warehouseId);
+  const store = useStore();
+  const costs = loadCosts();
+  const nextShared = sharedContainers().filter((s) => ["VIX-HOU", "XMN-LAX", "SPE-NYNJ"].includes(`${s.origin}-${s.port}`)).slice(0, 3);
   const catSwatch = { marble: "statuario", granite: "blue-bahia", quartzite: "taj-mahal", quartz: "quartz-snow", travertine: "travertine-classico", limestone: "jerusalem-gold", onyx: "honey-onyx", slate: "rustic-slate", sintered: "sintered-pietra" };
 
   return (
@@ -81,6 +87,43 @@ export default function Home() {
         <SearchBar />
       </div>
 
+      <section className="wrap shelf">
+        <SectionTitle>Two ways to buy</SectionTitle>
+        <div className="options-2">
+          <div className="card option-card">
+            <span className="option-num">Option 1</span>
+            <h2>Build your own container</h2>
+            <p>Choose up to {costs.containerBundles} bundles that load at the same port. Pick Houston, Los Angeles, New York/New Jersey or any of 10 US ports; we show the cheapest for your state.</p>
+            <Link to="/search?stock=origin" className="btn-dark">Start a container</Link>
+          </div>
+          <div className="card option-card">
+            <span className="option-num">Option 2</span>
+            <h2>Join a shared container</h2>
+            <p>Buy one bundle or a few. Pay a {costs.sharedDepositPct}% deposit to secure your space; the container sails once it's full.</p>
+            <ul className="mini-sailings">
+              {nextShared.map((s) => {
+                const taken = s.filled + (store.sharedTaken[s.id] || 0);
+                return (
+                  <li key={s.id}>
+                    <span>{originById[s.origin].name} → {portById[s.port].name}</span>
+                    <span className="fill"><i style={{ width: `${(taken / costs.containerBundles) * 100}%` }} /></span>
+                    <span>{costs.containerBundles - taken} free</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to="/shared" className="btn-dark">See all sailings</Link>
+          </div>
+        </div>
+        <ul className="promise">
+          <li><b>Every price listed</b>Supplier price + delivered estimate to your state</li>
+          <li><b>Inspected</b>Slabs and container loading checked by Stonet inspectors</li>
+          <li><b>Escrow</b>Seller is paid after you confirm delivery</li>
+          <li><b>Truck + forklift</b>Straight to your site, no warehouse needed</li>
+        </ul>
+      </section>
+
+      <Shelf title="In US warehouses" items={usStock} seeAll="/search?stock=us" />
       <Shelf title="New arrivals" items={newArrivals} seeAll="/search?new=1" />
       <Shelf title="Full inventory" items={inventory} seeAll="/search" />
       <Shelf title="On sale" items={onSale} seeAll="/search?sale=1" />
@@ -115,6 +158,19 @@ export default function Home() {
           ))}
         </div>
         <LoadMore to="/suppliers">view supplier directory</LoadMore>
+      </section>
+
+      <section className="wrap shelf">
+        <SectionTitle>US warehouses</SectionTitle>
+        <div className="wh-grid">
+          {warehouses.map((w) => (
+            <Link key={w.id} to={`/search?stock=${w.id}`} className="card wh">
+              <b>{w.name}</b>
+              <span>{w.city}</span>
+              <span className="muted small">{usStock.filter((p) => p.warehouseId === w.id).length} bundles in stock</span>
+            </Link>
+          ))}
+        </div>
       </section>
     </>
   );

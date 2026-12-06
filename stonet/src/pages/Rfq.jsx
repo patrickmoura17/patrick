@@ -21,8 +21,8 @@ export default function Rfq() {
     cat: params.get("cat") || "marble",
     varietyId: "",
     form: "Slabs",
-    quantity: 100,
-    unit: "m²",
+    quantity: 6,
+    unit: "bundles",
     finish: "Polished",
     thickness: "2 cm",
     port: ports[0],
@@ -95,7 +95,7 @@ export default function Rfq() {
           <label>Quantity
             <span className="row gap-sm">
               <input type="number" min={1} value={f.quantity} onChange={set("quantity")} required />
-              <select value={f.unit} onChange={set("unit")} aria-label="Unit">{["m²", "pieces", "tons", "containers"].map((x) => <option key={x}>{x}</option>)}</select>
+              <select value={f.unit} onChange={set("unit")} aria-label="Unit">{["bundles", "containers", "sq ft"].map((x) => <option key={x}>{x}</option>)}</select>
             </span>
           </label>
         </div>

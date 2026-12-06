@@ -1,8 +1,10 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { categories, categoryById, countries, searchProducts } from "../data.js";
+import { originById, originPorts, warehouses } from "../logistics.js";
 import ProductCard from "../components/ProductCard.jsx";
+import { StatePicker } from "../components/Layout.jsx";
 
-const allFinishes = ["Polished", "Honed", "Leathered", "Brushed", "Matte", "Flamed", "Tumbled", "Natural cleft"];
+const allFinishes = ["Polished", "Honed", "Leathered", "Brushed", "Matte", "Flamed", "Filled & honed", "Natural cleft"];
 
 export default function Search() {
   const [params, setParams] = useSearchParams();
@@ -11,13 +13,15 @@ export default function Search() {
   const cs = params.getAll("country");
   const finish = params.get("finish") || "";
   const verified = params.get("verified") === "1";
-  const maxMoq = params.get("moq") ? Number(params.get("moq")) : null;
+  const thickness = params.get("thick") || "";
+  const origin = params.get("origin") || "";
+  const stock = params.get("stock") || "";
   const priceMax = params.get("price") ? Number(params.get("price")) : null;
   const sort = params.get("sort") || "best";
   const onlyNew = params.get("new") === "1";
   const onlySale = params.get("sale") === "1";
 
-  const results = searchProducts({ q, cat, countries: cs, finish, verified, maxMoq, priceMax, onlyNew, onlySale, sort });
+  const results = searchProducts({ q, cat, countries: cs, finish, verified, thickness, origin, stock, priceMax, onlyNew, onlySale, sort });
 
   function update(key, value, multi = false) {
     const p = new URLSearchParams(params);
@@ -31,9 +35,9 @@ export default function Search() {
     setParams(p, { replace: true });
   }
 
-  const prefix = onlyNew ? "New arrivals" : onlySale ? "On sale" : "";
-  const heading = [prefix, q && `“${q}”`, cat && categoryById[cat]?.name].filter(Boolean).join(" · ") || "Full inventory";
-  const activeFilters = (onlyNew ? 1 : 0) + (onlySale ? 1 : 0) + cs.length + (finish ? 1 : 0) + (verified ? 1 : 0) + (maxMoq ? 1 : 0) + (priceMax ? 1 : 0) + (cat ? 1 : 0);
+  const prefix = onlyNew ? "New arrivals" : onlySale ? "On sale" : stock === "us" ? "US warehouse stock" : stock.startsWith("WH-") ? `Stock in ${warehouses.find((w) => w.id === stock)?.name}` : stock === "origin" ? "Ships from origin" : "";
+  const heading = [prefix, q && `“${q}”`, cat && categoryById[cat]?.name, origin && `Loads at ${originById[origin]?.name}`].filter(Boolean).join(" · ") || "Full inventory";
+  const activeFilters = (onlyNew ? 1 : 0) + (onlySale ? 1 : 0) + cs.length + (finish ? 1 : 0) + (verified ? 1 : 0) + (thickness ? 1 : 0) + (origin ? 1 : 0) + (stock ? 1 : 0) + (priceMax ? 1 : 0) + (cat ? 1 : 0);
 
   return (
     <div className="wrap search-page">
@@ -42,6 +46,16 @@ export default function Search() {
           <h3>Filters</h3>
           {activeFilters > 0 && <Link to={q ? `/search?q=${encodeURIComponent(q)}` : "/search"} className="small">Clear all</Link>}
         </div>
+
+        <fieldset>
+          <legend>Where the bundle is</legend>
+          <label className="radio"><input type="radio" name="stock" checked={!stock} onChange={() => update("stock", "")} /> Anywhere</label>
+          <label className="radio"><input type="radio" name="stock" checked={stock === "origin"} onChange={() => update("stock", "origin")} /> At origin (container)</label>
+          <label className="radio"><input type="radio" name="stock" checked={stock === "us"} onChange={() => update("stock", "us")} /> In a US warehouse</label>
+          {warehouses.map((w) => (
+            <label key={w.id} className="radio sub"><input type="radio" name="stock" checked={stock === w.id} onChange={() => update("stock", w.id)} /> {w.name}</label>
+          ))}
+        </fieldset>
 
         <fieldset>
           <legend>Stone type</legend>
@@ -74,18 +88,27 @@ export default function Search() {
         </fieldset>
 
         <fieldset>
-          <legend>Max. minimum order</legend>
-          <select value={maxMoq ?? ""} onChange={(e) => update("moq", e.target.value)}>
+          <legend>Thickness</legend>
+          <select value={thickness} onChange={(e) => update("thick", e.target.value)}>
             <option value="">Any</option>
-            {[20, 50, 100, 200].map((n) => <option key={n} value={n}>≤ {n} units</option>)}
+            <option>2 cm</option>
+            <option>3 cm</option>
           </select>
         </fieldset>
 
         <fieldset>
-          <legend>Starting price up to</legend>
+          <legend>Loading port</legend>
+          <select value={origin} onChange={(e) => update("origin", e.target.value)}>
+            <option value="">Any port</option>
+            {originPorts.map((o) => <option key={o.id} value={o.id}>{o.name}, {o.country}</option>)}
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Price up to</legend>
           <select value={priceMax ?? ""} onChange={(e) => update("price", e.target.value)}>
             <option value="">Any</option>
-            {[30, 60, 100, 200].map((n) => <option key={n} value={n}>${n} per unit</option>)}
+            {[6, 10, 15, 20, 30].map((n) => <option key={n} value={n}>${n} per sq ft</option>)}
           </select>
         </fieldset>
       </aside>
@@ -94,17 +117,20 @@ export default function Search() {
         <div className="results-head">
           <div>
             <h1>{heading}</h1>
-            <span className="muted">{results.length} products</span>
+            <span className="muted">{results.length} bundles · prices per sq ft, sold by the bundle</span>
           </div>
+          <div className="results-tools">
+          <StatePicker />
           <label className="sort">Sort by
             <select value={sort} onChange={(e) => update("sort", e.target.value === "best" ? "" : e.target.value)}>
               <option value="best">Best match</option>
-              <option value="priceAsc">Price: low to high</option>
-              <option value="priceDesc">Price: high to low</option>
+              <option value="priceAsc">Price per sq ft: low to high</option>
+              <option value="priceDesc">Price per sq ft: high to low</option>
+              <option value="bundleAsc">Bundle total: low to high</option>
               <option value="rating">Rating</option>
-              <option value="moq">Lowest minimum order</option>
             </select>
           </label>
+          </div>
         </div>
 
         {results.length ? (
@@ -113,7 +139,7 @@ export default function Search() {
           </div>
         ) : (
           <div className="empty card">
-            <h3>No products match these filters</h3>
+            <h3>No bundles match these filters</h3>
             <p>Try fewer filters, or post a buying request and let suppliers find you.</p>
             <Link to="/rfq" className="btn btn-primary">Post a buying request</Link>
           </div>

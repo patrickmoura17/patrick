@@ -10,6 +10,12 @@ import { SupplierDirectory, SupplierProfile } from "./pages/Suppliers.jsx";
 import Rfq from "./pages/Rfq.jsx";
 import Account from "./pages/Account.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Container from "./pages/Container.jsx";
+import Shared from "./pages/Shared.jsx";
+import Login from "./pages/Login.jsx";
+import Seller from "./pages/Seller.jsx";
+import Settings from "./pages/Settings.jsx";
+import Pricing from "./pages/Pricing.jsx";
 import "@fontsource/source-sans-3/latin-300.css";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-600.css";
@@ -42,6 +48,12 @@ function App() {
             <Route path="/supplier/:id" element={<SupplierProfile />} />
             <Route path="/rfq" element={<Rfq />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/container" element={<Container />} />
+            <Route path="/shared" element={<Shared />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/seller" element={<Seller />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

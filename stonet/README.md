@@ -6,19 +6,46 @@ and sintered stone.
 
 ## What works
 
-- **Homepage**: hero search, stone categories, trending products, top suppliers.
-- **Search**: keyword and stone-type search with filters (country of origin,
-  finish, verified suppliers, minimum order, price) and sorting.
-- **Product page**: volume price tiers, finish / thickness / quantity options,
-  estimated total, contact-supplier and sample-request forms, save to favourites.
-- **Suppliers**: directory with country filter and supplier profile pages.
-- **Buying requests (RFQ)**: post one request; the page shows which suppliers match.
-- **My Stonet**: your buying requests, inquiries and saved products.
+- **Bundles only.** Every listing is one bundle of slabs from one block. It shows the FOB price per sq ft, the bundle total and an estimated price delivered to the buyer's state ("Deliver to" in the top bar).
+- **Option 1: build your own container** (`/container`).
+  - Up to 6 bundles that load at the same origin port.
+  - Weight limit enforced.
+  - The buyer picks one of 10 US ports, ranked from cheapest for their state.
+- **Option 2: shared containers** (`/shared`).
+  - Scheduled sailings with fill bars.
+  - A 10% deposit holds a space; the balance is due when the container is full.
+- **US warehouse stock** (`/search?stock=us`).
+  - Bundles consigned (CFR) to NY/NJ, Houston, Kansas City and San Francisco.
+  - Delivered by truck with a forklift.
+- **Delivered-cost engine** (`src/logistics.js`). It adds up:
+  - supplier price, ocean freight and insurance;
+  - estimated duties, MPF/HMF, broker/ISF/port;
+  - inspections and consolidation;
+  - truck + forklift and the Stonet fee.
+
+  Every rate is a placeholder, editable at `/settings`.
+- **Separate buyer and seller sign-in** (`/login`).
+  - Checkout requires a buyer account.
+  - Payment options: ACH, wire, card, and Visa B2B Connect (planned).
+  - Payment is held in escrow.
+- **Order tracking** in My Stonet. The timeline runs: escrow → inspection → loading → sailing → customs → truck → delivery → payout.
+- **Video calls**: book a call to see the real slabs, with the supplier or a Stonet inspector.
+- **Seller portal** (`/seller`):
+  - dashboard;
+  - list a bundle, FOB or consigned, with a commission and payout preview;
+  - orders and payouts;
+  - US warehouse consignment requests;
+  - video-call requests;
+  - plans (Free 5%, Partner, Premium).
+- **How it works / fees** (`/pricing`), supplier directory, and buying requests (RFQ).
 
 All suppliers, prices and ratings are invented sample data
-(`src/data.js`). Requests and favourites are stored in the browser's
-`localStorage`; nothing is sent anywhere. Stone images are drawn in code with
-SVG noise filters (`src/components/StoneSwatch.jsx`), so there are no photos.
+(`src/data.js`). Accounts, orders and requests live in the browser's
+`localStorage`; nothing is sent anywhere and no payment is taken. Stone images
+are drawn in code with SVG noise filters (`src/components/StoneSwatch.jsx`).
+
+See `docs/business-plan-review.md` for how the plan maps to the prototype,
+corrections to the plan's numbers, and what a real launch needs.
 
 ## Run it
 
