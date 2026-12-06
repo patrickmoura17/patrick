@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { StoreProvider } from "./store.jsx";
 import { Footer, Header } from "./components/Layout.jsx";
+import { InstallBanner, TabBar, registerServiceWorker } from "./components/AppShell.jsx";
 import Home from "./pages/Home.jsx";
 import Search from "./pages/Search.jsx";
 import Product from "./pages/Product.jsx";
@@ -58,10 +59,14 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <InstallBanner />
+        <TabBar />
       </StoreProvider>
     </HashRouter>
   );
 }
+
+registerServiceWorker();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

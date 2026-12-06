@@ -213,9 +213,9 @@ export function Footer() {
       <div className="footer-bottom">
         <div className="wrap">© {new Date().getFullYear()} Stonet. Prototype with sample data: suppliers, prices and ratings are illustrative.</div>
       </div>
-      <Link to="/rfq" className="float-contact">
+      <Link to="/rfq" className="float-contact" aria-label="Get a quote">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="currentColor" /></svg>
-        Get a quote
+        <span className="float-label">Get a quote</span>
       </Link>
     </footer>
   );

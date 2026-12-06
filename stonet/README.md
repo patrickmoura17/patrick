@@ -47,6 +47,17 @@ are drawn in code with SVG noise filters (`src/components/StoneSwatch.jsx`).
 See `docs/business-plan-review.md` for how the plan maps to the prototype,
 corrections to the plan's numbers, and what a real launch needs.
 
+## As an app
+
+Stonet is an installable web app (PWA):
+
+- **Install on iPhone:** open it in Safari, tap Share, then Add to Home Screen.
+- **Install on Android or desktop Chrome:** use the "Install" button in the banner, or the browser menu.
+
+Once installed it opens full screen with a bottom tab bar and works offline after the first visit (`public/sw.js`). The app details and icons live in `public/manifest.webmanifest` and `public/icons/`.
+
+For the App Store and Google Play, the same build can be wrapped with Capacitor. That needs a Mac with Xcode for iOS, Android Studio for Android, and developer accounts on both stores.
+
 ## Run it
 
 ```bash
