@@ -21,9 +21,7 @@ import "@fontsource/source-sans-3/latin-300.css";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-600.css";
 import "@fontsource/source-sans-3/latin-700.css";
-import "@fontsource/oswald/latin-300.css";
-import "@fontsource/oswald/latin-400.css";
-import "@fontsource/oswald/latin-500.css";
+import "./fonts.css";
 import "./styles.css";
 
 function ScrollToTop() {

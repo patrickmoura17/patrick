@@ -20,9 +20,9 @@ export function Logo({ dark = false }) {
   return (
     <Link to="/" className={`logo ${dark ? "logo-dark" : ""}`} aria-label="Stonet home">
       <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M4 21l12-6.5L28 21l-12 6.5z" fill={dark ? "#54697e" : "#9fb3c8"} />
-        <path d="M4 15.5L16 9l12 6.5L16 22z" fill={dark ? "#2c3e50" : "#fff"} />
-        <path d="M4 10l12-6.5L28 10 16 16.5z" fill={dark ? "#9fb3c8" : "#d9e2ec"} opacity="0.65" />
+        <path d="M4 21l12-6.5L28 21l-12 6.5z" fill="#b4532a" />
+        <path d="M4 15.5L16 9l12 6.5L16 22z" fill={dark ? "#1d2530" : "#fff"} />
+        <path d="M4 10l12-6.5L28 10 16 16.5z" fill={dark ? "#a79c8d" : "#d9d2c7"} opacity="0.75" />
       </svg>
       <span className="logo-text">
         <b>Stonet</b>

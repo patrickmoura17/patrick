@@ -1,0 +1,9 @@
+/* Fraunces: a soft, high-contrast serif with an optical-size axis, used for
+   headings and the logo. Latin subset only. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
+}
