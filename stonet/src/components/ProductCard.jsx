@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { categoryById, supplierById, varietyById } from "../data.js";
+import { categoryById, money, supplierById, varietyById } from "../data.js";
 import { warehouseById } from "../logistics.js";
 import { useStore } from "../store.jsx";
 import StoneSwatch from "./StoneSwatch.jsx";
 import { Flag } from "./Layout.jsx";
 
 // Slab-yard inventory card: picture, name, spec list, where the stock sits,
-// grade and thickness, then "View Price". Prices are on the bundle page.
+// grade and thickness, price per sq ft, then "View Price" for the full breakdown.
 export default function ProductCard({ p }) {
   const sup = supplierById[p.supplierId];
   const v = varietyById[p.varietyId];
@@ -35,6 +35,11 @@ export default function ProductCard({ p }) {
         <Flag flag={wh ? "🇺🇸" : sup.flag} label={`Stock in ${wh ? wh.name.split(" /")[0] : sup.country}`} />
         <div className="pcard-grade">
           {p.grade} <span className={p.thickness.startsWith("2") ? "t-red" : "t-blue"}>{p.thickness.replace(" ", "")}</span>
+        </div>
+        <div className="pcard-price">
+          <b>{money(p.perSqft, true)}</b>/sq ft
+          {p.wasPerSqft && <s>{money(p.wasPerSqft, true)}</s>}
+          <span className="incoterm">{wh ? "US stock" : "FOB"}</span>
         </div>
         <Link to={`/product/${p.id}`} className="btn-dark">
           <span aria-hidden="true">$</span> View Price

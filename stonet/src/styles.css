@@ -671,3 +671,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .filters { display: none; }
   .filters.open { display: block; }
 }
+.pcard-price { margin-top: 4px; padding-top: 0; font-size: 0.85rem; }
+.pcard-price b { font-size: 1.1rem; color: var(--slate-dark); }
+.pcard-price .incoterm { margin-left: 4px; }
+@media (max-width: 560px) { .pcard-price b { font-size: 1rem; } .pcard-price .incoterm { font-size: 0.6rem; } }
