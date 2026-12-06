@@ -74,7 +74,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit;transition:color .5s}
 .logo img{display:block;height:3.9rem;width:auto;max-width:none}
 .navbar .logo{position:relative;z-index:2}
-.logo--footer img{height:4.6rem}
 @media (max-width:767px){.logo img{height:2.8rem}}
 .navbar_right{display:flex;align-items:center;gap:1.75rem}
 .navbar_phone{text-decoration:none;font-weight:500;font-size:.95rem;transition:color .5s}
@@ -300,7 +299,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- Footer ---------- */
 .footer{position:relative;z-index:10;background:#000;color:#fff}
-.footer_top{display:grid;grid-template-columns:1fr auto auto;gap:5vw;padding:3rem 0 4rem}
+.footer_top{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12vw;padding:3rem 0 4rem}
 .footer_cta{display:flex;gap:1rem;border:1px solid #ffffff80;padding:1.5rem;margin-top:2rem;max-width:30rem}
 .footer_cta svg{width:1.5rem;height:1.5rem;flex:none}
 .footer_cta p{font-size:1.125rem;margin-bottom:1rem}
@@ -361,8 +360,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .colour_vtext{display:none}
   .colour_htext{display:block;font-size:1.5rem;font-weight:700;text-transform:uppercase}
   .colour_arrow{opacity:1;top:1.25rem}
-  .footer_top{grid-template-columns:1fr 1fr}
-  .footer_top>div:first-child{grid-column:1/-1}
+  .footer_top{grid-template-columns:1fr 1fr;gap:2rem}
   .slab-scene{height:26rem}
 }
 @media (max-width:767px){
@@ -648,9 +646,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <footer class="footer">
   <div class="padding-global"><div class="container-large">
     <div class="footer_top">
-      <div>
-        <a href="#top" class="logo logo--footer" aria-label="AGM Stone home"><img src="img/logo-agm-stone-white.png" alt="AGM Stone" width="1000" height="545" loading="lazy"></a>
-      </div>
       <div class="footer_col"><h5>Browse</h5><a href="#about">About Us</a><a href="inventory.html">Stock Inventory</a><a href="#feature">Edge Profiles</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a></div>
       <div class="footer_col"><h5>Connect</h5><a href="tel:+18436502467">(843) 650-2467</a><a href="https://www.facebook.com/profile.php?id=61585448073141" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=AGM+Stone+8050+Moss+Creek+Rd+Myrtle+Beach+SC" target="_blank" rel="noopener">Google Reviews</a>
         <div class="news"><label for="nl">Join our newsletter</label><form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thanks for subscribing!'"><input id="nl" type="email" placeholder="Your email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
