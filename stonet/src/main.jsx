@@ -10,13 +10,13 @@ import { SupplierDirectory, SupplierProfile } from "./pages/Suppliers.jsx";
 import Rfq from "./pages/Rfq.jsx";
 import Account from "./pages/Account.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import "@fontsource/source-sans-3/300.css";
-import "@fontsource/source-sans-3/400.css";
-import "@fontsource/source-sans-3/600.css";
-import "@fontsource/source-sans-3/700.css";
-import "@fontsource/oswald/300.css";
-import "@fontsource/oswald/400.css";
-import "@fontsource/oswald/500.css";
+import "@fontsource/source-sans-3/latin-300.css";
+import "@fontsource/source-sans-3/latin-400.css";
+import "@fontsource/source-sans-3/latin-600.css";
+import "@fontsource/source-sans-3/latin-700.css";
+import "@fontsource/oswald/latin-300.css";
+import "@fontsource/oswald/latin-400.css";
+import "@fontsource/oswald/latin-500.css";
 import "./styles.css";
 
 function ScrollToTop() {
