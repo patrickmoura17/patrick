@@ -4,10 +4,18 @@ import { warehouseById } from "../logistics.js";
 import { useStore } from "../store.jsx";
 import StoneSwatch from "./StoneSwatch.jsx";
 import { Flag } from "./Layout.jsx";
+import AppCard from "./AppCard.jsx";
+import { useIsPhone } from "../hooks.js";
 
 // Slab-yard inventory card: picture, name, spec list, where the stock sits,
 // grade and thickness, price per sq ft, then "View Price" for the full breakdown.
 export default function ProductCard({ p }) {
+  const phone = useIsPhone();
+  if (phone) return <AppCard p={p} />;
+  return <DesktopCard p={p} />;
+}
+
+function DesktopCard({ p }) {
   const sup = supplierById[p.supplierId];
   const v = varietyById[p.varietyId];
   const { isSaved, toggleSaved } = useStore();

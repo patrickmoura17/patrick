@@ -10,17 +10,21 @@ import VideoCallModal from "../components/VideoCallModal.jsx";
 import CostBreakdown from "../components/CostBreakdown.jsx";
 import { Flag, SectionTitle, StatePicker, Stars, VerifiedBadge } from "../components/Layout.jsx";
 import NotFound from "./NotFound.jsx";
+import AppProduct from "./AppProduct.jsx";
+import { useIsPhone } from "../hooks.js";
 
 // Remount per bundle so messages and choices don't carry over between pages
 export default function ProductRoute() {
   const { id } = useParams();
+  const phone = useIsPhone();
+  if (phone && productById[id]) return <AppProduct key={id} p={productById[id]} />;
   return <Product key={id} id={id} />;
 }
 
 const n3 = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const n2 = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function Lightbox({ p, views, index, setIndex, onClose }) {
+export function Lightbox({ p, views, index, setIndex, onClose }) {
   useEffect(() => {
     const key = (e) => {
       if (e.key === "Escape") onClose();
@@ -56,6 +60,7 @@ function Product({ id }) {
   const store = useStore();
   const { isSaved, toggleSaved, prefs, container } = store;
   const nav = useNavigate();
+  useEffect(() => { if (p) store.addViewed(p.id); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!p) return <NotFound />;
   const sup = supplierById[p.supplierId];

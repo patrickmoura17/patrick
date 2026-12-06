@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { StoreProvider } from "./store.jsx";
 import { Footer, Header } from "./components/Layout.jsx";
-import { InstallBanner, TabBar, registerServiceWorker } from "./components/AppShell.jsx";
+import { AppTopBar, InstallBanner, TabBar, registerServiceWorker } from "./components/AppShell.jsx";
+import { useIsPhone } from "./hooks.js";
 import Home from "./pages/Home.jsx";
 import Search from "./pages/Search.jsx";
 import Product from "./pages/Product.jsx";
@@ -33,12 +34,13 @@ function ScrollToTop() {
 }
 
 function App() {
+  const phone = useIsPhone();
   return (
     <HashRouter>
       <StoreProvider>
         <ScrollToTop />
-        <Header />
-        <main>
+        {phone ? <AppTopBar /> : <Header />}
+        <main className={phone ? "app-main" : ""}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
@@ -56,7 +58,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Footer />
+        {!phone && <Footer />}
         <InstallBanner />
         <TabBar />
       </StoreProvider>

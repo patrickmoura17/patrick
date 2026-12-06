@@ -14,6 +14,7 @@ const empty = {
   rfqs: [],
   inquiries: [],
   saved: [],
+  viewed: [], // recently opened bundles, newest first
   listings: [], // seller's new bundles, pending inspection
   consignments: [],
   sellerPlan: "free",
@@ -173,6 +174,9 @@ export function StoreProvider({ children }) {
       upd((s) => ({ saved: s.saved.includes(pid) ? s.saved.filter((x) => x !== pid) : [pid, ...s.saved] }));
     },
     isSaved: (pid) => state.saved.includes(pid),
+    addViewed(pid) {
+      setState((s) => (s.viewed?.[0] === pid ? s : { ...s, viewed: [pid, ...(s.viewed || []).filter((x) => x !== pid)].slice(0, 20) }));
+    },
 
     // ---- seller ----
     addListing(l) {

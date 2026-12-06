@@ -6,6 +6,8 @@ import { useStore } from "../store.jsx";
 import { Flag, LoadMore, SectionTitle, Stars, VerifiedBadge } from "../components/Layout.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import StoneSwatch from "../components/StoneSwatch.jsx";
+import AppHome from "./AppHome.jsx";
+import { useIsPhone } from "../hooks.js";
 
 const slides = [
   { variety: "calacatta-gold", seed: 42, kicker: "Carrara → New York", title: "Stone straight from the quarry to your door", text: "Buy by the bundle at the supplier's price. We handle freight, US customs and truck delivery with a forklift.", cta: "Browse bundles", to: "/search" },
@@ -120,6 +122,12 @@ function Shelf({ title, items, seeAll }) {
 }
 
 export default function Home() {
+  const phone = useIsPhone();
+  if (phone) return <AppHome />;
+  return <DesktopHome />;
+}
+
+function DesktopHome() {
   const newArrivals = products.filter((p) => p.isNew);
   const usStock = products.filter((p) => p.warehouseId);
   const onSale = products.filter((p) => p.salePct > 0).sort((a, b) => b.salePct - a.salePct);
