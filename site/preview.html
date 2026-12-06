@@ -88,9 +88,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav-menu{position:fixed;inset:0;z-index:1;background:#111416;color:#fff;display:none;opacity:0;transition:opacity .3s var(--ease);overflow:auto}
 .nav-menu.is-visible{display:block}
 .nav-menu.is-open{opacity:1}
-.nav-menu_inner{max-width:80rem;margin:0 auto;padding:9rem 5% 4rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+.nav-menu_inner{max-width:80rem;margin:0 auto;padding:10rem 5% 4rem}
 .nav-menu_col h4{font-size:.8rem;letter-spacing:.3em;color:#ffffff80;margin-bottom:1.5rem;display:flex;gap:1rem}
-.nav-menu_col a{display:block;text-decoration:none;font-size:1.6rem;line-height:1.6;opacity:.85;transition:opacity .3s,transform .5s var(--out-quart)}
+.nav-menu_col a{display:block;width:max-content;text-decoration:none;font-size:3rem;line-height:1.5;opacity:.85;transition:opacity .3s,transform .5s var(--out-quart)}
 .nav-menu_col a:hover{opacity:1;transform:translateX(.4rem)}
 .nav-menu_cta{grid-column:1/-1;display:flex;gap:1rem;border-top:1px solid #ffffff26;padding-top:2rem;margin-top:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 
@@ -363,7 +363,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .colour_arrow{opacity:1;top:1.25rem}
   .footer_top{grid-template-columns:1fr 1fr}
   .footer_top>div:first-child{grid-column:1/-1}
-  .nav-menu_inner{grid-template-columns:1fr 1fr}
   .slab-scene{height:26rem}
 }
 @media (max-width:767px){
@@ -388,8 +387,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .visit_card{min-height:30rem;padding:2rem}
   .footer_top{grid-template-columns:1fr}
   .footer_bottom{flex-direction:column;align-items:flex-start}
-  .nav-menu_inner{grid-template-columns:1fr;padding-top:7rem}
-  .nav-menu_col a{font-size:1.35rem}
+  .nav-menu_inner{padding-top:8rem}
+  .nav-menu_col a{font-size:2.1rem}
   .form-grid{grid-template-columns:1fr}
   .faq_q{font-size:1.075rem;padding:1.25rem 0}
   .faq_a p{padding-right:0}
@@ -433,16 +432,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <nav class="nav-menu" id="navMenu" data-lenis-prevent>
     <div class="nav-menu_inner">
-      <div class="nav-menu_col"><h4><span>01</span>STONE RANGE</h4>
-        <a href="inventory.html#marble">Marble</a><a href="inventory.html#quartzite">Quartzite</a><a href="inventory.html#dolomite">Dolomite</a><a href="inventory.html#granite">Granite</a><a href="inventory.html#travertine">Travertine</a><a href="inventory.html#quartz">Quartz</a><a href="inventory.html">Stock Inventory</a></div>
-      <div class="nav-menu_col"><h4><span>02</span>APPLICATIONS</h4>
-        <a href="#interior">Kitchen Countertops</a><a href="#interior">Islands &amp; Waterfalls</a><a href="#interior">Bathroom Vanities</a><a href="#interior">Outdoor Kitchens</a><a href="#interior">Fireplace Surrounds</a></div>
-      <div class="nav-menu_col"><h4><span>03</span>COMPANY</h4>
-        <a href="#about">About AGM</a><a href="#visit">Showroom</a><a href="#quotes">Reviews</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact</a></div>
-      <div class="nav-menu_cta">
-        <span class="text-size-large">Visit our Myrtle Beach showroom</span>
-        <a href="#" class="button is-alternate" data-open="appt">Book Appointment <svg><use href="#i-cal"/></svg></a>
-      </div>
+      <div class="nav-menu_col">
+        <a href="#about">About Us</a><a href="inventory.html">Stock Inventory</a><a href="#feature">Edge Profiles</a><a href="#faq">FAQs</a><a href="#" data-open="enquire">Contact Us</a></div>
     </div>
   </nav>
 </div>
