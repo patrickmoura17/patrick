@@ -38,9 +38,6 @@ All rates are placeholders, editable at `/settings`.
 4. **Tariffs change often.** US duties on stone from China and other origins have moved a lot recently, and anti-dumping cases exist for some stone products. Every delivered price must be re-quoted before payment (the prototype says so at checkout).
 5. **Ukraine supply.** Black Sea shipping is disrupted. Routing through Constanța (Romania) by rail or truck adds cost and time. Treat Ukraine as an upside, not a base case.
 6. **Shared containers need a rule for unfilled sailings.** For example, a deposit refund or a move to the next sailing, which is what the prototype states. They also need a cap on how long Stonet itself carries empty slots.
-7. **Yo!Kart vs a custom build.** A ready-made marketplace script gets listings, logins and payments up quickly. The core of Stonet, though, is the landed-cost engine, container consolidation and the shipping schedule, which off-the-shelf software won't do. A practical path:
-   - Launch on a template, or on this front-end with a simple backend.
-   - Keep the cost engine and the container logic as your own code.
 
 ## Needed for a real launch
 
