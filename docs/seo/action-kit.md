@@ -38,8 +38,8 @@ Rules: ask every customer the same way (don't only ask happy ones), never offer 
 
 ## 2. Google Business Profile
 
-**Primary category** (pick the line that brings most revenue): Countertop contractor · Flooring contractor · Tile contractor
-**Additional categories:** the other two of the above, plus Kitchen remodeler, Bathroom remodeler, Cabinet maker (only if you build cabinets; otherwise skip).
+**Primary category:** General contractor. In the Myrtle Beach results, the only profiles that appear for several of your services (flooring, tile, kitchen/bath remodeling) use this as their primary category. See [competitor-profiles.md](competitor-profiles.md).
+**Additional categories:** Flooring contractor, Tile contractor, Countertop contractor, Kitchen remodeler, Bathroom remodeler. Add Cabinet maker only if you build cabinets. Don't pick store categories (Building materials store, Supplier) unless you have a showroom customers can visit.
 
 **Business description (750 characters, limit 750)**
 
@@ -50,7 +50,7 @@ Tile installation, Shower tile, Backsplash installation, Flooring installation, 
 
 **Service areas:** the towns in location-facts.md (Google allows up to 20; start with the ones you work in most).
 
-**Website:** https://www.surffaces.com/ · **Phone:** (854) 226-7060 · **Hours:** add once decided, same as the website.
+**Website:** https://www.surffaces.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp (lets you see profile visits in Search Console/analytics) · **Phone:** (854) 226-7060 · **Hours:** add once decided, same as the website.
 
 **Photos:** upload 15+ of your own work (finished rooms, close-ups of tile and seams, before/after, the team on site, your logo and a cover photo). Add 2–4 new photos every month.
 
