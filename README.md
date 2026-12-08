@@ -38,3 +38,4 @@ Blog articles live in `blog/` (one HTML file per post; copy one to add another, 
 ## Publishing changes
 
 Browsers keep `assets/styles.css` and `assets/script.js` for 7 days. Whenever either file changes, update the `?v=` number in its links on every page (index.html, blog/*.html, thank-you.html, send-request.php) so visitors get the new version straight away.
+- IndexNow key file: `/160eb0294753251fb2f6329e5b9a61b5.txt` (keep it on the server). After adding or changing a page, submit its URL to https://api.indexnow.org/indexnow with this key.
