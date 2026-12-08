@@ -345,6 +345,7 @@ body.menu-open .menu-toggle .bars::before { top: 0; transform: rotate(-90deg); }
 .footer-contact a { overflow-wrap: anywhere; }
 .site-footer a { transition: opacity .2s; }
 .site-footer a:hover { opacity: .6; }
+.footer-hours { padding: 6px 0; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; text-transform: uppercase; opacity: .75; }
 .footer-copy { margin-top: clamp(56px, 7vw, 96px); font-size: clamp(18px, 1.6vw, 24px); font-weight: 400; }
 
 /* ---------- Blog article pages ---------- */
