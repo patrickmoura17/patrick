@@ -10,7 +10,7 @@ Use exactly these details everywhere (website, Google, Bing, Apple, Facebook, Ye
 | Email | contact@surffaces.com |
 | Business type | Service-area business (works at customers' homes) |
 | Street address | Not public (none published) |
-| Hours | Monday–Saturday 8:00am–5:00pm; closed Sunday |
+| Hours | Monday–Saturday 7:00am–5:00pm; closed Sunday |
 | Services | Tile, flooring, cabinets, countertops (kitchens and bathrooms) |
 | Instagram | https://www.instagram.com/surffaces/ |
 | Google listing | https://maps.google.com/?cid=4184659274238842084 (review link https://g.page/r/CeTUDEtw5RI6EBM/review) |
