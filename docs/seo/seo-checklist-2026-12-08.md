@@ -8,9 +8,9 @@ Based on Rafael Coltro's "Por que meu site não aparece no Google?" guide + chec
 | Item | Status | Evidence |
 |---|---|---|
 | Site verified in Google Search Console | ✅ | Verified 2026-12-08 (URL-prefix property https://www.surffaces.com/, HTML tag on the homepage, keep it in place). |
-| Inspected each service URL and recorded its status | 👤 | Search Console → URL inspection, after verification. |
+| Inspected each service URL and requested indexing | ✅ | 2026-12-08: indexing requested for the 4 service pages in Search Console. Check their status again in a week. |
 | Declared canonical vs. Google's chosen canonical | ✅ / 👤 | All 8 pages declare themselves as canonical (www, HTTPS). Google's choice is visible in Search Console. |
-| Live test after fixes | 👤 | Search Console "Test live URL" + "Request indexing" for the 4 service pages. |
+| Live test after fixes | ✅ | Done with the indexing requests on 2026-12-08. |
 | Page opens on HTTPS and returns 200 | ✅ | All 8 URLs: 200, no redirect. |
 
 ## Crawling and sitemap
@@ -20,15 +20,15 @@ Based on Rafael Coltro's "Por que meu site não aparece no Google?" guide + chec
 | robots.txt rules | ✅ | Allows everything except /private/, the form handler and the thank-you page. Lists the sitemap. |
 | noindex in HTML and HTTP header | ✅ | No `noindex` meta tag and no `X-Robots-Tag` header on any page. |
 | Internal link to each service | ✅ | "More about …" in each service on the homepage + footer sitemap + links between service pages. |
-| Final URLs in sitemap | ✅ / 👤 | 8 URLs, all final HTTPS www addresses returning 200. Submit `sitemap.xml` in Search Console. |
+| Final URLs in sitemap | ✅ | 8 URLs, all final HTTPS www addresses returning 200. sitemap.xml submitted in Search Console 2026-12-08. |
 | Old addresses redirect | ✅ | `surffaces.com/*` → 301 → `https://www.surffaces.com/*`; http → https. |
 
 ## Bing and updates
 
 | Item | Status | Evidence |
 |---|---|---|
-| Bing Webmaster Tools verified | 👤 | Import from Search Console once that is verified. |
-| Sitemap submitted and a URL inspected in Bing | 👤 | After verification. |
+| Bing Webmaster Tools verified | ✅ | 2026-12-08: imported from Google Search Console. |
+| Sitemap submitted in Bing | ✅ | Came across with the Search Console import (2026-12-08). |
 | IndexNow integration | ✅ | Key file `/160eb0294753251fb2f6329e5b9a61b5.txt` live (public by design). |
 | IndexNow submission confirmed | ✅ | 2026-12-08: all 8 URLs sent to api.indexnow.org, response **202 Accepted**. Resubmit whenever a page is added or changed. |
 
