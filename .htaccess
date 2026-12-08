@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# One address for the whole site: send surffaces.com to https://www.surffaces.com
+# (matches the canonical tags and sitemap)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^surffaces\.com$ [NC]
+RewriteRule ^(.*)$ https://www.surffaces.com/$1 [R=301,L]
