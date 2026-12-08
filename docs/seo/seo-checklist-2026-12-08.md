@@ -7,7 +7,7 @@ Based on Rafael Coltro's "Por que meu site não aparece no Google?" guide + chec
 
 | Item | Status | Evidence |
 |---|---|---|
-| Domain verified in Google Search Console | 👤 | Needs your Google login. Send Claude the HTML-tag code, or verify by DNS in hPanel. |
+| Site verified in Google Search Console | ✅ | Verified 2026-12-08 (URL-prefix property https://www.surffaces.com/, HTML tag on the homepage, keep it in place). |
 | Inspected each service URL and recorded its status | 👤 | Search Console → URL inspection, after verification. |
 | Declared canonical vs. Google's chosen canonical | ✅ / 👤 | All 8 pages declare themselves as canonical (www, HTTPS). Google's choice is visible in Search Console. |
 | Live test after fixes | 👤 | Search Console "Test live URL" + "Request indexing" for the 4 service pages. |
