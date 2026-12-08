@@ -50,7 +50,7 @@ Tile installation, Shower tile, Backsplash installation, Flooring installation, 
 
 **Service areas:** the towns in location-facts.md (Google allows up to 20; start with the ones you work in most).
 
-**Website:** https://www.surffaces.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp (lets you see profile visits in Search Console/analytics) · **Phone:** (854) 226-7060 · **Hours:** Monday–Friday 8am–5pm, closed Saturday and Sunday (same as the website).
+**Website:** https://www.surffaces.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp (lets you see profile visits in Search Console/analytics) · **Phone:** (854) 226-7060 · **Hours:** Monday–Saturday 8am–5pm, closed Sunday (same as the website).
 
 **Photos:** upload 15+ of your own work (finished rooms, close-ups of tile and seams, before/after, the team on site, your logo and a cover photo). Add 2–4 new photos every month.
 
